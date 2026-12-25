@@ -40,6 +40,17 @@ def test_an_answer_that_points_nowhere_is_not_confirmed(words):
     assert found.status == "unconfirmed" and found.places == []
 
 
+@pytest.mark.parametrize("mark", ["n/a", "N/A", "N.A.", "none", "-", "\u2014", "Nil"])
+def test_a_box_that_says_there_is_nothing_is_not_a_doubt(mark):
+    """Seen with a real model: it points at the "n/a" beside the order number."""
+    doc = page("PO", mark, "PO-41166")
+    for answer in (mark, "", None):
+        found = one("po_number", {"value": answer, "words": [2]}, doc)
+        assert (found.value, found.status, found.places) == (None, "missing", [])
+    assert one("po_number", {"value": "PO-41166", "words": [2]}, doc).status == "unconfirmed"  # it says something that is not there
+    assert one("po_number", {"value": mark, "words": [3]}, doc).status == "unconfirmed"
+
+
 def test_an_invented_number_is_never_confirmed():
     for value in ("0.01", "1234.05", "12345.0", "1,234.5", "-1234.50"):
         assert one("total", {"value": value, "words": [2]}).status == "unconfirmed", value

@@ -121,6 +121,9 @@ def canonical(kind: str, text: str, hints: Hints = Hints()) -> tuple[str | None,
     return (body, "") if body else (None, "is empty")
 
 
+_NOTHING = re.compile(r"\s*(?:n\s?[./]?\s?a\.?|none|nil|not applicable|[-\u2013\u2014_./]+)\s*", re.IGNORECASE)
+
+
 def _simple(text: str) -> str:
     return re.sub(r"[\W_]+", "", text).casefold()
 
@@ -163,6 +166,8 @@ def ground_value(kind: str, item: Any, words: dict[int, Word], hints: Hints = Hi
         return Value(kind, guess, status="unconfirmed", note="No matching text was found on the page.")
     used = sorted({i: words[i] for i in cited}.values(), key=lambda w: w.id)
     raw = " ".join(w.text for w in used)
+    if kind != "text" and _NOTHING.fullmatch(raw) and (not answer or _NOTHING.fullmatch(answer)):
+        return Value(kind)  # "n/a" in the box for the order number: the page says that there is none
     out = Value(kind, raw=raw, words=[w.id for w in used], places=places_of(used))
     if len({w.page for w in used}) > 1 or (kind in ("money", "quantity", "rate") and len({w.line for w in used}) > 1):
         out.value, out.status, out.note = guess, "unconfirmed", "The cited words are not in one place."

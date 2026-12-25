@@ -108,8 +108,10 @@ export function Inbox({ me, rows, view, reload, reader = "" }: { me: Me; rows: S
 function Row({ row, view }: { row: Summary; view: View }) {
   const [blank, setBlank] = useState(false);
   const sent = row.exported.includes("ledger");
-  const title = view === "passed" ? (sent ? "In the ledger" : "Ready for the ledger") : row.status === "split" ? "Held several invoices" : row.status === "failed" ? "Could not be read" : (row.issue?.title ?? "Rejected");
-  const detail = view === "passed" ? (row.doc_type === "credit_note" ? "Credit note" : row.due_date && `Due ${day(row.due_date)}`) : row.status === "split" ? "Each is listed on its own" : (row.issue?.detail ?? row.reason);
+  // Nothing is wrong with it any more, and it still waits: somebody corrected it, and correcting never approves.
+  const corrected = row.status === "needs_review" && !row.issue;
+  const title = corrected ? "Corrected, waits for approval" : view === "passed" ? (sent ? "In the ledger" : "Ready for the ledger") : row.status === "split" ? "Held several invoices" : row.status === "failed" ? "Could not be read" : (row.issue?.title ?? "Rejected");
+  const detail = corrected ? "Every check passes now" : view === "passed" ? (row.doc_type === "credit_note" ? "Credit note" : row.due_date && `Due ${day(row.due_date)}`) : row.status === "split" ? "Each is listed on its own" : (row.issue?.detail ?? row.reason);
   return (
     <li>
       <a className={`row ${row.status}`} href={`#/invoice/${row.id}`}>

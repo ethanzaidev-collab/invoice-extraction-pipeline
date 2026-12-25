@@ -1,4 +1,4 @@
-import { type LucideIcon, ArchiveX, BadgePercent, Calculator, CalendarX, CircleCheck, CircleHelp, Copy, EyeOff, FileCode, FileQuestion, Files, Hash, Landmark, Package, ScanText, SearchX, Store, Tag, TrendingUp } from "lucide-react";
+import { type LucideIcon, ArchiveX, BadgePercent, Calculator, CalendarX, CircleCheck, CircleHelp, Copy, EyeOff, FileCode, FileQuestion, Files, Hash, Landmark, Package, ScanText, SearchX, Store, Tag, TrendingUp, UserCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Status, Summary } from "./api";
 import { amount } from "./format";
@@ -9,6 +9,7 @@ const ICONS: Record<string, LucideIcon> = {
   dates: CalendarX, terms: CalendarX, vendor: Store, duplicate: Copy, possible_duplicate: Copy, two_numbers: Hash, number_format: Hash,
   purchase_order: Package, order_items: Package, order_price: Package, order_quantity: Package, order_total: Package, goods_received: Package,
   large_amount: TrendingUp, unusual_amount: TrendingUp, account_missing: Tag, account_unsure: Tag, document_type: FileQuestion, several_documents: Files, overlooked: SearchX, evidence: SearchX, required: SearchX,
+  needs_review: UserCheck,
 };
 
 /** The kind of problem as a small sign. Its colour says how serious it is. */

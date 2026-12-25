@@ -285,3 +285,9 @@ test("the log is told in words", async () => {
   expect(screen.getByText("Signed in")).toBeTruthy();
   expect(container.querySelector("img")).toBeNull();
 });
+
+test("a corrected invoice that nothing is wrong with is not called rejected", () => {
+  render(<Inbox me={manager} rows={[row(1, "needs_review", { issue: null, reason: null, open_checks: 0 })]} view="open" reload={async () => undefined} />);
+  expect(screen.getByText("Corrected, waits for approval")).toBeTruthy();
+  expect(screen.queryByText("Rejected")).toBeNull();
+});
