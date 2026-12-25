@@ -66,6 +66,12 @@ def test_part_of_an_invoice_number_is_not_enough():
     assert one("invoice_number", {"value": "2026/3060", "words": [2]}, glued).status == "unconfirmed"
 
 
+def test_letters_nobody_sees_are_dropped_from_names():
+    doc = page("Tim\u200bber\u202e", "\u202e\u200b", "Co.")
+    assert one("vendor_name", {"value": "Timber Co.", "words": [1, 3]}, doc).value == "Timber Co."
+    assert one("vendor_name", {"value": "", "words": [2]}, doc).status == "unconfirmed"
+
+
 def test_an_ambiguous_date_needs_the_vendors_country():
     item = {"value": "2026-11-04", "words": [5]}
     assert one("issue_date", item).status == "unconfirmed"

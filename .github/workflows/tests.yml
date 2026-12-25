@@ -40,6 +40,10 @@ jobs:
         run: python -m pytest
       - name: Development set through the real checks
         run: python eval/replay_eval.py --offline --split dev --min-total 115
+      - name: Replies of the blind runs through the real checks
+        run: |
+          python eval/replay_eval.py eval/blind_run_test.json --split test --min-total 175
+          python eval/replay_eval.py eval/blind_run_dev.json --split dev --min-total 37
       - name: Rules and routes on PostgreSQL
         run: python -m pytest tests/test_service.py tests/test_api.py
         env:

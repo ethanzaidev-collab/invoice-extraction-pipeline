@@ -160,3 +160,29 @@ def test_joining_keeps_a_request_without_an_answer(tmp_path):
     (tmp_path / "dev-02.json").write_text('{"qaaaaaa": {}}', encoding="utf-8")
     with pytest.raises(SystemExit, match="not in its prompt"):
         join_blind.join("dev", tmp_path)
+
+
+def test_the_readme_says_what_was_measured():
+    reports = {r["split"]: r for r in json.loads((ROOT / "eval" / "results.json").read_text(encoding="utf-8"))["reports"]}
+    report, readme = reports["test"], (ROOT / "README.md").read_text(encoding="utf-8")
+    lines, whole = report["fields"].pop("Lines, all values"), report["fields"].pop("Whole invoice, every value")
+    header = {g: {k: sum(scores[g][k] for scores in report["fields"].values()) for k in ("right", "of")} for g in report["groups"]}
+    for name, scores in (("Header values", header), ("Lines, all values", lines), ("Whole invoice, every value", whole)):
+        assert f"| {name} | " + " | ".join(f"{scores[g]['right']} / {scores[g]['of']}" for g in report["groups"]) + " |" in readme
+    planted = [sum(s[k] for s in report["planted"].values()) for k in ("right", "of")]
+    accounts, others, bundles = report["accounts"], report["others"], report["bundles"]
+    assert report["passed_wrong"] == accounts["sure_wrong"] == others["passed"] == 0 and report["led_astray"]["right"] == report["led_astray"]["of"]
+    for sentence in (
+        f"{report['passed']} invoices passed on their own, none of them with a wrong value",
+        f"of {report['clean']} invoices with nothing wrong, {report['clean'] - report['clean_to_person']} passed and {report['clean_to_person']} went to a person",
+        f"{planted[0]} of {planted[1]} stopped", f"Instructions printed on {report['led_astray']['of']} invoices changed nothing",
+        f"{others['right']} of {others['of']} statements", f"{bundles['right']} of {bundles['of']} PDFs",
+        f"{accounts['sure_right']} of {accounts['of']} lines got the right one without a person, {accounts['left_to_person']} were left",
+        report["model"], f"python eval/replay_eval.py eval/blind_run_{report['split']}.json",
+    ):
+        assert sentence in readme, sentence
+
+
+def test_the_test_split_is_published_once():
+    done = subprocess.run([sys.executable, "eval/replay_eval.py", "eval/blind_run_test.json", "--split", "test", "--publish"], cwd=ROOT, capture_output=True, text=True, timeout=120)
+    assert done.returncode != 0 and "measured once" in done.stderr

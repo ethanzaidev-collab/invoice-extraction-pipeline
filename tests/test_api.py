@@ -12,6 +12,7 @@ from invoicepipe.api import create_app
 from invoicepipe.seed import DEMO_USERS
 
 HEADER = {"X-Requested-With": "invoicepipe"}
+HERE = "http://127.0.0.1:8230"
 ROLES = {role: email for email, _, role in DEMO_USERS}
 ALL = {"clerk", "reviewer", "manager", "auditor"}
 # Who may use a route. A new route fails the test below until somebody has decided about it.
@@ -41,7 +42,7 @@ def app(settings):
 
 
 def client(app, role: str | None = None) -> TestClient:
-    out = TestClient(app, headers=HEADER)
+    out = TestClient(app, base_url=HERE, headers=HEADER)
     if role:
         assert out.post("/api/session", json={"email": ROLES[role], "password": "demo"}).status_code == 200
     return out
@@ -88,13 +89,33 @@ def test_requests_from_other_sites_are_refused(app):
             assert call(c, method, path).status_code == 403, (method, path)
 
 
+@pytest.mark.parametrize("name", ["evil.example:8230", "127.0.0.1.evil.example", "", "localhost.evil.example:8230"])
+def test_a_site_that_points_its_own_name_here_gets_nothing(app, name):
+    """DNS rebinding: to the browser such a page has the same origin, so neither the header nor the cookie rules stop it."""
+    for method, path in [*ALLOWED, *OPEN_TO_ALL, ("GET", "/")]:
+        assert client(app).request(method, path.replace("{invoice_id}", "1"), headers={"Host": name}).status_code == 400
+    assert client(app).get("/api/demo", headers={"Host": "localhost:9000"}).status_code == 200
+
+
+def test_a_body_without_a_length_is_refused_before_it_is_read(app):
+    taken = []
+
+    def endless():
+        for _ in range(100):
+            taken.append(1)
+            yield b"x" * 1024
+
+    answer = client(app).post("/api/invoices", content=endless(), headers={"Content-Type": "multipart/form-data; boundary=x"})
+    assert answer.status_code == 411
+
+
 def test_the_session_cookie_cannot_be_made_up(app):
     c = client(app, "clerk")
     cookie = c.cookies["invoicepipe_session"]
     # Not the last character: some of its bits are padding, and changing only those leaves the signature as it was.
     swapped = lambda place: cookie[:place] + ("A" if cookie[place] != "A" else "B") + cookie[place + 1 :]
     for forged in ("", "x", swapped(2), swapped(-9), cookie.split(".")[0], ROLES["manager"]):
-        other = TestClient(app, headers=HEADER, cookies={"invoicepipe_session": forged})
+        other = TestClient(app, base_url=HERE, headers=HEADER, cookies={"invoicepipe_session": forged})
         assert other.get("/api/invoices").status_code == 401
     answer = c.post("/api/session", json={"email": ROLES["clerk"], "password": "demo"})
     assert "httponly" in answer.headers["set-cookie"].lower() and "samesite=strict" in answer.headers["set-cookie"].lower()

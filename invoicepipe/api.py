@@ -16,6 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from itsdangerous import BadSignature, URLSafeTimedSerializer
 from pydantic import BaseModel, Field
 from sqlalchemy import select
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from invoicepipe import audit, figures
 from invoicepipe.checks import label
@@ -100,6 +101,9 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
         # Another site can make a browser send the cookie, but it cannot add this header.
         if request.method not in ("GET", "HEAD") and request.headers.get("x-requested-with") != "invoicepipe":
             return JSONResponse({"error": "The request did not come from the app."}, 403, HEADERS)
+        # Without a length the size is only known when everything has been written to disk, before anyone has asked who is sending.
+        if "transfer-encoding" in request.headers:
+            return JSONResponse({"error": "The request does not say how long it is."}, 411, HEADERS)
         length = request.headers.get("content-length", "0")
         if not length.isdigit() or int(length) > (settings.max_file_mb + 1) * 1024 * 1024:
             return JSONResponse({"error": f"The file is larger than {settings.max_file_mb} MB."}, 413, HEADERS)
@@ -109,6 +113,9 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
         if request.url.path.startswith("/api/"):
             response.headers["Cache-Control"] = "no-store"
         return response
+
+    # A site can point its own name at this computer and then counts as the same origin. It still sends that name.
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(settings.allowed_hosts), www_redirect=False)
 
     @app.exception_handler(Refused)
     async def refused(_: Request, error: Refused):

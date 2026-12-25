@@ -71,7 +71,8 @@ def test_rates(text, value):
     ("11/04/2026", False, date(2026, 11, 4)), ("11/04/2026", True, date(2026, 4, 11)), ("14.11.2026", None, date(2026, 11, 14)),
     ("Nov 4, 2026", None, date(2026, 11, 4)), ("4 November 2026", None, date(2026, 11, 4)), ("04-Nov-26", None, date(2026, 11, 4)),
     ("2026-11-04", None, date(2026, 11, 4)), ("4. März 2026", None, date(2026, 3, 4)), ("25/12/2026", None, date(2026, 12, 25)),
-    ("Aug 6.2026", None, date(2026, 8, 6)), ("Sep 15. 2026", None, date(2026, 9, 15)), ("Issued10 Oct 2026", None, date(2026, 10, 10)), ("Due:10/11/2026", True, date(2026, 11, 10)),
+    ("Aug 6.2026", None, date(2026, 8, 6)), ("14 Aug 2026.", None, date(2026, 8, 14)), ("23Sep 2026", None, date(2026, 9, 23)),
+    ("Sep 15. 2026", None, date(2026, 9, 15)), ("Issued10 Oct 2026", None, date(2026, 10, 10)), ("Due:10/11/2026", True, date(2026, 11, 10)),
 ])
 def test_dates(text, day_first, expected):
     assert v.parse_date(text, day_first) == (expected, False)
@@ -81,7 +82,7 @@ def test_a_date_with_two_meanings_is_not_guessed():
     assert v.parse_date("11/04/2026") == (None, True)
 
 
-@pytest.mark.parametrize("text", ["31/02/2026", "32.01.2026", "2026-13-01", "Foo 4, 2026", "2026", "4/2026", "Aug 62026", "Aug6, 2026", "Oct10 2026", "Rev2 10 Oct 2026"])
+@pytest.mark.parametrize("text", ["31/02/2026", "32.01.2026", "2026-13-01", "Foo 4, 2026", "2026", "4/2026", "Aug 62026", "Aug6, 2026", "Oct10 2026", "Rev2 10 Oct 2026", "Aug10/11/2026"])
 def test_impossible_dates(text):
     assert v.parse_date(text, True)[0] is None
 

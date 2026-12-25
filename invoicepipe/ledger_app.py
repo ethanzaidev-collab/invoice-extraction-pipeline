@@ -11,6 +11,7 @@ from typing import Any
 
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 
 def accounts(bill: dict[str, Any]) -> str:
@@ -19,6 +20,7 @@ def accounts(bill: dict[str, Any]) -> str:
 
 def create_app() -> FastAPI:
     app = FastAPI(title="Demo ledger", docs_url=None, redoc_url=None, openapi_url=None)
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"], www_redirect=False)
     bills: dict[str, dict[str, Any]] = {}
     lock = threading.Lock()
 

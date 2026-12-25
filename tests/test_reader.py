@@ -5,7 +5,9 @@ from __future__ import annotations
 import io
 import json
 import os
+import subprocess
 import zlib
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -13,9 +15,10 @@ import pikepdf
 import pytest
 from conftest import DATA
 
-from invoicepipe import sandbox
+from invoicepipe import reader, sandbox
 from invoicepipe.config import Settings
 from invoicepipe.reader import Limits, Unreadable, _unglue, read, sniff
+from invoicepipe.words import Document
 
 
 def pdf(content: bytes, pages: int = 1, size=(595, 842), **save) -> bytes:
@@ -173,6 +176,30 @@ def test_a_file_is_read_in_the_sandbox(tmp_path):
     doc = sandbox.read_file(source, tmp_path / "pages", Settings())
     assert len(doc.pages) == 2
     assert sorted(p.name for p in (tmp_path / "pages").iterdir()) == ["page-1.jpg", "page-2.jpg"]
+
+
+def test_a_link_left_by_the_reader_is_not_followed(tmp_path, monkeypatch):
+    """A reader taken over by a file could otherwise leave the app's own files behind as page pictures."""
+    secret = tmp_path / "secret_key"
+    secret.write_text("do not show")
+
+    def fake(command, cwd, **options):
+        Path(cwd, "result.json").write_text(json.dumps({"document": Document().to_json()}))
+        Path(cwd, "page-1.jpg").symlink_to(secret)
+        Path(cwd, "page-2.jpg").write_bytes(b"picture")
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(sandbox.subprocess, "run", fake)
+    sandbox.read_file(tmp_path / "x", tmp_path / "pages", Settings())
+    assert [p.name for p in (tmp_path / "pages").iterdir()] == ["page-2.jpg"]
+
+
+def test_endless_words_and_endless_text_do_not_leave_the_sandbox(monkeypatch):
+    long = read(pdf(BODY + b"BT /F 6 Tf 20 600 Td (" + b"7" * 420 + b") Tj ET", size=(1600, 842)), Limits())
+    assert max(len(w.text) for w in long.words) == reader.MOST_LETTERS
+    monkeypatch.setattr(reader, "MOST_WORDS", 5)
+    with pytest.raises(Unreadable, match="far more text"):
+        read(pdf(BODY), Limits())
 
 
 def test_a_reader_that_dies_is_an_error_message_and_not_a_crash(tmp_path, monkeypatch):

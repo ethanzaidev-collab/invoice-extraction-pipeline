@@ -182,10 +182,11 @@ def test_the_demo_ledger_honours_its_key():
 
     from invoicepipe.ledger_app import create_app
 
-    ledger = DemoLedger("", TestClient(create_app()))
+    ledger = DemoLedger("", TestClient(create_app(), base_url="http://127.0.0.1:8231"))
     assert ledger.send({"total": "1.00"}, "k1") == ledger.send({"total": "1.00"}, "k1")
     assert ledger.send({"total": "1.00"}, "k2") != ledger.send({"total": "1.00"}, "k1")
     assert len(ledger.client.get("/api/bills").json()) == 2
+    assert ledger.client.get("/api/bills", headers={"Host": "evil.example"}).status_code == 400
 
 
 def test_spreadsheet_formulas_are_defused():

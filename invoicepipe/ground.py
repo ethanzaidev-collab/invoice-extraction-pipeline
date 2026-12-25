@@ -16,6 +16,7 @@ The place on the page always comes from the words. An extractor cannot supply po
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import asdict, dataclass, field
 from decimal import Decimal
 from typing import Any
@@ -116,6 +117,7 @@ def canonical(kind: str, text: str, hints: Hints = Hints()) -> tuple[str | None,
     if kind == "id":
         body = body.strip(".:# ")
         return (body, "") if re.search(r"\d", body) and len(body) <= 40 else (None, "does not look like a number or code")
+    body = "".join(c for c in body if unicodedata.category(c) not in ("Cc", "Cf", "Co", "Cn", "Cs"))  # letters nobody sees, or that turn the text around
     return (body, "") if body else (None, "is empty")
 
 

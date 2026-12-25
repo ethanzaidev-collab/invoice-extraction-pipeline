@@ -133,7 +133,7 @@ def parse_date(text: str, day_first: bool | None = None) -> tuple[date | None, b
     ``04/11/2026`` is 4 November in London and 11 April in New York. ``day_first`` settles
     it when the country is known. Without it, such a date comes back as ambiguous.
     """
-    body = clean(text).strip(",;")
+    body = clean(text).strip(",;. ")
     if _foreign_digits(body):
         return None, False
     label = re.match(r"([^\W\d]{3,})[.:]?(?=\d)", body)  # "Issued10 Oct 2026", a space lost in a scan
@@ -150,7 +150,7 @@ def parse_date(text: str, day_first: bool | None = None) -> tuple[date | None, b
                 return _make(year, *((second, first) if first > 12 else (first, second))), False
             return None, True
         return _make(year, *((second, first) if day_first else (first, second))), False
-    if match := re.fullmatch(r"(\d{1,2})[. -]{1,2}([^\W\d]+)\.?[ -](\d{4}|\d{2})", body):
+    if match := re.fullmatch(r"(\d{1,2})[. -]{0,2}([^\W\d]+)\.?[ -](\d{4}|\d{2})", body):
         month = _MONTHS.get(match[2].lower())
         return (_make(int(match[3]), month, int(match[1])) if month else None), False
     if match := re.fullmatch(r"([^\W\d]+)\.? (\d{1,2})(?:,? |[.,] ?)(\d{4})", body):  # "Aug 6.2026" is a comma read as a point

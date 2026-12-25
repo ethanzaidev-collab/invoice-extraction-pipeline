@@ -57,6 +57,8 @@ def main() -> None:
     if args.publish:
         target = ROOT / "eval" / "results.json"
         old = json.loads(target.read_text(encoding="utf-8"))["reports"] if target.exists() else []
+        if args.split == "test" and any(r["split"] == "test" for r in old):
+            raise SystemExit("The test split is measured once, and its first result is already published in eval/results.json.")
         reports = [r for r in old if r["split"] != args.split] + [{k: v for k, v in report.items() if k != "details"}]
         target.write_text(json.dumps({"reports": sorted(reports, key=lambda r: r["split"], reverse=True)}, indent=1) + "\n", encoding="utf-8")
     totals = sum(s["right"] for s in report["fields"]["Total"].values())

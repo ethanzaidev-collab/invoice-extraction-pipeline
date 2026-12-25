@@ -458,7 +458,9 @@ def _on_the_page(ext: Extraction, doc: Document, vendor: dict | None, orders: di
         out.append(Check("other_account", False, f"The page also names the account {others[0][:4]} ... {others[0][-4:]}, which is not the one on file.", "high"))
     if not named and ours in accounts:
         out.append(Check("overlooked", False, "The page names a bank account that was not picked up.", fields=["bank_account"]))
-    elif f["bank_account"].status != "corrected" and (rest := sorted({n for _, n in account_like(doc)} - accounts - {ours, named})):
+    # The start of a known account is that account, wrapped onto the next line.
+    rest = sorted(n for n in {n for _, n in account_like(doc)} - accounts if not ours.startswith(n) and not named.startswith(n))
+    if rest and f["bank_account"].status != "corrected" and (named or ours not in accounts):
         # A character may have been misread, so the check digits say nothing about whose account it is.
         out.append(Check("overlooked", False, f"The page holds {rest[0][:4]} ... {rest[0][-4:]}, which looks like a bank account but could not be read with certainty.", fields=["bank_account"]))
     texts = {w.text.strip(".,;:()").upper() for w in doc.words}

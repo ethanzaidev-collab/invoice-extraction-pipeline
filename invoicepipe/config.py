@@ -38,6 +38,8 @@ class Settings:
     ledger: str = field(default_factory=lambda: (os.environ.get("LEDGER") or "demo").strip().lower())
     ledger_url: str = field(default_factory=lambda: os.environ.get("LEDGER_URL") or "http://127.0.0.1:8231")
 
+    allowed_hosts: tuple[str, ...] = field(default_factory=lambda: tuple(x.strip() for x in (os.environ.get("ALLOWED_HOSTS") or "127.0.0.1,localhost").split(",") if x.strip()))
+
     @property
     def today(self) -> date:
         return date.fromisoformat(self.as_of) if self.as_of else date.today()

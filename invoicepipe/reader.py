@@ -30,6 +30,8 @@ from invoicepipe.words import Document, PageInfo, Word, layer_words, number_line
 DPI = 170
 MAX_PIXELS = 24_000_000
 MAX_SIDE_POINTS = 4000
+MOST_WORDS = 40_000  # twenty full pages of text have about 15,000
+MOST_LETTERS = 300  # in one word: enough for a payment link
 SMALLEST_READABLE = 3.2  # points, height of the character cell
 
 
@@ -429,8 +431,10 @@ def read(data: bytes, limits: Limits, pages_dir: Path | None = None) -> Document
 
     def finish_page(index: int, image: np.ndarray, page_words: list[Word], info: PageInfo) -> None:
         for word in page_words:
-            word.page = index
+            word.page, word.text = index, word.text[:MOST_LETTERS]
         words.extend(page_words)
+        if len(words) + len(hidden) > MOST_WORDS:
+            raise Unreadable("The file holds far more text than an invoice.")
         doc.pages.append(info)
         if pages_dir is not None:
             cv2.imwrite(str(pages_dir / f"page-{index + 1}.jpg"), image, [cv2.IMWRITE_JPEG_QUALITY, 82])
@@ -472,7 +476,7 @@ def read(data: bytes, limits: Limits, pages_dir: Path | None = None) -> Document
                 layer = [] if _is_picture_page(page) else layer_words(page)
                 seen, unseen = split_hidden(layer, cv2.cvtColor(image, cv2.COLOR_BGR2GRAY), height) if layer else ([], [])
                 for word, _ in unseen:
-                    word.page = index
+                    word.page, word.text = index, word.text[:MOST_LETTERS]
                 hidden += unseen
                 if sum(len(w.text) for w in seen) < 25:
                     read_picture(index, image, (width, height))

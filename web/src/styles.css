@@ -47,6 +47,7 @@ input, textarea { background: var(--paper); border: 1px solid var(--soft); borde
 
 /* Inbox */
 .inbox { padding: 24px 28px 60px; display: grid; gap: 14px; align-content: start; width: 100%; max-width: 1400px; margin: 0 auto; }
+.inbox section { min-width: 0; }
 .inbox section + section { margin-top: 18px; }
 .drop { display: flex; align-items: center; justify-content: space-between; gap: 20px; border: 2px dashed var(--soft); padding: 18px 20px; }
 .drop.over { border-color: var(--blue); background: var(--paper); }
@@ -161,7 +162,9 @@ input, textarea { background: var(--paper); border: 1px solid var(--soft); borde
 .totals .off .cell { padding-block: 0; }
 
 .scores { background: var(--paper); margin-top: 20px; }
-.scores + .scores { margin-top: 28px; }
+.scores + .scores, .wide + .scores { margin-top: 28px; }
+.wide { overflow-x: auto; }
+.scores thead th::first-letter { text-transform: uppercase; }
 .scores + .after { margin-top: 20px; }
 .scores th, .scores td { padding: 7px 18px 7px 14px; border-bottom: 1px solid var(--faint); }
 .scores td { font-family: var(--figures); text-align: right; white-space: nowrap; word-spacing: -0.35ch; }
@@ -220,5 +223,6 @@ input, textarea { background: var(--paper); border: 1px solid var(--soft); borde
   .booked select { width: 8.5rem; text-overflow: ellipsis; }
   .lines td:first-child { overflow-wrap: anywhere; }
   .head { flex-wrap: wrap; gap: 8px; }
+  .scores th, .scores td { padding-inline: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

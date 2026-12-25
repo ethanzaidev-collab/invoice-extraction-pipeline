@@ -33,12 +33,12 @@ export function Results() {
       {reports.map((report) => (
         <section key={`${report.split}-${report.date}`}>
           <h2>{report.split === "test" ? "Test invoices, measured once" : "Development invoices"}</h2>
-          <p className="none">{report.invoices} synthetic invoices, values found by {[report.model, report.date].filter(Boolean).join(", ")}.</p>
+          <p className="none">{report.invoices} synthetic invoices, values found by {[report.model, report.date].filter(Boolean).join(", ")}. {report.split === "test" ? "Code and prompt were fixed before." : "The program was improved with these."}</p>
           <p>{report.passed} passed on their own, {report.passed_wrong} of them with a wrong value. Of {report.clean} correct invoices, {report.clean_to_person} went to a person.</p>
-          <table className="scores">
+          <div className="wide"><table className="scores">
             <thead><tr><th>Read exactly right</th>{report.groups.map((group) => <th key={group}>{group}</th>)}</tr></thead>
             <tbody>{Object.entries(report.fields).map(([name, scores]) => <tr key={name}><th>{name}</th>{report.groups.map((group) => <Cell key={group} score={scores[group]} />)}</tr>)}</tbody>
-          </table>
+          </table></div>
           <table className="scores">
             <thead><tr><th>Planted problems</th><th>Caught</th></tr></thead>
             <tbody>
