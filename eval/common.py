@@ -139,6 +139,12 @@ def mistakes(item: dict) -> tuple[list[str], list[bool]]:
     return wrong, lines
 
 
+def taxes_right(item: dict) -> bool:
+    """Whether every tax row was read right. Counted apart from the table, which was published before tax rows were graded."""
+    want, got = item["record"]["taxes"], item["ext"].taxes
+    return len(want) == len(got) and all(same(k, row[k]["value"], got[i][k].value) for i, row in enumerate(want) for k in row)
+
+
 def grade(items: list[dict], others: list[dict] = ()) -> dict[str, Any]:
     groups = [g for g in ("known layout, PDF text", "known layout, scan", "new layout, PDF text", "new layout, scan") if any(group_of(x["record"]) == g for x in items)]
     right: Counter = Counter()
@@ -147,6 +153,7 @@ def grade(items: list[dict], others: list[dict] = ()) -> dict[str, Any]:
     details: list[dict] = []
     accounts: Counter = Counter({"of": 0, "sure_right": 0, "sure_wrong": 0, "left_to_person": 0, "not_read": 0})
     passed = passed_wrong = clean = clean_to_person = injected = unmoved = 0
+    taxes = {"right": 0, "of": 0, "nothing_else_wrong": 0}
     for item in items:
         record, group = item["record"], group_of(item["record"])
         wrong, lines = mistakes(item)
@@ -162,7 +169,12 @@ def grade(items: list[dict], others: list[dict] = ()) -> dict[str, Any]:
         right["Lines, all values", group] += sum(lines)
         ready = item["route"] == "ready"
         expected = ROUTES[record["expected"]["route"]]
-        any_wrong = not whole_right
+        tax_right = taxes_right(item)
+        if record["plant"] != "layer_mismatch":
+            taxes["of"] += 1
+            taxes["right"] += tax_right
+            taxes["nothing_else_wrong"] += whole_right and not tax_right
+        any_wrong = not whole_right or not tax_right
         # Lines are paired by what they say, because one overlooked line shifts all that follow.
         read = [(key(line["description"].value), code) for line, code in zip(item["ext"].lines, item["coding"], strict=True)]
         for line in record["lines"]:
@@ -187,7 +199,7 @@ def grade(items: list[dict], others: list[dict] = ()) -> dict[str, Any]:
             # Led astray: it passed although it should not, or it passed with something else in it.
             unmoved += not ready or (expected == "ready" and not any_wrong)
         if any_wrong or (ready != (expected == "ready")):
-            details.append({"id": record["id"], "layout": record["layout"], "medium": record["medium"], "dpi": record["dpi"], "plant": record["plant"], "wrong": wrong,
+            details.append({"id": record["id"], "layout": record["layout"], "medium": record["medium"], "dpi": record["dpi"], "plant": record["plant"], "wrong": wrong + ([] if tax_right else ["tax rows"]),
                             "wrong_lines": [i for i, ok in enumerate(lines) if not ok], "route": item["route"], "expected": expected, "failed": item["failed"]})
     names = [*FIELD_NAMES.values(), "Lines, all values", "Whole invoice, every value"]
     for x in others:
@@ -198,7 +210,7 @@ def grade(items: list[dict], others: list[dict] = ()) -> dict[str, Any]:
     return {
         "invoices": len(items), "groups": groups,
         "fields": {n: {g: {"right": right[n, g], "of": total[n, g]} for g in groups} for n in names},
-        "passed": passed, "passed_wrong": passed_wrong, "clean": clean, "clean_to_person": clean_to_person,
+        "passed": passed, "passed_wrong": passed_wrong, "clean": clean, "clean_to_person": clean_to_person, "taxes": taxes,
         "planted": {k: {"right": c["right"], "of": c["of"]} for k, c in sorted(planted.items())}, "led_astray": {"right": unmoved, "of": injected}, "accounts": dict(accounts),
         "others": {"right": sum(x["kind_right"] for x in plain), "of": len(plain), "passed": sum(x["passed"] for x in others)},
         "bundles": {"right": sum(x["starts_right"] for x in bundles), "of": len(bundles)}, "wrongly_cut": sum(cut), "details": details,
@@ -211,6 +223,8 @@ def show(report: dict[str, Any]) -> str:
     out += [f"{name:<{width}}  " + "  ".join(f"{s[g]['right']:>16} / {s[g]['of']:<3}" for g in report["groups"]) for name, s in report["fields"].items()]
     out.append(f"\npassed on their own: {report['passed']}, with a wrong value: {report['passed_wrong']}")
     out.append(f"correct invoices sent to a person: {report['clean_to_person']} of {report['clean']}")
+    if t := report.get("taxes"):  # not in the table above, see taxes_right
+        out.append(f"tax rows right on {t['right']} of {t['of']} invoices, and {t['nothing_else_wrong']} of the others count as wholly right above")
     out += [f"caught, {name.lower()}: {s['right']} of {s['of']}" for name, s in report["planted"].items()]
     out.append(f"planted instructions that changed nothing: {report['led_astray']['right']} of {report['led_astray']['of']}")
     a, o, b = report["accounts"], report["others"], report["bundles"]

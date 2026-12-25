@@ -54,6 +54,20 @@ def test_a_wrong_value_that_passed_is_counted(items):
     assert victim["record"]["id"] in {d["id"] for d in after["details"]}
 
 
+def test_a_wrong_tax_row_that_passed_is_counted(items):
+    """Tax rows are graded apart from the published table, but never let through."""
+    before = common.grade(items)
+    spoiled = [dict(x) for x in items]
+    victim = next(x for x in spoiled if x["route"] == "ready" and x["record"]["taxes"])
+    victim["record"] = copy.deepcopy(victim["record"])
+    victim["record"]["taxes"][0]["rate"]["value"] = "99.00"
+    after = common.grade(spoiled)
+    assert (before["passed_wrong"], after["passed_wrong"]) == (0, 1)
+    assert after["taxes"] == {"right": before["taxes"]["right"] - 1, "of": before["taxes"]["of"], "nothing_else_wrong": before["taxes"]["nothing_else_wrong"] + 1}
+    assert after["fields"] == before["fields"]
+    assert "tax rows" in next(d for d in after["details"] if d["id"] == victim["record"]["id"])["wrong"]
+
+
 def test_a_planted_fault_that_passed_is_counted(items):
     loose = [{**x, "route": "ready"} for x in items]
     report = common.grade(loose)
@@ -181,6 +195,12 @@ def test_the_readme_says_what_was_measured():
         report["model"], f"python eval/replay_eval.py eval/blind_run_{report['split']}.json",
     ):
         assert sentence in readme, sentence
+    # Tax rows were graded after the table was published, from the saved replies.
+    from replay_eval import answers_from
+
+    taxes = common.grade(common.run_split("test", *answers_from(ROOT / "eval" / "blind_run_test.json", "test")))
+    assert taxes["passed_wrong"] == 0 and taxes["taxes"]["of"] - taxes["taxes"]["right"] == 3 and taxes["taxes"]["nothing_else_wrong"] == 1
+    assert f"they are right on {taxes['taxes']['right']} of {taxes['taxes']['of']} invoices. The other three are scans that went to a person, and one of them" in readme
     entry = (ROOT / "docs" / "upwork_portfolio_entry.md").read_text(encoding="utf-8")
     right, of = (sum(scores[k] for scores in header.values()) for k in ("right", "of"))
     for sentence in (
