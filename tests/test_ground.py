@@ -86,6 +86,14 @@ def test_a_doubt_from_the_second_reading_is_kept():
     assert found.status == "doubtful" and "WT-04327" in found.note
 
 
+@pytest.mark.parametrize(("source", "answer", "status"), [("ocr", "S287.20", "doubtful"), ("ocr", "$287.20", "doubtful"), ("ocr", "$5287.20", "unconfirmed"), ("text", "S287.20", "unconfirmed")])
+def test_a_misread_sign_is_only_repaired_on_a_scan_and_stays_in_doubt(source, answer, status):
+    doc = page("S287.20")
+    doc.words[0].source = source
+    found = one("total", {"value": answer, "words": [1]}, doc)
+    assert found.status == status and (found.value == "287.20" or status == "unconfirmed")
+
+
 json_values = st.recursive(st.none() | st.booleans() | st.integers(-5, 30) | st.floats(allow_nan=False) | st.text(max_size=12),
                            lambda x: st.lists(x, max_size=4) | st.dictionaries(st.sampled_from([*FIELDS, "value", "words", "fields", "lines", "taxes", "status"]), x, max_size=5), max_leaves=25)
 

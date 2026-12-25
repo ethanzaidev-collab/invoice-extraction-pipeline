@@ -1,0 +1,12835 @@
+{
+ "about": {
+  "model": "Claude Sonnet 5.6",
+  "date": "2026-12-25",
+  "how": "blind stand-in, ten requests per session",
+  "prompt": "0780b413a20addf8"
+ },
+ "asked": [
+  "q025119",
+  "q042b05",
+  "q0694f5",
+  "q0881d4",
+  "q08b331",
+  "q0b6e54",
+  "q0bf92b",
+  "q0c24dc",
+  "q0c49d9",
+  "q0fc1a4",
+  "q1389f4",
+  "q145743",
+  "q148f9f",
+  "q175e2e",
+  "q176288",
+  "q1a8100",
+  "q1b4f14",
+  "q1dcff5",
+  "q21a64a",
+  "q22cdc9",
+  "q2477df",
+  "q25065a",
+  "q273a11",
+  "q274d3d",
+  "q293306",
+  "q295bd0",
+  "q2c5426",
+  "q2f1f5f",
+  "q35ec34",
+  "q3798c7",
+  "q3a48e0",
+  "q3ad646",
+  "q3c9ccc",
+  "q3da68d",
+  "q3ead3c",
+  "q418f95",
+  "q461ae7",
+  "q46d26a",
+  "q4c081b",
+  "q4e9459"
+ ],
+ "replies": {
+  "q025119": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Kestrelby Couriers Pte. Ltd.",
+     "words": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "M0-0000007-0",
+     "words": [
+      15
+     ]
+    },
+    "invoice_number": {
+     "value": "KC007807",
+     "words": [
+      18
+     ]
+    },
+    "issue_date": {
+     "value": "22 Nov 2026",
+     "words": [
+      20,
+      21,
+      22
+     ]
+    },
+    "due_date": {
+     "value": "06 Dec 2026",
+     "words": [
+      24,
+      25,
+      26
+     ]
+    },
+    "currency": {
+     "value": "(S$)",
+     "words": [
+      44
+     ]
+    },
+    "po_number": {
+     "value": "PO-43463",
+     "words": [
+      28
+     ]
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** ***",
+     "words": [
+      87,
+      88,
+      89,
+      90,
+      91,
+      92
+     ]
+    },
+    "subtotal": {
+     "value": "S$2,389.16",
+     "words": [
+      77
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "S$215.02",
+     "words": [
+      80
+     ]
+    },
+    "total": {
+     "value": "S$2,604.18",
+     "words": [
+      83
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       47,
+       48
+      ]
+     },
+     "quantity": {
+      "value": "9",
+      "words": [
+       49
+      ]
+     },
+     "unit_price": {
+      "value": "71.50",
+      "words": [
+       50
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "643.50",
+      "words": [
+       51
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       52,
+       53
+      ]
+     },
+     "quantity": {
+      "value": "10",
+      "words": [
+       54
+      ]
+     },
+     "unit_price": {
+      "value": "48.11",
+      "words": [
+       55
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "481.10",
+      "words": [
+       56
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       57,
+       58,
+       59,
+       60
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       61
+      ]
+     },
+     "unit_price": {
+      "value": "136.05",
+      "words": [
+       62
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "136.05",
+      "words": [
+       63
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       64,
+       65
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       66
+      ]
+     },
+     "unit_price": {
+      "value": "87.16",
+      "words": [
+       67
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "958.76",
+      "words": [
+       68
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       69,
+       70,
+       71,
+       72
+      ]
+     },
+     "quantity": {
+      "value": "5",
+      "words": [
+       73
+      ]
+     },
+     "unit_price": {
+      "value": "33.95",
+      "words": [
+       74
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "169.35",
+      "words": [
+       75
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "9%",
+      "words": [
+       79
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "S$215.02",
+      "words": [
+       80
+      ]
+     }
+    }
+   ]
+  },
+  "q042b05": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Cobbleray Plumbing Parts Pte. Ltd.",
+     "words": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "M0-0000010-0",
+     "words": [
+      17
+     ]
+    },
+    "invoice_number": {
+     "value": "CPP/2026/05443",
+     "words": [
+      22
+     ]
+    },
+    "issue_date": {
+     "value": "01/10/2026",
+     "words": [
+      27
+     ]
+    },
+    "due_date": {
+     "value": "31/10/2026",
+     "words": [
+      35
+     ]
+    },
+    "currency": {
+     "value": "SGD",
+     "words": [
+      82
+     ]
+    },
+    "po_number": {
+     "value": "PO-44248",
+     "words": [
+      41
+     ]
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      86,
+      87,
+      88,
+      89,
+      90,
+      91
+     ]
+    },
+    "subtotal": {
+     "value": "480.40",
+     "words": [
+      70
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "39.55",
+     "words": [
+      74
+     ]
+    },
+    "tax_total": {
+     "value": "46.80",
+     "words": [
+      79
+     ]
+    },
+    "total": {
+     "value": "566.75",
+     "words": [
+      83
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       52,
+       53,
+       54
+      ]
+     },
+     "quantity": {
+      "value": "35",
+      "words": [
+       55
+      ]
+     },
+     "unit_price": {
+      "value": "12.75",
+      "words": [
+       56
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "446.25",
+      "words": [
+       57
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       59,
+       60,
+       61,
+       62,
+       63,
+       64
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       65
+      ]
+     },
+     "unit_price": {
+      "value": "34.15",
+      "words": [
+       66
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "34.15",
+      "words": [
+       67
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "9%",
+      "words": [
+       77
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "46.80",
+      "words": [
+       79
+      ]
+     }
+    }
+   ]
+  },
+  "q0694f5": {
+   "doc_type": "invoice",
+   "starts": [
+    1,
+    2,
+    3
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Kestrelby Couriers Pte. Ltd.",
+     "words": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "M0-0000007-0",
+     "words": [
+      15
+     ]
+    },
+    "invoice_number": {
+     "value": "KC009234",
+     "words": [
+      18
+     ]
+    },
+    "issue_date": {
+     "value": "04 Dec 2026",
+     "words": [
+      20,
+      21,
+      22
+     ]
+    },
+    "due_date": {
+     "value": "18 Dec 2026",
+     "words": [
+      24,
+      25,
+      26
+     ]
+    },
+    "currency": {
+     "value": "(S$)",
+     "words": [
+      42
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** ***",
+     "words": [
+      93,
+      94,
+      95,
+      96,
+      97,
+      98
+     ]
+    },
+    "subtotal": {
+     "value": "S$1,347.57",
+     "words": [
+      83
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "S$121.28",
+     "words": [
+      86
+     ]
+    },
+    "total": {
+     "value": "S$1,468.85",
+     "words": [
+      89
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       45,
+       46
+      ]
+     },
+     "quantity": {
+      "value": "8",
+      "words": [
+       47
+      ]
+     },
+     "unit_price": {
+      "value": "62.70",
+      "words": [
+       48
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "501.60",
+      "words": [
+       49
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       50,
+       51,
+       52,
+       53
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       54
+      ]
+     },
+     "unit_price": {
+      "value": "39.30",
+      "words": [
+       55
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "78.60",
+      "words": [
+       56
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       57,
+       58
+      ]
+     },
+     "quantity": {
+      "value": "6",
+      "words": [
+       59
+      ]
+     },
+     "unit_price": {
+      "value": "56.40",
+      "words": [
+       60
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "338.40",
+      "words": [
+       61
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       62,
+       63,
+       64
+      ]
+     },
+     "quantity": {
+      "value": "9",
+      "words": [
+       65
+      ]
+     },
+     "unit_price": {
+      "value": "16.78",
+      "words": [
+       66
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "151.02",
+      "words": [
+       67
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       68,
+       69,
+       70,
+       71
+      ]
+     },
+     "quantity": {
+      "value": "7",
+      "words": [
+       72
+      ]
+     },
+     "unit_price": {
+      "value": "33.25",
+      "words": [
+       73
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "232.75",
+      "words": [
+       74
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       75,
+       76,
+       77,
+       78
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       79
+      ]
+     },
+     "unit_price": {
+      "value": "22.60",
+      "words": [
+       80
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "45.20",
+      "words": [
+       81
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "9%",
+      "words": [
+       85
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "S$121.28",
+      "words": [
+       86
+      ]
+     }
+    }
+   ]
+  },
+  "q0881d4": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Wrenmoot Timber Co.",
+     "words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "00-1000001",
+     "words": [
+      14
+     ]
+    },
+    "invoice_number": {
+     "value": "WT-05745",
+     "words": [
+      28
+     ]
+    },
+    "issue_date": {
+     "value": "11/13/2026",
+     "words": [
+      33
+     ]
+    },
+    "due_date": {
+     "value": "12/13/2026",
+     "words": [
+      35
+     ]
+    },
+    "currency": {
+     "value": "$22,767.60",
+     "words": [
+      114
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      119,
+      120,
+      121,
+      122,
+      123,
+      124
+     ]
+    },
+    "subtotal": {
+     "value": "$2,213.94",
+     "words": [
+      105
+     ]
+    },
+    "discount": {
+     "value": "-$110.70",
+     "words": [
+      108
+     ]
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "$173.52",
+     "words": [
+      112
+     ]
+    },
+    "total": {
+     "value": "$22,767.60",
+     "words": [
+      114
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       41,
+       42,
+       43
+      ]
+     },
+     "quantity": {
+      "value": "19",
+      "words": [
+       44
+      ]
+     },
+     "unit_price": {
+      "value": "4.40",
+      "words": [
+       45
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "83.60",
+      "words": [
+       46
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       47,
+       48,
+       49
+      ]
+     },
+     "quantity": {
+      "value": "22",
+      "words": [
+       50
+      ]
+     },
+     "unit_price": {
+      "value": "3.50",
+      "words": [
+       51
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "77.00",
+      "words": [
+       52
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       53,
+       54,
+       55,
+       56,
+       57
+      ]
+     },
+     "quantity": {
+      "value": "4.5",
+      "words": [
+       58
+      ]
+     },
+     "unit_price": {
+      "value": "11.29",
+      "words": [
+       59
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "50.81",
+      "words": [
+       60
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       61,
+       62,
+       63,
+       64,
+       65
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       66
+      ]
+     },
+     "unit_price": {
+      "value": "21.60",
+      "words": [
+       67
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "43.20",
+      "words": [
+       68
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       69,
+       70,
+       71,
+       72
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       73
+      ]
+     },
+     "unit_price": {
+      "value": "31.45",
+      "words": [
+       74
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "62.90",
+      "words": [
+       75
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       76,
+       77,
+       78,
+       79
+      ]
+     },
+     "quantity": {
+      "value": "10",
+      "words": [
+       80
+      ]
+     },
+     "unit_price": {
+      "value": "35.32",
+      "words": [
+       81
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "353.20",
+      "words": [
+       82
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       83,
+       84,
+       85,
+       86
+      ]
+     },
+     "quantity": {
+      "value": "12",
+      "words": [
+       87
+      ]
+     },
+     "unit_price": {
+      "value": "34.14",
+      "words": [
+       88
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "409.68",
+      "words": [
+       89
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       90,
+       91,
+       92,
+       93,
+       94
+      ]
+     },
+     "quantity": {
+      "value": "7",
+      "words": [
+       95
+      ]
+     },
+     "unit_price": {
+      "value": "85.85",
+      "words": [
+       96
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "600.95",
+      "words": [
+       97
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       98,
+       99,
+       100
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       101
+      ]
+     },
+     "unit_price": {
+      "value": "133.15",
+      "words": [
+       102
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "532.60",
+      "words": [
+       103
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "8.25%",
+      "words": [
+       111
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "$173.52",
+      "words": [
+       112
+      ]
+     }
+    }
+   ]
+  },
+  "q08b331": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Pexforth Office Supply Inc.",
+     "words": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "00-1000009",
+     "words": [
+      8
+     ]
+    },
+    "invoice_number": {
+     "value": "PX00005904",
+     "words": [
+      31
+     ]
+    },
+    "issue_date": {
+     "value": "11/12/26",
+     "words": [
+      32
+     ]
+    },
+    "due_date": {
+     "value": "12/12/26",
+     "words": [
+      33
+     ]
+    },
+    "currency": {
+     "value": "$2,029.71",
+     "words": [
+      107
+     ]
+    },
+    "po_number": {
+     "value": "PO-48046",
+     "words": [
+      34
+     ]
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      112,
+      113,
+      114,
+      115,
+      116,
+      117
+     ]
+    },
+    "subtotal": {
+     "value": "$1,864.26",
+     "words": [
+      100
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "$165.45",
+     "words": [
+      104
+     ]
+    },
+    "total": {
+     "value": "$2,029.71",
+     "words": [
+      107
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       56,
+       57,
+       58,
+       59,
+       60,
+       61
+      ]
+     },
+     "quantity": {
+      "value": "12",
+      "words": [
+       63
+      ]
+     },
+     "unit_price": {
+      "value": "51.74",
+      "words": [
+       62
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "620.88",
+      "words": [
+       64
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       66,
+       67
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       69
+      ]
+     },
+     "unit_price": {
+      "value": "20.75",
+      "words": [
+       68
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "41.50",
+      "words": [
+       70
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       72,
+       73,
+       74
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       76
+      ]
+     },
+     "unit_price": {
+      "value": "115.44",
+      "words": [
+       75
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "346.32",
+      "words": [
+       77
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       79,
+       80,
+       81
+      ]
+     },
+     "quantity": {
+      "value": "30",
+      "words": [
+       83
+      ]
+     },
+     "unit_price": {
+      "value": "14.40",
+      "words": [
+       82
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "432.00",
+      "words": [
+       84
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       86,
+       87
+      ]
+     },
+     "quantity": {
+      "value": "12",
+      "words": [
+       89
+      ]
+     },
+     "unit_price": {
+      "value": "24.67",
+      "words": [
+       88
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "296.04",
+      "words": [
+       90
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       92,
+       93,
+       94,
+       95
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       97
+      ]
+     },
+     "unit_price": {
+      "value": "127.52",
+      "words": [
+       96
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "127.52",
+      "words": [
+       98
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "8.875%:",
+      "words": [
+       103
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "$165.45",
+      "words": [
+       104
+      ]
+     }
+    }
+   ]
+  },
+  "q0b6e54": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Wrenmoot Timber Co.",
+     "words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "00-1000001",
+     "words": [
+      14
+     ]
+    },
+    "invoice_number": {
+     "value": "WT-05326",
+     "words": [
+      28
+     ]
+    },
+    "issue_date": {
+     "value": "12/01/2026",
+     "words": [
+      33
+     ]
+    },
+    "due_date": {
+     "value": "12/31/2026",
+     "words": [
+      35
+     ]
+    },
+    "currency": {
+     "value": "$8,310.29",
+     "words": [
+      276
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      281,
+      282,
+      283,
+      284,
+      285,
+      286
+     ]
+    },
+    "subtotal": {
+     "value": "$7,634.09",
+     "words": [
+      268
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "$42.85",
+     "words": [
+      270
+     ]
+    },
+    "tax_total": {
+     "value": "$633.35",
+     "words": [
+      274
+     ]
+    },
+    "total": {
+     "value": "$8,310.29",
+     "words": [
+      276
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       41,
+       42,
+       43
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       44
+      ]
+     },
+     "unit_price": {
+      "value": "104.20",
+      "words": [
+       45
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "312.60",
+      "words": [
+       46
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       47,
+       48,
+       49,
+       50,
+       51
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       52
+      ]
+     },
+     "unit_price": {
+      "value": "30.85",
+      "words": [
+       53
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "339.35",
+      "words": [
+       54
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       55,
+       56,
+       57,
+       58
+      ]
+     },
+     "quantity": {
+      "value": "12",
+      "words": [
+       59
+      ]
+     },
+     "unit_price": {
+      "value": "72.05",
+      "words": [
+       60
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "864.60",
+      "words": [
+       61
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       62,
+       63,
+       64,
+       65
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       66
+      ]
+     },
+     "unit_price": {
+      "value": "52.20",
+      "words": [
+       67
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "104.40",
+      "words": [
+       68
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       69,
+       70,
+       71
+      ]
+     },
+     "quantity": {
+      "value": "9",
+      "words": [
+       72
+      ]
+     },
+     "unit_price": {
+      "value": "5.19",
+      "words": [
+       73
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "46.71",
+      "words": [
+       74
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       75,
+       76,
+       77,
+       78
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       79
+      ]
+     },
+     "unit_price": {
+      "value": "84.52",
+      "words": [
+       80
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "929.72",
+      "words": [
+       81
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       82,
+       83,
+       84
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       85
+      ]
+     },
+     "unit_price": {
+      "value": "120.70",
+      "words": [
+       86
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "241.40",
+      "words": [
+       87
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       88,
+       89,
+       90,
+       91,
+       92
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       93
+      ]
+     },
+     "unit_price": {
+      "value": "45.84",
+      "words": [
+       94
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "504.24",
+      "words": [
+       95
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       96,
+       97,
+       98
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       99
+      ]
+     },
+     "unit_price": {
+      "value": "5.83",
+      "words": [
+       100
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "64.13",
+      "words": [
+       101
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       102,
+       103,
+       104
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       105
+      ]
+     },
+     "unit_price": {
+      "value": "144.78",
+      "words": [
+       106
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "144.78",
+      "words": [
+       107
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       108,
+       109,
+       110,
+       111
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       112
+      ]
+     },
+     "unit_price": {
+      "value": "57.00",
+      "words": [
+       113
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "57.00",
+      "words": [
+       114
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       115,
+       116,
+       117,
+       118,
+       119
+      ]
+     },
+     "quantity": {
+      "value": "8",
+      "words": [
+       120
+      ]
+     },
+     "unit_price": {
+      "value": "22.63",
+      "words": [
+       121
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "181.04",
+      "words": [
+       122
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       123,
+       124,
+       125,
+       126
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       127
+      ]
+     },
+     "unit_price": {
+      "value": "32.02",
+      "words": [
+       128
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "32.02",
+      "words": [
+       129
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       130,
+       131,
+       132,
+       133
+      ]
+     },
+     "quantity": {
+      "value": "6",
+      "words": [
+       134
+      ]
+     },
+     "unit_price": {
+      "value": "38.25",
+      "words": [
+       135
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "229.50",
+      "words": [
+       136
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       137,
+       138,
+       139
+      ]
+     },
+     "quantity": {
+      "value": "8",
+      "words": [
+       140
+      ]
+     },
+     "unit_price": {
+      "value": "3.90",
+      "words": [
+       141
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "31.20",
+      "words": [
+       142
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       143,
+       144,
+       145,
+       146,
+       147
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       148
+      ]
+     },
+     "unit_price": {
+      "value": "22.17",
+      "words": [
+       149
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "44.34",
+      "words": [
+       150
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       151,
+       152,
+       153,
+       154,
+       155
+      ]
+     },
+     "quantity": {
+      "value": "44",
+      "words": [
+       156
+      ]
+     },
+     "unit_price": {
+      "value": "7.60",
+      "words": [
+       157
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "334.40",
+      "words": [
+       158
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       159,
+       160,
+       161,
+       162,
+       163
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       164
+      ]
+     },
+     "unit_price": {
+      "value": "94.15",
+      "words": [
+       165
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "282.45",
+      "words": [
+       166
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       167,
+       168,
+       169
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       170
+      ]
+     },
+     "unit_price": {
+      "value": "128.56",
+      "words": [
+       171
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "128.56",
+      "words": [
+       172
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       173,
+       174,
+       175
+      ]
+     },
+     "quantity": {
+      "value": "12",
+      "words": [
+       176
+      ]
+     },
+     "unit_price": {
+      "value": "5.54",
+      "words": [
+       177
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "66.48",
+      "words": [
+       178
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       179,
+       180,
+       181,
+       182,
+       183
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       184
+      ]
+     },
+     "unit_price": {
+      "value": "82.90",
+      "words": [
+       185
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "82.90",
+      "words": [
+       186
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       187,
+       188,
+       189
+      ]
+     },
+     "quantity": {
+      "value": "10",
+      "words": [
+       190
+      ]
+     },
+     "unit_price": {
+      "value": "85.80",
+      "words": [
+       191
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "858.00",
+      "words": [
+       192
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       202,
+       203,
+       204
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       205
+      ]
+     },
+     "unit_price": {
+      "value": "111.70",
+      "words": [
+       206
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "223.40",
+      "words": [
+       207
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       208,
+       209,
+       210,
+       211,
+       212
+      ]
+     },
+     "quantity": {
+      "value": "8",
+      "words": [
+       213
+      ]
+     },
+     "unit_price": {
+      "value": "18.10",
+      "words": [
+       214
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "144.80",
+      "words": [
+       215
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       216,
+       217,
+       218,
+       219,
+       220
+      ]
+     },
+     "quantity": {
+      "value": "24.5",
+      "words": [
+       221
+      ]
+     },
+     "unit_price": {
+      "value": "9.80",
+      "words": [
+       222
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "240.10",
+      "words": [
+       223
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       224,
+       225,
+       226,
+       227
+      ]
+     },
+     "quantity": {
+      "value": "5",
+      "words": [
+       228
+      ]
+     },
+     "unit_price": {
+      "value": "58.23",
+      "words": [
+       229
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "291.15",
+      "words": [
+       230
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       231,
+       232,
+       233,
+       234,
+       235
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       236
+      ]
+     },
+     "unit_price": {
+      "value": "11.40",
+      "words": [
+       237
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "125.40",
+      "words": [
+       238
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       239,
+       240,
+       241,
+       242
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       243
+      ]
+     },
+     "unit_price": {
+      "value": "68.41",
+      "words": [
+       244
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "68.41",
+      "words": [
+       245
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       246,
+       247,
+       248
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       249
+      ]
+     },
+     "unit_price": {
+      "value": "89.21",
+      "words": [
+       250
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "356.84",
+      "words": [
+       251
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       252,
+       253,
+       254,
+       255,
+       256
+      ]
+     },
+     "quantity": {
+      "value": "6",
+      "words": [
+       257
+      ]
+     },
+     "unit_price": {
+      "value": "9.02",
+      "words": [
+       258
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "54.12",
+      "words": [
+       259
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       260,
+       261,
+       262,
+       263
+      ]
+     },
+     "quantity": {
+      "value": "5",
+      "words": [
+       264
+      ]
+     },
+     "unit_price": {
+      "value": "50.01",
+      "words": [
+       265
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "250.05",
+      "words": [
+       266
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "8.25%",
+      "words": [
+       273
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "$633.35",
+      "words": [
+       274
+      ]
+     }
+    }
+   ]
+  },
+  "q0bf92b": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Tallowquist Glassworks LLC",
+     "words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "00-1000008",
+     "words": [
+      13
+     ]
+    },
+    "invoice_number": {
+     "value": "TG-269040",
+     "words": [
+      25
+     ]
+    },
+    "issue_date": {
+     "value": "November 6, 2026",
+     "words": [
+      26,
+      27,
+      28
+     ]
+    },
+    "due_date": {
+     "value": "December 21, 2026",
+     "words": [
+      29,
+      30,
+      31
+     ]
+    },
+    "currency": {
+     "value": "$1,180.86",
+     "words": [
+      89
+     ]
+    },
+    "po_number": {
+     "value": "PO-43258",
+     "words": [
+      32
+     ]
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      92,
+      93,
+      94,
+      95,
+      96,
+      97
+     ]
+    },
+    "subtotal": {
+     "value": "$1,076.36",
+     "words": [
+      78
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "$27.25",
+     "words": [
+      82
+     ]
+    },
+    "tax_total": {
+     "value": "$77.25",
+     "words": [
+      86
+     ]
+    },
+    "total": {
+     "value": "$1,180.86",
+     "words": [
+      89
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       59,
+       60,
+       61
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       58
+      ]
+     },
+     "unit_price": {
+      "value": "93.76",
+      "words": [
+       62
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "93.76",
+      "words": [
+       63
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       65,
+       66,
+       67
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       64
+      ]
+     },
+     "unit_price": {
+      "value": "123.15",
+      "words": [
+       68
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "492.60",
+      "words": [
+       69
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       71,
+       72,
+       73,
+       74
+      ]
+     },
+     "quantity": {
+      "value": "10",
+      "words": [
+       70
+      ]
+     },
+     "unit_price": {
+      "value": "49.00",
+      "words": [
+       75
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "490.00",
+      "words": [
+       76
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "(7%)",
+      "words": [
+       85
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "$77.25",
+      "words": [
+       86
+      ]
+     }
+    }
+   ]
+  },
+  "q0c24dc": {
+   "doc_type": "credit_note",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Murrowfenn Paints Ltd",
+     "words": [
+      4,
+      5,
+      6
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "GB000000004",
+     "words": [
+      9
+     ]
+    },
+    "invoice_number": {
+     "value": "CN-MP-2026-2743",
+     "words": [
+      21
+     ]
+    },
+    "issue_date": {
+     "value": "29 November 2026",
+     "words": [
+      22,
+      23,
+      24
+     ]
+    },
+    "due_date": {
+     "value": "",
+     "words": []
+    },
+    "currency": {
+     "value": "-£402.78",
+     "words": [
+      87
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      91,
+      92,
+      93,
+      94,
+      95,
+      96
+     ]
+    },
+    "subtotal": {
+     "value": "-£356.25",
+     "words": [
+      72
+     ]
+    },
+    "discount": {
+     "value": "£17.81",
+     "words": [
+      75
+     ]
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "-£64.34",
+     "words": [
+      81
+     ]
+    },
+    "total": {
+     "value": "-£402.78",
+     "words": [
+      87
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       48,
+       49,
+       50,
+       51
+      ]
+     },
+     "quantity": {
+      "value": "-3",
+      "words": [
+       53
+      ]
+     },
+     "unit_price": {
+      "value": "7.45",
+      "words": [
+       54
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       52
+      ]
+     },
+     "amount": {
+      "value": "-22.35",
+      "words": [
+       55
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       56,
+       57,
+       58,
+       59,
+       60,
+       61
+      ]
+     },
+     "quantity": {
+      "value": "-7",
+      "words": [
+       63
+      ]
+     },
+     "unit_price": {
+      "value": "47.70",
+      "words": [
+       64
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       62
+      ]
+     },
+     "amount": {
+      "value": "-333.90",
+      "words": [
+       65
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "20%",
+      "words": [
+       76
+      ]
+     },
+     "base": {
+      "value": "-£316.09",
+      "words": [
+       77
+      ]
+     },
+     "amount": {
+      "value": "-£63.22",
+      "words": [
+       78
+      ]
+     }
+    },
+    {
+     "rate": {
+      "value": "5%",
+      "words": [
+       82
+      ]
+     },
+     "base": {
+      "value": "-£22.35",
+      "words": [
+       83
+      ]
+     },
+     "amount": {
+      "value": "-£1.12",
+      "words": [
+       84
+      ]
+     }
+    }
+   ]
+  },
+  "q0c49d9": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Fennowick Textiles Ltd",
+     "words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "GB000000006",
+     "words": [
+      13
+     ]
+    },
+    "invoice_number": {
+     "value": "F06474,",
+     "words": [
+      15
+     ]
+    },
+    "issue_date": {
+     "value": "27 Nov 2026,",
+     "words": [
+      17,
+      18,
+      19
+     ]
+    },
+    "due_date": {
+     "value": "27 Dec 2026,",
+     "words": [
+      21,
+      22,
+      23
+     ]
+    },
+    "currency": {
+     "value": "£8,199.38",
+     "words": [
+      145
+     ]
+    },
+    "po_number": {
+     "value": "PO-41488",
+     "words": [
+      26
+     ]
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      148,
+      149,
+      150,
+      151,
+      152,
+      153
+     ]
+    },
+    "subtotal": {
+     "value": "£8,133.63",
+     "words": [
+      124
+     ]
+    },
+    "discount": {
+     "value": "-£244.01",
+     "words": [
+      128
+     ]
+    },
+    "shipping": {
+     "value": "£49.32",
+     "words": [
+      130
+     ]
+    },
+    "tax_total": {
+     "value": "",
+     "words": []
+    },
+    "total": {
+     "value": "£8,199.38",
+     "words": [
+      145
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       45,
+       46,
+       47,
+       48,
+       49
+      ]
+     },
+     "quantity": {
+      "value": "8",
+      "words": [
+       44
+      ]
+     },
+     "unit_price": {
+      "value": "85.20",
+      "words": [
+       50
+      ]
+     },
+     "tax_rate": {
+      "value": "0%",
+      "words": [
+       51
+      ]
+     },
+     "amount": {
+      "value": "681.60",
+      "words": [
+       52
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       54,
+       55,
+       56,
+       57,
+       58
+      ]
+     },
+     "quantity": {
+      "value": "17",
+      "words": [
+       53
+      ]
+     },
+     "unit_price": {
+      "value": "57.60",
+      "words": [
+       59
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       60
+      ]
+     },
+     "amount": {
+      "value": "979.20",
+      "words": [
+       61
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       63,
+       64,
+       65,
+       66,
+       67
+      ]
+     },
+     "quantity": {
+      "value": "6.5",
+      "words": [
+       62
+      ]
+     },
+     "unit_price": {
+      "value": "32.45",
+      "words": [
+       68
+      ]
+     },
+     "tax_rate": {
+      "value": "0%",
+      "words": [
+       69
+      ]
+     },
+     "amount": {
+      "value": "210.93",
+      "words": [
+       70
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       72,
+       73,
+       74,
+       75,
+       76
+      ]
+     },
+     "quantity": {
+      "value": "55",
+      "words": [
+       71
+      ]
+     },
+     "unit_price": {
+      "value": "38.61",
+      "words": [
+       77
+      ]
+     },
+     "tax_rate": {
+      "value": "0%",
+      "words": [
+       78
+      ]
+     },
+     "amount": {
+      "value": "2,123.55",
+      "words": [
+       79
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       81,
+       82,
+       83,
+       84,
+       85
+      ]
+     },
+     "quantity": {
+      "value": "17",
+      "words": [
+       80
+      ]
+     },
+     "unit_price": {
+      "value": "85.90",
+      "words": [
+       86
+      ]
+     },
+     "tax_rate": {
+      "value": "0%",
+      "words": [
+       87
+      ]
+     },
+     "amount": {
+      "value": "1,460.30",
+      "words": [
+       88
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       90,
+       91,
+       92,
+       93
+      ]
+     },
+     "quantity": {
+      "value": "10",
+      "words": [
+       89
+      ]
+     },
+     "unit_price": {
+      "value": "17.55",
+      "words": [
+       94
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       95
+      ]
+     },
+     "amount": {
+      "value": "175.50",
+      "words": [
+       96
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       98,
+       99,
+       100,
+       101
+      ]
+     },
+     "quantity": {
+      "value": "29",
+      "words": [
+       97
+      ]
+     },
+     "unit_price": {
+      "value": "11.80",
+      "words": [
+       102
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       103
+      ]
+     },
+     "amount": {
+      "value": "342.20",
+      "words": [
+       104
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       106,
+       107,
+       108
+      ]
+     },
+     "quantity": {
+      "value": "40",
+      "words": [
+       105
+      ]
+     },
+     "unit_price": {
+      "value": "13.40",
+      "words": [
+       109
+      ]
+     },
+     "tax_rate": {
+      "value": "0%",
+      "words": [
+       110
+      ]
+     },
+     "amount": {
+      "value": "536.00",
+      "words": [
+       111
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       113,
+       114,
+       115,
+       116,
+       117
+      ]
+     },
+     "quantity": {
+      "value": "39",
+      "words": [
+       112
+      ]
+     },
+     "unit_price": {
+      "value": "41.65",
+      "words": [
+       118
+      ]
+     },
+     "tax_rate": {
+      "value": "0%",
+      "words": [
+       119
+      ]
+     },
+     "amount": {
+      "value": "1,624.35",
+      "words": [
+       120
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "20%",
+      "words": [
+       133
+      ]
+     },
+     "base": {
+      "value": "£1,302.21",
+      "words": [
+       135
+      ]
+     },
+     "amount": {
+      "value": "£260.44",
+      "words": [
+       136
+      ]
+     }
+    },
+    {
+     "rate": {
+      "value": "0%",
+      "words": [
+       139
+      ]
+     },
+     "base": {
+      "value": "£6,636.73",
+      "words": [
+       141
+      ]
+     },
+     "amount": {
+      "value": "£0.00",
+      "words": [
+       142
+      ]
+     }
+    }
+   ]
+  },
+  "q0fc1a4": {
+   "doc_type": "reminder",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Cobbleray Plumbing Parts Pte. Ltd.",
+     "words": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "",
+     "words": []
+    },
+    "invoice_number": {
+     "value": "",
+     "words": []
+    },
+    "issue_date": {
+     "value": "06/09/2026",
+     "words": [
+      17
+     ]
+    },
+    "due_date": {
+     "value": "",
+     "words": []
+    },
+    "currency": {
+     "value": "",
+     "words": []
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "",
+     "words": []
+    },
+    "subtotal": {
+     "value": "",
+     "words": []
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "",
+     "words": []
+    },
+    "total": {
+     "value": "",
+     "words": []
+    }
+   },
+   "lines": [],
+   "taxes": []
+  },
+  "q1389f4": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Kestrelby Couriers Pte. Ltd.",
+     "words": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "M0-0000007-0",
+     "words": [
+      15
+     ]
+    },
+    "invoice_number": {
+     "value": "KC000419",
+     "words": [
+      18
+     ]
+    },
+    "issue_date": {
+     "value": "24 Aug 2026",
+     "words": [
+      20,
+      21,
+      22
+     ]
+    },
+    "due_date": {
+     "value": "07 Sep 2026",
+     "words": [
+      24,
+      25,
+      26
+     ]
+    },
+    "currency": {
+     "value": "(S$)",
+     "words": [
+      42
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** ***",
+     "words": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105
+     ]
+    },
+    "subtotal": {
+     "value": "S$1,411.36",
+     "words": [
+      90
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "S$127.02",
+     "words": [
+      93
+     ]
+    },
+    "total": {
+     "value": "S$1,538.38",
+     "words": [
+      96
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       45,
+       46,
+       47,
+       48
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       49
+      ]
+     },
+     "unit_price": {
+      "value": "40.35",
+      "words": [
+       50
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "80.70",
+      "words": [
+       51
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       52,
+       53
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       54
+      ]
+     },
+     "unit_price": {
+      "value": "108.20",
+      "words": [
+       55
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "432.80",
+      "words": [
+       56
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       57,
+       58
+      ]
+     },
+     "quantity": {
+      "value": "6",
+      "words": [
+       59
+      ]
+     },
+     "unit_price": {
+      "value": "41.87",
+      "words": [
+       60
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "251.22",
+      "words": [
+       61
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       62,
+       63,
+       64,
+       65
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       66
+      ]
+     },
+     "unit_price": {
+      "value": "29.53",
+      "words": [
+       67
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "324.83",
+      "words": [
+       68
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       69,
+       70,
+       71
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       72
+      ]
+     },
+     "unit_price": {
+      "value": "13.19",
+      "words": [
+       73
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "39.57",
+      "words": [
+       74
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       75,
+       76,
+       77,
+       78
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       79
+      ]
+     },
+     "unit_price": {
+      "value": "128.45",
+      "words": [
+       80
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "128.45",
+      "words": [
+       81
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       82,
+       83,
+       84,
+       85
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       86
+      ]
+     },
+     "unit_price": {
+      "value": "153.79",
+      "words": [
+       87
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "153.79",
+      "words": [
+       88
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "9%",
+      "words": [
+       92
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "S$127.02",
+      "words": [
+       93
+      ]
+     }
+    }
+   ]
+  },
+  "q145743": {
+   "doc_type": "credit_note",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Pexforth Office Supply Inc.",
+     "words": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "00-1000009",
+     "words": [
+      9
+     ]
+    },
+    "invoice_number": {
+     "value": "CN-PX00002733",
+     "words": [
+      32
+     ]
+    },
+    "issue_date": {
+     "value": "12/04/26",
+     "words": [
+      33
+     ]
+    },
+    "due_date": {
+     "value": "",
+     "words": []
+    },
+    "currency": {
+     "value": "-$2,382.90",
+     "words": [
+      89
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      94,
+      95,
+      96,
+      97,
+      98,
+      99
+     ]
+    },
+    "subtotal": {
+     "value": "-$2,188.66",
+     "words": [
+      82
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "-$194.24",
+     "words": [
+      86
+     ]
+    },
+    "total": {
+     "value": "-$2,382.90",
+     "words": [
+      89
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       60,
+       61,
+       62
+      ]
+     },
+     "quantity": {
+      "value": "-3",
+      "words": [
+       64
+      ]
+     },
+     "unit_price": {
+      "value": "338.80",
+      "words": [
+       63
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "-1,016.40",
+      "words": [
+       65
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       67,
+       68,
+       69,
+       70
+      ]
+     },
+     "quantity": {
+      "value": "-10",
+      "words": [
+       72
+      ]
+     },
+     "unit_price": {
+      "value": "78.65",
+      "words": [
+       71
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "-786.50",
+      "words": [
+       73
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       75,
+       76,
+       77
+      ]
+     },
+     "quantity": {
+      "value": "-4",
+      "words": [
+       79
+      ]
+     },
+     "unit_price": {
+      "value": "96.44",
+      "words": [
+       78
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "-385.76",
+      "words": [
+       80
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "8.875%:",
+      "words": [
+       85
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "-$194.24",
+      "words": [
+       86
+      ]
+     }
+    }
+   ]
+  },
+  "q148f9f": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Vellorwick Lighting Ltd",
+     "words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "GB000000003",
+     "words": [
+      69
+     ]
+    },
+    "invoice_number": {
+     "value": "VL2026/4015",
+     "words": [
+      23
+     ]
+    },
+    "issue_date": {
+     "value": "18/09/2026",
+     "words": [
+      33
+     ]
+    },
+    "due_date": {
+     "value": "18/10/2026",
+     "words": [
+      43
+     ]
+    },
+    "currency": {
+     "value": "£967.88",
+     "words": [
+      80
+     ]
+    },
+    "po_number": {
+     "value": "PO-48678",
+     "words": [
+      63
+     ]
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      74,
+      75,
+      76,
+      77,
+      81,
+      82
+     ]
+    },
+    "subtotal": {
+     "value": "£806.57",
+     "words": [
+      68
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "£161.31",
+     "words": [
+      72
+     ]
+    },
+    "total": {
+     "value": "£967.88",
+     "words": [
+      80
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       34,
+       35,
+       36
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       37
+      ]
+     },
+     "unit_price": {
+      "value": "127.77",
+      "words": [
+       38
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       39
+      ]
+     },
+     "amount": {
+      "value": "127.77",
+      "words": [
+       40
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       44,
+       45,
+       46,
+       47,
+       48
+      ]
+     },
+     "quantity": {
+      "value": "8",
+      "words": [
+       49
+      ]
+     },
+     "unit_price": {
+      "value": "31.70",
+      "words": [
+       50
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       51
+      ]
+     },
+     "amount": {
+      "value": "253.60",
+      "words": [
+       52
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       55,
+       56,
+       57,
+       58
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       59
+      ]
+     },
+     "unit_price": {
+      "value": "212.60",
+      "words": [
+       60
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       61
+      ]
+     },
+     "amount": {
+      "value": "425.20",
+      "words": [
+       62
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "20%",
+      "words": [
+       71
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "£161.31",
+      "words": [
+       72
+      ]
+     }
+    }
+   ]
+  },
+  "q175e2e": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Nordquarl Stahlbau GmbH",
+     "words": [
+      8,
+      9,
+      10
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "DE000000005",
+     "words": [
+      118
+     ]
+    },
+    "invoice_number": {
+     "value": "RE-2026-5641",
+     "words": [
+      32
+     ]
+    },
+    "issue_date": {
+     "value": "23.08.2026",
+     "words": [
+      35
+     ]
+    },
+    "due_date": {
+     "value": "22.09.2026",
+     "words": [
+      38
+     ]
+    },
+    "currency": {
+     "value": "€",
+     "words": [
+      116
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      121,
+      122,
+      123,
+      124,
+      125,
+      126
+     ]
+    },
+    "subtotal": {
+     "value": "3.280,02 €",
+     "words": [
+      104,
+      105
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "24,90 €",
+     "words": [
+      107,
+      108
+     ]
+    },
+    "tax_total": {
+     "value": "627,93 €",
+     "words": [
+      112,
+      113
+     ]
+    },
+    "total": {
+     "value": "3.932,85 €",
+     "words": [
+      115,
+      116
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       52,
+       53,
+       54,
+       55
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       56
+      ]
+     },
+     "unit_price": {
+      "value": "97,75",
+      "words": [
+       57
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "97,75",
+      "words": [
+       58
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       60,
+       61
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       62
+      ]
+     },
+     "unit_price": {
+      "value": "69,97",
+      "words": [
+       63
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "279,88",
+      "words": [
+       64
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       66,
+       67
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       68
+      ]
+     },
+     "unit_price": {
+      "value": "108,60",
+      "words": [
+       69
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "434,40",
+      "words": [
+       70
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       72,
+       73
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       74
+      ]
+     },
+     "unit_price": {
+      "value": "152,90",
+      "words": [
+       75
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "458,70",
+      "words": [
+       76
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       78,
+       79
+      ]
+     },
+     "quantity": {
+      "value": "6",
+      "words": [
+       80
+      ]
+     },
+     "unit_price": {
+      "value": "21,25",
+      "words": [
+       81
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "127,50",
+      "words": [
+       82
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       84,
+       85
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       86
+      ]
+     },
+     "unit_price": {
+      "value": "44,85",
+      "words": [
+       87
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "493,35",
+      "words": [
+       88
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       90,
+       91,
+       92,
+       93
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       94
+      ]
+     },
+     "unit_price": {
+      "value": "256,56",
+      "words": [
+       95
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "1.026,24",
+      "words": [
+       96
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       98,
+       99
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       100
+      ]
+     },
+     "unit_price": {
+      "value": "90,55",
+      "words": [
+       101
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "362,20",
+      "words": [
+       102
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "19 %",
+      "words": [
+       110,
+       111
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "627,93 €",
+      "words": [
+       112,
+       113
+      ]
+     }
+    }
+   ]
+  },
+  "q176288": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Ostrapeak Fasteners Inc.",
+     "words": [
+      2,
+      3,
+      4
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "00-1000002",
+     "words": [
+      13
+     ]
+    },
+    "invoice_number": {
+     "value": "0001269",
+     "words": [
+      22
+     ]
+    },
+    "issue_date": {
+     "value": "Aug 6.2026",
+     "words": [
+      23,
+      24
+     ]
+    },
+    "due_date": {
+     "value": "Sep 5.2026",
+     "words": [
+      25,
+      26
+     ]
+    },
+    "currency": {
+     "value": "$1.142,920.00",
+     "words": [
+      108
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      118,
+      119,
+      120,
+      121,
+      122,
+      123
+     ]
+    },
+    "subtotal": {
+     "value": "$1.142,920.00",
+     "words": [
+      108
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "$74.289.80",
+     "words": [
+      111
+     ]
+    },
+    "total": {
+     "value": "S1,217,209.80",
+     "words": [
+      114
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       44,
+       45,
+       46,
+       47
+      ]
+     },
+     "quantity": {
+      "value": "33000",
+      "words": [
+       48
+      ]
+     },
+     "unit_price": {
+      "value": "3.55",
+      "words": [
+       49
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "117,150.00",
+      "words": [
+       50
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       52,
+       53,
+       54,
+       55,
+       56,
+       57
+      ]
+     },
+     "quantity": {
+      "value": "5000",
+      "words": [
+       58
+      ]
+     },
+     "unit_price": {
+      "value": "7.27",
+      "words": [
+       59
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "36,350.00",
+      "words": [
+       60
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       62,
+       63,
+       64,
+       65
+      ]
+     },
+     "quantity": {
+      "value": "3000",
+      "words": [
+       66
+      ]
+     },
+     "unit_price": {
+      "value": "5.28",
+      "words": [
+       67
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "15,840.00",
+      "words": [
+       68
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       70,
+       71,
+       72,
+       73,
+       74,
+       75,
+       76,
+       77
+      ]
+     },
+     "quantity": {
+      "value": "12000",
+      "words": [
+       78
+      ]
+     },
+     "unit_price": {
+      "value": "21.40",
+      "words": [
+       79
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "256.800.00",
+      "words": [
+       80
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       82,
+       83,
+       84,
+       85,
+       86,
+       87
+      ]
+     },
+     "quantity": {
+      "value": "21000",
+      "words": [
+       88
+      ]
+     },
+     "unit_price": {
+      "value": "8.18",
+      "words": [
+       89
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "171.780.00",
+      "words": [
+       90
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       92,
+       93,
+       94,
+       95,
+       96
+      ]
+     },
+     "quantity": {
+      "value": "17000",
+      "words": [
+       97
+      ]
+     },
+     "unit_price": {
+      "value": "8.60",
+      "words": [
+       98
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "146,200.00",
+      "words": [
+       99
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       101,
+       102,
+       103
+      ]
+     },
+     "quantity": {
+      "value": "4000",
+      "words": [
+       104
+      ]
+     },
+     "unit_price": {
+      "value": "99.70",
+      "words": [
+       105
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "398,800.00",
+      "words": [
+       106
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "(6.5%)",
+      "words": [
+       110
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "$74.289.80",
+      "words": [
+       111
+      ]
+     }
+    }
+   ]
+  },
+  "q1a8100": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Murrowfenn Paints Ltd",
+     "words": [
+      3,
+      4,
+      5
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "GB000000004",
+     "words": [
+      8
+     ]
+    },
+    "invoice_number": {
+     "value": "MP-2026-4196",
+     "words": [
+      24
+     ]
+    },
+    "issue_date": {
+     "value": "18 August 2026",
+     "words": [
+      25,
+      26,
+      27
+     ]
+    },
+    "due_date": {
+     "value": "1 September 2026",
+     "words": [
+      28,
+      29,
+      30
+     ]
+    },
+    "currency": {
+     "value": "£3,193.38",
+     "words": [
+      141
+     ]
+    },
+    "po_number": {
+     "value": "PO-47121",
+     "words": [
+      31
+     ]
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      148,
+      149,
+      150,
+      151,
+      152,
+      153
+     ]
+    },
+    "subtotal": {
+     "value": "£2,779.03",
+     "words": [
+      132
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "£414.35",
+     "words": [
+      135
+     ]
+    },
+    "total": {
+     "value": "£3,193.38",
+     "words": [
+      141
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       51,
+       52,
+       53,
+       54
+      ]
+     },
+     "quantity": {
+      "value": "8",
+      "words": [
+       56
+      ]
+     },
+     "unit_price": {
+      "value": "40.20",
+      "words": [
+       57
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       55
+      ]
+     },
+     "amount": {
+      "value": "321.60",
+      "words": [
+       58
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       59,
+       60,
+       61,
+       62
+      ]
+     },
+     "quantity": {
+      "value": "9",
+      "words": [
+       64
+      ]
+     },
+     "unit_price": {
+      "value": "10.85",
+      "words": [
+       65
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       63
+      ]
+     },
+     "amount": {
+      "value": "97.65",
+      "words": [
+       66
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       67,
+       68,
+       69,
+       70
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       72
+      ]
+     },
+     "unit_price": {
+      "value": "61.25",
+      "words": [
+       73
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       71
+      ]
+     },
+     "amount": {
+      "value": "245.00",
+      "words": [
+       74
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       75,
+       76,
+       77,
+       78,
+       79
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       81
+      ]
+     },
+     "unit_price": {
+      "value": "43.62",
+      "words": [
+       82
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       80
+      ]
+     },
+     "amount": {
+      "value": "479.82",
+      "words": [
+       83
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       84,
+       85,
+       86,
+       87
+      ]
+     },
+     "quantity": {
+      "value": "34",
+      "words": [
+       89
+      ]
+     },
+     "unit_price": {
+      "value": "8.20",
+      "words": [
+       90
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       88
+      ]
+     },
+     "amount": {
+      "value": "278.80",
+      "words": [
+       91
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       92,
+       93,
+       94,
+       95
+      ]
+     },
+     "quantity": {
+      "value": "6",
+      "words": [
+       97
+      ]
+     },
+     "unit_price": {
+      "value": "60.60",
+      "words": [
+       98
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       96
+      ]
+     },
+     "amount": {
+      "value": "363.60",
+      "words": [
+       99
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       100,
+       101,
+       102,
+       103,
+       104
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       106
+      ]
+     },
+     "unit_price": {
+      "value": "40.80",
+      "words": [
+       107
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       105
+      ]
+     },
+     "amount": {
+      "value": "448.80",
+      "words": [
+       108
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       109,
+       110,
+       111,
+       112
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       114
+      ]
+     },
+     "unit_price": {
+      "value": "47.69",
+      "words": [
+       115
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       113
+      ]
+     },
+     "amount": {
+      "value": "190.76",
+      "words": [
+       116
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       117,
+       118,
+       119,
+       120,
+       121
+      ]
+     },
+     "quantity": {
+      "value": "10",
+      "words": [
+       123
+      ]
+     },
+     "unit_price": {
+      "value": "35.30",
+      "words": [
+       124
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       122
+      ]
+     },
+     "amount": {
+      "value": "353.00",
+      "words": [
+       125
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "20%",
+      "words": [
+       136
+      ]
+     },
+     "base": {
+      "value": "£1,835.98",
+      "words": [
+       137
+      ]
+     },
+     "amount": {
+      "value": "£367.20",
+      "words": [
+       138
+      ]
+     }
+    },
+    {
+     "rate": {
+      "value": "5%",
+      "words": [
+       142
+      ]
+     },
+     "base": {
+      "value": "£943.05",
+      "words": [
+       143
+      ]
+     },
+     "amount": {
+      "value": "£47.15",
+      "words": [
+       144
+      ]
+     }
+    }
+   ]
+  },
+  "q1b4f14": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Kestrelby Couriers Pte. Ltd.",
+     "words": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "M0-0000007-0",
+     "words": [
+      15
+     ]
+    },
+    "invoice_number": {
+     "value": "KC005003",
+     "words": [
+      18
+     ]
+    },
+    "issue_date": {
+     "value": "25 Aug 2026",
+     "words": [
+      20,
+      21,
+      22
+     ]
+    },
+    "due_date": {
+     "value": "08 Sep 2026",
+     "words": [
+      24,
+      25,
+      26
+     ]
+    },
+    "currency": {
+     "value": "(S$)",
+     "words": [
+      42
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** ***",
+     "words": [
+      113,
+      114,
+      115,
+      116,
+      117,
+      118
+     ]
+    },
+    "subtotal": {
+     "value": "S$1,725.67",
+     "words": [
+      103
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "S$155.31",
+     "words": [
+      106
+     ]
+    },
+    "total": {
+     "value": "S$1,880.98",
+     "words": [
+      109
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       45,
+       46,
+       47,
+       48
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       49
+      ]
+     },
+     "unit_price": {
+      "value": "27.97",
+      "words": [
+       50
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "27.97",
+      "words": [
+       51
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       52,
+       53,
+       54,
+       55
+      ]
+     },
+     "quantity": {
+      "value": "8",
+      "words": [
+       56
+      ]
+     },
+     "unit_price": {
+      "value": "23.23",
+      "words": [
+       57
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "185.84",
+      "words": [
+       58
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       59,
+       60,
+       61
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       62
+      ]
+     },
+     "unit_price": {
+      "value": "15.72",
+      "words": [
+       63
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "62.88",
+      "words": [
+       64
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       65,
+       66
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       67
+      ]
+     },
+     "unit_price": {
+      "value": "107.48",
+      "words": [
+       68
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "429.92",
+      "words": [
+       69
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       70,
+       71,
+       72,
+       73
+      ]
+     },
+     "quantity": {
+      "value": "9",
+      "words": [
+       74
+      ]
+     },
+     "unit_price": {
+      "value": "26.24",
+      "words": [
+       75
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "236.16",
+      "words": [
+       76
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       77,
+       78,
+       79,
+       80
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       81
+      ]
+     },
+     "unit_price": {
+      "value": "38.75",
+      "words": [
+       82
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "77.50",
+      "words": [
+       83
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       84,
+       85
+      ]
+     },
+     "quantity": {
+      "value": "5",
+      "words": [
+       86
+      ]
+     },
+     "unit_price": {
+      "value": "62.50",
+      "words": [
+       87
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "312.50",
+      "words": [
+       88
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       89,
+       90,
+       91,
+       92,
+       93
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       94
+      ]
+     },
+     "unit_price": {
+      "value": "9.70",
+      "words": [
+       95
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "9.70",
+      "words": [
+       96
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       97,
+       98
+      ]
+     },
+     "quantity": {
+      "value": "8",
+      "words": [
+       99
+      ]
+     },
+     "unit_price": {
+      "value": "47.90",
+      "words": [
+       100
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "383.20",
+      "words": [
+       101
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "9%",
+      "words": [
+       105
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "S$155.31",
+      "words": [
+       106
+      ]
+     }
+    }
+   ]
+  },
+  "q1dcff5": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Kestrelby Couriers Pte. Ltd.",
+     "words": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "M0-0000007-0",
+     "words": [
+      15
+     ]
+    },
+    "invoice_number": {
+     "value": "KC002579",
+     "words": [
+      18
+     ]
+    },
+    "issue_date": {
+     "value": "19 Nov 2026",
+     "words": [
+      20,
+      21,
+      22
+     ]
+    },
+    "due_date": {
+     "value": "03 Dec 2026",
+     "words": [
+      24,
+      25,
+      26
+     ]
+    },
+    "currency": {
+     "value": "(S$)",
+     "words": [
+      42
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** ***",
+     "words": [
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+     ]
+    },
+    "subtotal": {
+     "value": "S$2,075.42",
+     "words": [
+      85
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "S$186.79",
+     "words": [
+      88
+     ]
+    },
+    "total": {
+     "value": "S$2,262.21",
+     "words": [
+      91
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       45,
+       46
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       47
+      ]
+     },
+     "unit_price": {
+      "value": "34.55",
+      "words": [
+       48
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "103.65",
+      "words": [
+       49
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       50,
+       51
+      ]
+     },
+     "quantity": {
+      "value": "7",
+      "words": [
+       52
+      ]
+     },
+     "unit_price": {
+      "value": "46.90",
+      "words": [
+       53
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "328.30",
+      "words": [
+       54
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       55,
+       56,
+       57,
+       58,
+       59
+      ]
+     },
+     "quantity": {
+      "value": "17",
+      "words": [
+       60
+      ]
+     },
+     "unit_price": {
+      "value": "10.55",
+      "words": [
+       61
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "179.35",
+      "words": [
+       62
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       63,
+       64
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       65
+      ]
+     },
+     "unit_price": {
+      "value": "90.15",
+      "words": [
+       66
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "180.30",
+      "words": [
+       67
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       68,
+       69,
+       70
+      ]
+     },
+     "quantity": {
+      "value": "8",
+      "words": [
+       71
+      ]
+     },
+     "unit_price": {
+      "value": "17.94",
+      "words": [
+       72
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "143.52",
+      "words": [
+       73
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       74,
+       75
+      ]
+     },
+     "quantity": {
+      "value": "10",
+      "words": [
+       76
+      ]
+     },
+     "unit_price": {
+      "value": "54.63",
+      "words": [
+       77
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "546.30",
+      "words": [
+       78
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       79,
+       80
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       81
+      ]
+     },
+     "unit_price": {
+      "value": "54.00",
+      "words": [
+       82
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "594.00",
+      "words": [
+       83
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "9%",
+      "words": [
+       87
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "S$186.79",
+      "words": [
+       88
+      ]
+     }
+    }
+   ]
+  },
+  "q21a64a": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Fennowick Textiles Ltd",
+     "words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "GB000000006",
+     "words": [
+      13
+     ]
+    },
+    "invoice_number": {
+     "value": "F06103,",
+     "words": [
+      15
+     ]
+    },
+    "issue_date": {
+     "value": "07 Oct 2026,",
+     "words": [
+      17,
+      18,
+      19
+     ]
+    },
+    "due_date": {
+     "value": "06 Nov 2026",
+     "words": [
+      21,
+      22,
+      23
+     ]
+    },
+    "currency": {
+     "value": "£3,927.28",
+     "words": [
+      85
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      88,
+      89,
+      90,
+      91,
+      92,
+      93
+     ]
+    },
+    "subtotal": {
+     "value": "£3,688.81",
+     "words": [
+      70
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "",
+     "words": []
+    },
+    "total": {
+     "value": "£3,927.28",
+     "words": [
+      85
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       42,
+       43,
+       44,
+       45,
+       46
+      ]
+     },
+     "quantity": {
+      "value": "51",
+      "words": [
+       41
+      ]
+     },
+     "unit_price": {
+      "value": "48.95",
+      "words": [
+       47
+      ]
+     },
+     "tax_rate": {
+      "value": "0%",
+      "words": [
+       48
+      ]
+     },
+     "amount": {
+      "value": "2,496.45",
+      "words": [
+       49
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       51,
+       52,
+       53,
+       54
+      ]
+     },
+     "quantity": {
+      "value": "6",
+      "words": [
+       50
+      ]
+     },
+     "unit_price": {
+      "value": "14.68",
+      "words": [
+       55
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       56
+      ]
+     },
+     "amount": {
+      "value": "88.08",
+      "words": [
+       57
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       59,
+       60,
+       61,
+       62,
+       63
+      ]
+     },
+     "quantity": {
+      "value": "38",
+      "words": [
+       58
+      ]
+     },
+     "unit_price": {
+      "value": "29.06",
+      "words": [
+       64
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       65
+      ]
+     },
+     "amount": {
+      "value": "1,104.28",
+      "words": [
+       66
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "20%",
+      "words": [
+       73
+      ]
+     },
+     "base": {
+      "value": "£1,192.36",
+      "words": [
+       75
+      ]
+     },
+     "amount": {
+      "value": "£238.47",
+      "words": [
+       76
+      ]
+     }
+    },
+    {
+     "rate": {
+      "value": "0%",
+      "words": [
+       79
+      ]
+     },
+     "base": {
+      "value": "£2,496.45",
+      "words": [
+       81
+      ]
+     },
+     "amount": {
+      "value": "£0.00",
+      "words": [
+       82
+      ]
+     }
+    }
+   ]
+  },
+  "q22cdc9": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Wrenmoot Timber Co.",
+     "words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "00-1000001",
+     "words": [
+      14
+     ]
+    },
+    "invoice_number": {
+     "value": "WT-06944",
+     "words": [
+      28
+     ]
+    },
+    "issue_date": {
+     "value": "09/11/2026",
+     "words": [
+      33
+     ]
+    },
+    "due_date": {
+     "value": "10/11/2026",
+     "words": [
+      35
+     ]
+    },
+    "currency": {
+     "value": "$3,768.46",
+     "words": [
+      114
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "** ** **** **** **** **** **",
+     "words": [
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125
+     ]
+    },
+    "subtotal": {
+     "value": "$3,396.66",
+     "words": [
+      106
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "$84.60",
+     "words": [
+      108
+     ]
+    },
+    "tax_total": {
+     "value": "S287.20",
+     "words": [
+      112
+     ]
+    },
+    "total": {
+     "value": "$3,768.46",
+     "words": [
+      114
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       41,
+       42,
+       43,
+       44
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       45
+      ]
+     },
+     "unit_price": {
+      "value": "67.63",
+      "words": [
+       46
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "743.93",
+      "words": [
+       47
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       48,
+       49,
+       50,
+       51
+      ]
+     },
+     "quantity": {
+      "value": "12",
+      "words": [
+       52
+      ]
+     },
+     "unit_price": {
+      "value": "66.23",
+      "words": [
+       53
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "794.76",
+      "words": [
+       54
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       55,
+       56,
+       57,
+       58
+      ]
+     },
+     "quantity": {
+      "value": "10",
+      "words": [
+       59
+      ]
+     },
+     "unit_price": {
+      "value": "45.05",
+      "words": [
+       60
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "450.50",
+      "words": [
+       61
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       62,
+       63,
+       64,
+       65,
+       66
+      ]
+     },
+     "quantity": {
+      "value": "5",
+      "words": [
+       67
+      ]
+     },
+     "unit_price": {
+      "value": "58.80",
+      "words": [
+       68
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "294.00",
+      "words": [
+       69
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       70,
+       71,
+       72,
+       73,
+       74
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       75
+      ]
+     },
+     "unit_price": {
+      "value": "94.15",
+      "words": [
+       76
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "188.30",
+      "words": [
+       77
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       78,
+       79,
+       80
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       81
+      ]
+     },
+     "unit_price": {
+      "value": "94.33",
+      "words": [
+       82
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "282.99",
+      "words": [
+       83
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       84,
+       85,
+       86,
+       87
+      ]
+     },
+     "quantity": {
+      "value": "5",
+      "words": [
+       88
+      ]
+     },
+     "unit_price": {
+      "value": "44.04",
+      "words": [
+       89
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "220.20",
+      "words": [
+       90
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       91,
+       92,
+       93,
+       94
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       95
+      ]
+     },
+     "unit_price": {
+      "value": "72.20",
+      "words": [
+       96
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "288.80",
+      "words": [
+       97
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       98,
+       99,
+       100,
+       101
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       102
+      ]
+     },
+     "unit_price": {
+      "value": "66.59",
+      "words": [
+       103
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "133.18",
+      "words": [
+       104
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "8.25%",
+      "words": [
+       111
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "S287.20",
+      "words": [
+       112
+      ]
+     }
+    }
+   ]
+  },
+  "q2477df": {
+   "doc_type": "credit_note",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Kestrelby Couriers Pte. Ltd.",
+     "words": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "M0-0000007-0",
+     "words": [
+      15
+     ]
+    },
+    "invoice_number": {
+     "value": "CN-KC002127",
+     "words": [
+      18
+     ]
+    },
+    "issue_date": {
+     "value": "26 Sep 2026",
+     "words": [
+      20,
+      21,
+      22
+     ]
+    },
+    "due_date": {
+     "value": "",
+     "words": []
+    },
+    "currency": {
+     "value": "(S$)",
+     "words": [
+      41
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** ***",
+     "words": [
+      72,
+      73,
+      74,
+      75,
+      76,
+      77
+     ]
+    },
+    "subtotal": {
+     "value": "-S$430.16",
+     "words": [
+      59
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "-S$89.15",
+     "words": [
+      62
+     ]
+    },
+    "tax_total": {
+     "value": "-S$46.74",
+     "words": [
+      65
+     ]
+    },
+    "total": {
+     "value": "-S$566.05",
+     "words": [
+      68
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       44,
+       45,
+       46,
+       47
+      ]
+     },
+     "quantity": {
+      "value": "-8",
+      "words": [
+       48
+      ]
+     },
+     "unit_price": {
+      "value": "21.97",
+      "words": [
+       49
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "-175.76",
+      "words": [
+       50
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       51,
+       52,
+       53,
+       54
+      ]
+     },
+     "quantity": {
+      "value": "-8",
+      "words": [
+       55
+      ]
+     },
+     "unit_price": {
+      "value": "31.80",
+      "words": [
+       56
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "-254.40",
+      "words": [
+       57
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "9%",
+      "words": [
+       64
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "-S$46.74",
+      "words": [
+       65
+      ]
+     }
+    }
+   ]
+  },
+  "q25065a": {
+   "doc_type": "credit_note",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Fennowick Textiles Ltd",
+     "words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "GB000000006",
+     "words": [
+      13
+     ]
+    },
+    "invoice_number": {
+     "value": "CN-F06504,",
+     "words": [
+      16
+     ]
+    },
+    "issue_date": {
+     "value": "13 Nov 2026",
+     "words": [
+      18,
+      19,
+      20
+     ]
+    },
+    "due_date": {
+     "value": "",
+     "words": []
+    },
+    "currency": {
+     "value": "-£2,196.83",
+     "words": [
+      87
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      90,
+      91,
+      92,
+      93,
+      94,
+      95
+     ]
+    },
+    "subtotal": {
+     "value": "-£2,400.60",
+     "words": [
+      72
+     ]
+    },
+    "discount": {
+     "value": "£240.06",
+     "words": [
+      76
+     ]
+    },
+    "shipping": {
+     "value": "-£36.29",
+     "words": [
+      78
+     ]
+    },
+    "tax_total": {
+     "value": "£0.00",
+     "words": [
+      84
+     ]
+    },
+    "total": {
+     "value": "-£2,196.83",
+     "words": [
+      87
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       43,
+       44,
+       45,
+       46,
+       47
+      ]
+     },
+     "quantity": {
+      "value": "-14",
+      "words": [
+       42
+      ]
+     },
+     "unit_price": {
+      "value": "20.70",
+      "words": [
+       48
+      ]
+     },
+     "tax_rate": {
+      "value": "0%",
+      "words": [
+       49
+      ]
+     },
+     "amount": {
+      "value": "-289.80",
+      "words": [
+       50
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       52,
+       53,
+       54,
+       55,
+       56
+      ]
+     },
+     "quantity": {
+      "value": "-30",
+      "words": [
+       51
+      ]
+     },
+     "unit_price": {
+      "value": "40.00",
+      "words": [
+       57
+      ]
+     },
+     "tax_rate": {
+      "value": "0%",
+      "words": [
+       58
+      ]
+     },
+     "amount": {
+      "value": "-1,200.00",
+      "words": [
+       59
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       61,
+       62,
+       63,
+       64,
+       65
+      ]
+     },
+     "quantity": {
+      "value": "-23",
+      "words": [
+       60
+      ]
+     },
+     "unit_price": {
+      "value": "39.60",
+      "words": [
+       66
+      ]
+     },
+     "tax_rate": {
+      "value": "0%",
+      "words": [
+       67
+      ]
+     },
+     "amount": {
+      "value": "-910.80",
+      "words": [
+       68
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "0%",
+      "words": [
+       81
+      ]
+     },
+     "base": {
+      "value": "-£2,196.83",
+      "words": [
+       83
+      ]
+     },
+     "amount": {
+      "value": "£0.00",
+      "words": [
+       84
+      ]
+     }
+    }
+   ]
+  },
+  "q273a11": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Cobbleray Plumbing Parts Pte. Ltd.",
+     "words": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "M0-0000010-0",
+     "words": [
+      11
+     ]
+    },
+    "invoice_number": {
+     "value": "CPP/2026/07450",
+     "words": [
+      22
+     ]
+    },
+    "issue_date": {
+     "value": "16/08/2026",
+     "words": [
+      28
+     ]
+    },
+    "due_date": {
+     "value": "15/09/2026",
+     "words": [
+      36
+     ]
+    },
+    "currency": {
+     "value": "SGD",
+     "words": [
+      93
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      97,
+      98,
+      99,
+      100,
+      101,
+      102
+     ]
+    },
+    "subtotal": {
+     "value": "1,154.77",
+     "words": [
+      85
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "103.93",
+     "words": [
+      90
+     ]
+    },
+    "total": {
+     "value": "1,258.70",
+     "words": [
+      94
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       50,
+       51,
+       52,
+       53,
+       54
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       55
+      ]
+     },
+     "unit_price": {
+      "value": "167.45",
+      "words": [
+       56
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "167.45",
+      "words": [
+       57
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       59,
+       60,
+       61
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       62
+      ]
+     },
+     "unit_price": {
+      "value": "126.65",
+      "words": [
+       63
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "126.65",
+      "words": [
+       64
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       66,
+       67,
+       68,
+       69,
+       70
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       71
+      ]
+     },
+     "unit_price": {
+      "value": "119.15",
+      "words": [
+       72
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "357.45",
+      "words": [
+       73
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       75,
+       76,
+       77,
+       78,
+       79
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       80
+      ]
+     },
+     "unit_price": {
+      "value": "167.74",
+      "words": [
+       81
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "503.22",
+      "words": [
+       82
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "9%",
+      "words": [
+       88
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "103.93",
+      "words": [
+       90
+      ]
+     }
+    }
+   ]
+  },
+  "q274d3d": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Kestrelby Couriers Pte. Ltd.",
+     "words": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "M0-0000007-0",
+     "words": [
+      15
+     ]
+    },
+    "invoice_number": {
+     "value": "KC002780",
+     "words": [
+      18
+     ]
+    },
+    "issue_date": {
+     "value": "30 Nov 2026",
+     "words": [
+      20,
+      21,
+      22
+     ]
+    },
+    "due_date": {
+     "value": "14 Dec 2026",
+     "words": [
+      24,
+      25,
+      26
+     ]
+    },
+    "currency": {
+     "value": "(S$)",
+     "words": [
+      44
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** ***",
+     "words": [
+      77,
+      78,
+      79,
+      80,
+      81,
+      82
+     ]
+    },
+    "subtotal": {
+     "value": "S$783.08",
+     "words": [
+      63
+     ]
+    },
+    "discount": {
+     "value": "-S$78.31",
+     "words": [
+      67
+     ]
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "S$63.43",
+     "words": [
+      70
+     ]
+    },
+    "total": {
+     "value": "S$768.20",
+     "words": [
+      73
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       45,
+       46
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       47
+      ]
+     },
+     "unit_price": {
+      "value": "42.80",
+      "words": [
+       48
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "470.80",
+      "words": [
+       49
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       50,
+       51,
+       52,
+       53
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       54
+      ]
+     },
+     "unit_price": {
+      "value": "31.27",
+      "words": [
+       55
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "125.08",
+      "words": [
+       56
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       57,
+       58
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       59
+      ]
+     },
+     "unit_price": {
+      "value": "93.60",
+      "words": [
+       60
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "187.20",
+      "words": [
+       61
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "9%",
+      "words": [
+       69
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "S$63.43",
+      "words": [
+       70
+      ]
+     }
+    }
+   ]
+  },
+  "q293306": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Kestrelby Couriers Pte. Ltd.",
+     "words": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "M0-0000007-0",
+     "words": [
+      15
+     ]
+    },
+    "invoice_number": {
+     "value": "KC009384",
+     "words": [
+      17
+     ]
+    },
+    "issue_date": {
+     "value": "Issued10 Oct 2026",
+     "words": [
+      18,
+      19,
+      20
+     ]
+    },
+    "due_date": {
+     "value": "24 Oct 2026",
+     "words": [
+      22,
+      23,
+      24
+     ]
+    },
+    "currency": {
+     "value": "S$1,046.04",
+     "words": [
+      86
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** ***",
+     "words": [
+      90,
+      91,
+      92,
+      93,
+      94,
+      95
+     ]
+    },
+    "subtotal": {
+     "value": "SS959.67",
+     "words": [
+      80
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "SS86.37",
+     "words": [
+      83
+     ]
+    },
+    "total": {
+     "value": "S$1,046.04",
+     "words": [
+      86
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       43,
+       44,
+       45,
+       46
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       47
+      ]
+     },
+     "unit_price": {
+      "value": "152.20",
+      "words": [
+       48
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "456.60",
+      "words": [
+       49
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       62
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       63
+      ]
+     },
+     "unit_price": {
+      "value": "38.40",
+      "words": [
+       64
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "115.20",
+      "words": [
+       65
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       66,
+       67,
+       68,
+       69
+      ]
+     },
+     "quantity": {
+      "value": "9",
+      "words": [
+       70
+      ]
+     },
+     "unit_price": {
+      "value": "32.43",
+      "words": [
+       71
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "291.87",
+      "words": [
+       72
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       73,
+       74,
+       75
+      ]
+     },
+     "quantity": {
+      "value": "8",
+      "words": [
+       76
+      ]
+     },
+     "unit_price": {
+      "value": "12.00",
+      "words": [
+       77
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "96.00",
+      "words": [
+       78
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "9%",
+      "words": [
+       82
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "SS86.37",
+      "words": [
+       83
+      ]
+     }
+    }
+   ]
+  },
+  "q295bd0": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Murrowfenn Paints Ltd",
+     "words": [
+      3,
+      4,
+      5
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "GB000000004",
+     "words": [
+      8
+     ]
+    },
+    "invoice_number": {
+     "value": "MP-2026-5221",
+     "words": [
+      24
+     ]
+    },
+    "issue_date": {
+     "value": "20 October 2026",
+     "words": [
+      25,
+      26,
+      27
+     ]
+    },
+    "due_date": {
+     "value": "3 November 2026",
+     "words": [
+      28,
+      29,
+      30
+     ]
+    },
+    "currency": {
+     "value": "£10,150.26",
+     "words": [
+      348
+     ]
+    },
+    "po_number": {
+     "value": "PO-40176",
+     "words": [
+      31
+     ]
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      352,
+      353,
+      354,
+      355,
+      356,
+      357
+     ]
+    },
+    "subtotal": {
+     "value": "£9,434.97",
+     "words": [
+      333
+     ]
+    },
+    "discount": {
+     "value": "-£283.05",
+     "words": [
+      336
+     ]
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "£998.34",
+     "words": [
+      342
+     ]
+    },
+    "total": {
+     "value": "£10,150.26",
+     "words": [
+      348
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       51,
+       52,
+       53,
+       54,
+       55,
+       56
+      ]
+     },
+     "quantity": {
+      "value": "12",
+      "words": [
+       58
+      ]
+     },
+     "unit_price": {
+      "value": "73.78",
+      "words": [
+       59
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       57
+      ]
+     },
+     "amount": {
+      "value": "885.36",
+      "words": [
+       60
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       61,
+       62,
+       63,
+       64
+      ]
+     },
+     "quantity": {
+      "value": "33",
+      "words": [
+       66
+      ]
+     },
+     "unit_price": {
+      "value": "8.33",
+      "words": [
+       67
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       65
+      ]
+     },
+     "amount": {
+      "value": "274.89",
+      "words": [
+       68
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       69,
+       70,
+       71,
+       72
+      ]
+     },
+     "quantity": {
+      "value": "19",
+      "words": [
+       74
+      ]
+     },
+     "unit_price": {
+      "value": "10.00",
+      "words": [
+       75
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       73
+      ]
+     },
+     "amount": {
+      "value": "190.00",
+      "words": [
+       76
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       77,
+       78,
+       79,
+       80
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       82
+      ]
+     },
+     "unit_price": {
+      "value": "40.02",
+      "words": [
+       83
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       81
+      ]
+     },
+     "amount": {
+      "value": "80.04",
+      "words": [
+       84
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       85,
+       86,
+       87,
+       88
+      ]
+     },
+     "quantity": {
+      "value": "12",
+      "words": [
+       90
+      ]
+     },
+     "unit_price": {
+      "value": "67.75",
+      "words": [
+       91
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       89
+      ]
+     },
+     "amount": {
+      "value": "813.00",
+      "words": [
+       92
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       93,
+       94,
+       95,
+       96
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       98
+      ]
+     },
+     "unit_price": {
+      "value": "8.40",
+      "words": [
+       99
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       97
+      ]
+     },
+     "amount": {
+      "value": "25.20",
+      "words": [
+       100
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       101,
+       102,
+       103,
+       104
+      ]
+     },
+     "quantity": {
+      "value": "5",
+      "words": [
+       106
+      ]
+     },
+     "unit_price": {
+      "value": "73.90",
+      "words": [
+       107
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       105
+      ]
+     },
+     "amount": {
+      "value": "369.50",
+      "words": [
+       108
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       109,
+       110,
+       111,
+       112
+      ]
+     },
+     "quantity": {
+      "value": "8",
+      "words": [
+       114
+      ]
+     },
+     "unit_price": {
+      "value": "36.45",
+      "words": [
+       115
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       113
+      ]
+     },
+     "amount": {
+      "value": "291.60",
+      "words": [
+       116
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       117,
+       118,
+       119,
+       120
+      ]
+     },
+     "quantity": {
+      "value": "6",
+      "words": [
+       122
+      ]
+     },
+     "unit_price": {
+      "value": "57.80",
+      "words": [
+       123
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       121
+      ]
+     },
+     "amount": {
+      "value": "346.80",
+      "words": [
+       124
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       125,
+       126,
+       127,
+       128
+      ]
+     },
+     "quantity": {
+      "value": "5",
+      "words": [
+       130
+      ]
+     },
+     "unit_price": {
+      "value": "58.70",
+      "words": [
+       131
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       129
+      ]
+     },
+     "amount": {
+      "value": "293.50",
+      "words": [
+       132
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       133,
+       134,
+       135,
+       136
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       138
+      ]
+     },
+     "unit_price": {
+      "value": "9.00",
+      "words": [
+       139
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       137
+      ]
+     },
+     "amount": {
+      "value": "9.00",
+      "words": [
+       140
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       141,
+       142,
+       143,
+       144
+      ]
+     },
+     "quantity": {
+      "value": "9",
+      "words": [
+       146
+      ]
+     },
+     "unit_price": {
+      "value": "68.15",
+      "words": [
+       147
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       145
+      ]
+     },
+     "amount": {
+      "value": "613.35",
+      "words": [
+       148
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       149,
+       150,
+       151,
+       152
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       154
+      ]
+     },
+     "unit_price": {
+      "value": "8.85",
+      "words": [
+       155
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       153
+      ]
+     },
+     "amount": {
+      "value": "35.40",
+      "words": [
+       156
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       157,
+       158,
+       159,
+       160
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       162
+      ]
+     },
+     "unit_price": {
+      "value": "30.05",
+      "words": [
+       163
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       161
+      ]
+     },
+     "amount": {
+      "value": "120.20",
+      "words": [
+       164
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       165,
+       166,
+       167,
+       168
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       170
+      ]
+     },
+     "unit_price": {
+      "value": "8.80",
+      "words": [
+       171
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       169
+      ]
+     },
+     "amount": {
+      "value": "96.80",
+      "words": [
+       172
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       173,
+       174,
+       175,
+       176,
+       177,
+       178
+      ]
+     },
+     "quantity": {
+      "value": "7",
+      "words": [
+       180
+      ]
+     },
+     "unit_price": {
+      "value": "42.70",
+      "words": [
+       181
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       179
+      ]
+     },
+     "amount": {
+      "value": "298.90",
+      "words": [
+       182
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       183,
+       184,
+       185,
+       186
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       188
+      ]
+     },
+     "unit_price": {
+      "value": "45.10",
+      "words": [
+       189
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       187
+      ]
+     },
+     "amount": {
+      "value": "180.40",
+      "words": [
+       190
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       191,
+       192,
+       193,
+       194
+      ]
+     },
+     "quantity": {
+      "value": "12",
+      "words": [
+       196
+      ]
+     },
+     "unit_price": {
+      "value": "29.71",
+      "words": [
+       197
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       195
+      ]
+     },
+     "amount": {
+      "value": "356.52",
+      "words": [
+       198
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       199,
+       200,
+       201,
+       202
+      ]
+     },
+     "quantity": {
+      "value": "6",
+      "words": [
+       204
+      ]
+     },
+     "unit_price": {
+      "value": "57.10",
+      "words": [
+       205
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       203
+      ]
+     },
+     "amount": {
+      "value": "342.60",
+      "words": [
+       206
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       207,
+       208,
+       209,
+       210
+      ]
+     },
+     "quantity": {
+      "value": "10",
+      "words": [
+       212
+      ]
+     },
+     "unit_price": {
+      "value": "41.79",
+      "words": [
+       213
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       211
+      ]
+     },
+     "amount": {
+      "value": "417.90",
+      "words": [
+       214
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       215,
+       216,
+       217,
+       218
+      ]
+     },
+     "quantity": {
+      "value": "6",
+      "words": [
+       220
+      ]
+     },
+     "unit_price": {
+      "value": "35.25",
+      "words": [
+       221
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       219
+      ]
+     },
+     "amount": {
+      "value": "211.50",
+      "words": [
+       222
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       223,
+       224,
+       225,
+       226,
+       227,
+       228
+      ]
+     },
+     "quantity": {
+      "value": "5",
+      "words": [
+       230
+      ]
+     },
+     "unit_price": {
+      "value": "68.50",
+      "words": [
+       231
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       229
+      ]
+     },
+     "amount": {
+      "value": "342.50",
+      "words": [
+       232
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       233,
+       234,
+       235,
+       236
+      ]
+     },
+     "quantity": {
+      "value": "7",
+      "words": [
+       238
+      ]
+     },
+     "unit_price": {
+      "value": "12.55",
+      "words": [
+       239
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       237
+      ]
+     },
+     "amount": {
+      "value": "87.85",
+      "words": [
+       240
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       241,
+       242,
+       243,
+       244
+      ]
+     },
+     "quantity": {
+      "value": "6",
+      "words": [
+       246
+      ]
+     },
+     "unit_price": {
+      "value": "46.30",
+      "words": [
+       247
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       245
+      ]
+     },
+     "amount": {
+      "value": "277.80",
+      "words": [
+       248
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       249,
+       250,
+       251,
+       252
+      ]
+     },
+     "quantity": {
+      "value": "12",
+      "words": [
+       254
+      ]
+     },
+     "unit_price": {
+      "value": "66.10",
+      "words": [
+       255
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       253
+      ]
+     },
+     "amount": {
+      "value": "793.20",
+      "words": [
+       256
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       257,
+       258,
+       259,
+       260
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       262
+      ]
+     },
+     "unit_price": {
+      "value": "46.61",
+      "words": [
+       263
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       261
+      ]
+     },
+     "amount": {
+      "value": "512.71",
+      "words": [
+       264
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       271,
+       272,
+       273,
+       274
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       276
+      ]
+     },
+     "unit_price": {
+      "value": "5.00",
+      "words": [
+       277
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       275
+      ]
+     },
+     "amount": {
+      "value": "15.00",
+      "words": [
+       278
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       279,
+       280,
+       281,
+       282
+      ]
+     },
+     "quantity": {
+      "value": "14",
+      "words": [
+       284
+      ]
+     },
+     "unit_price": {
+      "value": "12.30",
+      "words": [
+       285
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       283
+      ]
+     },
+     "amount": {
+      "value": "172.20",
+      "words": [
+       286
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       287,
+       288,
+       289,
+       290
+      ]
+     },
+     "quantity": {
+      "value": "16",
+      "words": [
+       292
+      ]
+     },
+     "unit_price": {
+      "value": "10.65",
+      "words": [
+       293
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       291
+      ]
+     },
+     "amount": {
+      "value": "170.40",
+      "words": [
+       294
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       295,
+       296,
+       297,
+       298
+      ]
+     },
+     "quantity": {
+      "value": "33",
+      "words": [
+       300
+      ]
+     },
+     "unit_price": {
+      "value": "11.50",
+      "words": [
+       301
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       299
+      ]
+     },
+     "amount": {
+      "value": "379.50",
+      "words": [
+       302
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       303,
+       304,
+       305,
+       306
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       308
+      ]
+     },
+     "unit_price": {
+      "value": "64.30",
+      "words": [
+       309
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       307
+      ]
+     },
+     "amount": {
+      "value": "64.30",
+      "words": [
+       310
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       311,
+       312,
+       313,
+       314
+      ]
+     },
+     "quantity": {
+      "value": "20",
+      "words": [
+       316
+      ]
+     },
+     "unit_price": {
+      "value": "7.80",
+      "words": [
+       317
+      ]
+     },
+     "tax_rate": {
+      "value": "5%",
+      "words": [
+       315
+      ]
+     },
+     "amount": {
+      "value": "156.00",
+      "words": [
+       318
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       319,
+       320,
+       321,
+       322
+      ]
+     },
+     "quantity": {
+      "value": "21",
+      "words": [
+       324
+      ]
+     },
+     "unit_price": {
+      "value": "10.05",
+      "words": [
+       325
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       323
+      ]
+     },
+     "amount": {
+      "value": "211.05",
+      "words": [
+       326
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "20%",
+      "words": [
+       337
+      ]
+     },
+     "base": {
+      "value": "£3,604.95",
+      "words": [
+       338
+      ]
+     },
+     "amount": {
+      "value": "£720.99",
+      "words": [
+       339
+      ]
+     }
+    },
+    {
+     "rate": {
+      "value": "5%",
+      "words": [
+       343
+      ]
+     },
+     "base": {
+      "value": "£5,546.97",
+      "words": [
+       344
+      ]
+     },
+     "amount": {
+      "value": "£277.35",
+      "words": [
+       345
+      ]
+     }
+    }
+   ]
+  },
+  "q2c5426": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Fennowick Textiles Ltd",
+     "words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "GB000000006",
+     "words": [
+      13
+     ]
+    },
+    "invoice_number": {
+     "value": "F07619,",
+     "words": [
+      15
+     ]
+    },
+    "issue_date": {
+     "value": "13 Sep 2026,",
+     "words": [
+      17,
+      18,
+      19
+     ]
+    },
+    "due_date": {
+     "value": "13 Oct 2026",
+     "words": [
+      21,
+      22,
+      23
+     ]
+    },
+    "currency": {
+     "value": "£9,583.15",
+     "words": [
+      128
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      131,
+      132,
+      133,
+      134,
+      135,
+      136
+     ]
+    },
+    "subtotal": {
+     "value": "£9,273.05",
+     "words": [
+      113
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "",
+     "words": []
+    },
+    "total": {
+     "value": "£9,583.15",
+     "words": [
+      128
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       42,
+       43,
+       44,
+       45,
+       46
+      ]
+     },
+     "quantity": {
+      "value": "27",
+      "words": [
+       41
+      ]
+     },
+     "unit_price": {
+      "value": "60.65",
+      "words": [
+       47
+      ]
+     },
+     "tax_rate": {
+      "value": "0%",
+      "words": [
+       48
+      ]
+     },
+     "amount": {
+      "value": "1,637.55",
+      "words": [
+       49
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       51,
+       52,
+       53,
+       54
+      ]
+     },
+     "quantity": {
+      "value": "7",
+      "words": [
+       50
+      ]
+     },
+     "unit_price": {
+      "value": "25.50",
+      "words": [
+       55
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       56
+      ]
+     },
+     "amount": {
+      "value": "178.50",
+      "words": [
+       57
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       59,
+       60,
+       61,
+       62,
+       63
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       58
+      ]
+     },
+     "unit_price": {
+      "value": "24.35",
+      "words": [
+       64
+      ]
+     },
+     "tax_rate": {
+      "value": "0%",
+      "words": [
+       65
+      ]
+     },
+     "amount": {
+      "value": "48.70",
+      "words": [
+       66
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       68,
+       69,
+       70,
+       71,
+       72
+      ]
+     },
+     "quantity": {
+      "value": "52",
+      "words": [
+       67
+      ]
+     },
+     "unit_price": {
+      "value": "80.77",
+      "words": [
+       73
+      ]
+     },
+     "tax_rate": {
+      "value": "0%",
+      "words": [
+       74
+      ]
+     },
+     "amount": {
+      "value": "4,200.04",
+      "words": [
+       75
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       77,
+       78,
+       79,
+       80,
+       81
+      ]
+     },
+     "quantity": {
+      "value": "43",
+      "words": [
+       76
+      ]
+     },
+     "unit_price": {
+      "value": "29.52",
+      "words": [
+       82
+      ]
+     },
+     "tax_rate": {
+      "value": "0%",
+      "words": [
+       83
+      ]
+     },
+     "amount": {
+      "value": "1,269.36",
+      "words": [
+       84
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       86,
+       87,
+       88,
+       89,
+       90
+      ]
+     },
+     "quantity": {
+      "value": "5",
+      "words": [
+       85
+      ]
+     },
+     "unit_price": {
+      "value": "40.90",
+      "words": [
+       91
+      ]
+     },
+     "tax_rate": {
+      "value": "0%",
+      "words": [
+       92
+      ]
+     },
+     "amount": {
+      "value": "204.50",
+      "words": [
+       93
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       95,
+       96,
+       97,
+       98,
+       99
+      ]
+     },
+     "quantity": {
+      "value": "35",
+      "words": [
+       94
+      ]
+     },
+     "unit_price": {
+      "value": "39.20",
+      "words": [
+       100
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       101
+      ]
+     },
+     "amount": {
+      "value": "1,372.00",
+      "words": [
+       102
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       104,
+       105,
+       106
+      ]
+     },
+     "quantity": {
+      "value": "6",
+      "words": [
+       103
+      ]
+     },
+     "unit_price": {
+      "value": "60.40",
+      "words": [
+       107
+      ]
+     },
+     "tax_rate": {
+      "value": "0%",
+      "words": [
+       108
+      ]
+     },
+     "amount": {
+      "value": "362.40",
+      "words": [
+       109
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "20%",
+      "words": [
+       116
+      ]
+     },
+     "base": {
+      "value": "£1,550.50",
+      "words": [
+       118
+      ]
+     },
+     "amount": {
+      "value": "£310.10",
+      "words": [
+       119
+      ]
+     }
+    },
+    {
+     "rate": {
+      "value": "0%",
+      "words": [
+       122
+      ]
+     },
+     "base": {
+      "value": "£7,722.55",
+      "words": [
+       124
+      ]
+     },
+     "amount": {
+      "value": "£0.00",
+      "words": [
+       125
+      ]
+     }
+    }
+   ]
+  },
+  "q2f1f5f": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Cobbleray Plumbing Parts Pte. Ltd.",
+     "words": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "M0-0000010-0",
+     "words": [
+      17
+     ]
+    },
+    "invoice_number": {
+     "value": "CPP/2026/05820",
+     "words": [
+      22
+     ]
+    },
+    "issue_date": {
+     "value": "16/10/2026",
+     "words": [
+      28
+     ]
+    },
+    "due_date": {
+     "value": "15/11/2026",
+     "words": [
+      36
+     ]
+    },
+    "currency": {
+     "value": "SGD",
+     "words": [
+      107
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      111,
+      112,
+      113,
+      114,
+      115,
+      116
+     ]
+    },
+    "subtotal": {
+     "value": "1,539.18",
+     "words": [
+      99
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "138.53",
+     "words": [
+      104
+     ]
+    },
+    "total": {
+     "value": "1,677.71",
+     "words": [
+      108
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       50,
+       51,
+       52,
+       53,
+       54
+      ]
+     },
+     "quantity": {
+      "value": "39",
+      "words": [
+       55
+      ]
+     },
+     "unit_price": {
+      "value": "10.43",
+      "words": [
+       56
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "406.77",
+      "words": [
+       57
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       59,
+       60,
+       61
+      ]
+     },
+     "quantity": {
+      "value": "33",
+      "words": [
+       62
+      ]
+     },
+     "unit_price": {
+      "value": "12.08",
+      "words": [
+       63
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "398.64",
+      "words": [
+       64
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       66,
+       67,
+       68,
+       69
+      ]
+     },
+     "quantity": {
+      "value": "14",
+      "words": [
+       70
+      ]
+     },
+     "unit_price": {
+      "value": "6.75",
+      "words": [
+       71
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "94.50",
+      "words": [
+       72
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       74,
+       75,
+       76,
+       77
+      ]
+     },
+     "quantity": {
+      "value": "19",
+      "words": [
+       78
+      ]
+     },
+     "unit_price": {
+      "value": "5.13",
+      "words": [
+       79
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "97.47",
+      "words": [
+       80
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       82,
+       83,
+       84
+      ]
+     },
+     "quantity": {
+      "value": "6",
+      "words": [
+       85
+      ]
+     },
+     "unit_price": {
+      "value": "57.65",
+      "words": [
+       86
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "345.90",
+      "words": [
+       87
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       89,
+       90,
+       91,
+       92,
+       93
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       94
+      ]
+     },
+     "unit_price": {
+      "value": "195.90",
+      "words": [
+       95
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "195.90",
+      "words": [
+       96
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "9%",
+      "words": [
+       102
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "138.53",
+      "words": [
+       104
+      ]
+     }
+    }
+   ]
+  },
+  "q35ec34": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Pexforth Office Supply Inc.",
+     "words": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "00-1000009",
+     "words": [
+      8
+     ]
+    },
+    "invoice_number": {
+     "value": "PX00004438",
+     "words": [
+      31
+     ]
+    },
+    "issue_date": {
+     "value": "08/25/26",
+     "words": [
+      32
+     ]
+    },
+    "due_date": {
+     "value": "09/24/26",
+     "words": [
+      33
+     ]
+    },
+    "currency": {
+     "value": "$2,221.17",
+     "words": [
+      126
+     ]
+    },
+    "po_number": {
+     "value": "PO-43924",
+     "words": [
+      34
+     ]
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      131,
+      132,
+      133,
+      134,
+      135,
+      136
+     ]
+    },
+    "subtotal": {
+     "value": "$2,040.11",
+     "words": [
+      119
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "$181.06",
+     "words": [
+      123
+     ]
+    },
+    "total": {
+     "value": "$2,221.17",
+     "words": [
+      126
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       56,
+       57
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       59
+      ]
+     },
+     "unit_price": {
+      "value": "26.05",
+      "words": [
+       58
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "286.55",
+      "words": [
+       60
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       62,
+       63,
+       64,
+       65,
+       66
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       68
+      ]
+     },
+     "unit_price": {
+      "value": "38.66",
+      "words": [
+       67
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "77.32",
+      "words": [
+       69
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       71,
+       72,
+       73,
+       74
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       76
+      ]
+     },
+     "unit_price": {
+      "value": "158.60",
+      "words": [
+       75
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "317.20",
+      "words": [
+       77
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       79,
+       80,
+       81,
+       82
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       84
+      ]
+     },
+     "unit_price": {
+      "value": "182.45",
+      "words": [
+       83
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "182.45",
+      "words": [
+       85
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       87,
+       88,
+       89
+      ]
+     },
+     "quantity": {
+      "value": "32",
+      "words": [
+       91
+      ]
+     },
+     "unit_price": {
+      "value": "10.78",
+      "words": [
+       90
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "344.96",
+      "words": [
+       92
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       94,
+       95
+      ]
+     },
+     "quantity": {
+      "value": "9",
+      "words": [
+       97
+      ]
+     },
+     "unit_price": {
+      "value": "22.67",
+      "words": [
+       96
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "204.03",
+      "words": [
+       98
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       100,
+       101,
+       102,
+       103,
+       104
+      ]
+     },
+     "quantity": {
+      "value": "6",
+      "words": [
+       106
+      ]
+     },
+     "unit_price": {
+      "value": "35.20",
+      "words": [
+       105
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "211.20",
+      "words": [
+       107
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       109,
+       110,
+       111,
+       112,
+       113,
+       114
+      ]
+     },
+     "quantity": {
+      "value": "8",
+      "words": [
+       116
+      ]
+     },
+     "unit_price": {
+      "value": "52.05",
+      "words": [
+       115
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "416.40",
+      "words": [
+       117
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "8.875%:",
+      "words": [
+       122
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "$181.06",
+      "words": [
+       123
+      ]
+     }
+    }
+   ]
+  },
+  "q3798c7": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Fennowick Textiles Ltd",
+     "words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "GB000000006",
+     "words": [
+      13
+     ]
+    },
+    "invoice_number": {
+     "value": "F06172,",
+     "words": [
+      15
+     ]
+    },
+    "issue_date": {
+     "value": "12 Nov 2026,",
+     "words": [
+      17,
+      18,
+      19
+     ]
+    },
+    "due_date": {
+     "value": "12 Dec 2026,",
+     "words": [
+      21,
+      22,
+      23
+     ]
+    },
+    "currency": {
+     "value": "£4,025.59",
+     "words": [
+      80
+     ]
+    },
+    "po_number": {
+     "value": "PO-45130",
+     "words": [
+      26
+     ]
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      83,
+      84,
+      85,
+      86,
+      87,
+      88
+     ]
+    },
+    "subtotal": {
+     "value": "£3,504.60",
+     "words": [
+      65
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "",
+     "words": []
+    },
+    "total": {
+     "value": "£4,025.59",
+     "words": [
+      80
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       45,
+       46,
+       47,
+       48,
+       49
+      ]
+     },
+     "quantity": {
+      "value": "19",
+      "words": [
+       44
+      ]
+     },
+     "unit_price": {
+      "value": "47.35",
+      "words": [
+       50
+      ]
+     },
+     "tax_rate": {
+      "value": "0%",
+      "words": [
+       51
+      ]
+     },
+     "amount": {
+      "value": "899.65",
+      "words": [
+       52
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       54,
+       55,
+       56,
+       57,
+       58
+      ]
+     },
+     "quantity": {
+      "value": "53",
+      "words": [
+       53
+      ]
+     },
+     "unit_price": {
+      "value": "49.15",
+      "words": [
+       59
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       60
+      ]
+     },
+     "amount": {
+      "value": "2,604.95",
+      "words": [
+       61
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "20%",
+      "words": [
+       68
+      ]
+     },
+     "base": {
+      "value": "£2,604.95",
+      "words": [
+       70
+      ]
+     },
+     "amount": {
+      "value": "£520.99",
+      "words": [
+       71
+      ]
+     }
+    },
+    {
+     "rate": {
+      "value": "0%",
+      "words": [
+       74
+      ]
+     },
+     "base": {
+      "value": "£899.65",
+      "words": [
+       76
+      ]
+     },
+     "amount": {
+      "value": "£0.00",
+      "words": [
+       77
+      ]
+     }
+    }
+   ]
+  },
+  "q3a48e0": {
+   "doc_type": "credit_note",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Ostrapeak Fasteners Inc.",
+     "words": [
+      3,
+      4,
+      5
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "00-1000002",
+     "words": [
+      14
+     ]
+    },
+    "invoice_number": {
+     "value": "CN-0000803",
+     "words": [
+      25
+     ]
+    },
+    "issue_date": {
+     "value": "Sep 2, 2026",
+     "words": [
+      26,
+      27,
+      28
+     ]
+    },
+    "due_date": {
+     "value": "",
+     "words": []
+    },
+    "currency": {
+     "value": "$",
+     "words": [
+      71
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      75,
+      76,
+      77,
+      78,
+      79,
+      80
+     ]
+    },
+    "subtotal": {
+     "value": "-$66.75",
+     "words": [
+      61
+     ]
+    },
+    "discount": {
+     "value": "$3.34",
+     "words": [
+      65
+     ]
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "-$4.12",
+     "words": [
+      68
+     ]
+    },
+    "total": {
+     "value": "-$67.53",
+     "words": [
+      71
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       53,
+       54,
+       55,
+       56
+      ]
+     },
+     "quantity": {
+      "value": "-15",
+      "words": [
+       57
+      ]
+     },
+     "unit_price": {
+      "value": "4.45",
+      "words": [
+       58
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "-66.75",
+      "words": [
+       59
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "(6.5%)",
+      "words": [
+       67
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "-$4.12",
+      "words": [
+       68
+      ]
+     }
+    }
+   ]
+  },
+  "q3ad646": {
+   "doc_type": "credit_note",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Nordquart Stahlbau GmbH,",
+     "words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "DE000000005",
+     "words": [
+      75
+     ]
+    },
+    "invoice_number": {
+     "value": "CN-RE-2026-9560",
+     "words": [
+      32
+     ]
+    },
+    "issue_date": {
+     "value": "23.10.2026",
+     "words": [
+      35
+     ]
+    },
+    "due_date": {
+     "value": "",
+     "words": []
+    },
+    "currency": {
+     "value": "€",
+     "words": [
+      73
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      78,
+      79,
+      80,
+      81,
+      82,
+      83
+     ]
+    },
+    "subtotal": {
+     "value": "-707,50 €",
+     "words": [
+      64,
+      65
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "-134,43 €",
+     "words": [
+      69,
+      70
+     ]
+    },
+    "total": {
+     "value": "-841,93 €",
+     "words": [
+      72,
+      73
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       52,
+       53
+      ]
+     },
+     "quantity": {
+      "value": "-9",
+      "words": [
+       54
+      ]
+     },
+     "unit_price": {
+      "value": "62,20",
+      "words": [
+       55
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "-559.80",
+      "words": [
+       56
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       58,
+       59
+      ]
+     },
+     "quantity": {
+      "value": "-2",
+      "words": [
+       60
+      ]
+     },
+     "unit_price": {
+      "value": "73,85",
+      "words": [
+       61
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "-147,70",
+      "words": [
+       62
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "19 %",
+      "words": [
+       67,
+       68
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "-134,43 €",
+      "words": [
+       69,
+       70
+      ]
+     }
+    }
+   ]
+  },
+  "q3c9ccc": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Vellorwick Lighting Ltd",
+     "words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "GB000000003",
+     "words": [
+      66
+     ]
+    },
+    "invoice_number": {
+     "value": "VL2026/6413",
+     "words": [
+      21
+     ]
+    },
+    "issue_date": {
+     "value": "16/12/2026",
+     "words": [
+      31
+     ]
+    },
+    "due_date": {
+     "value": "15/01/2027",
+     "words": [
+      44
+     ]
+    },
+    "currency": {
+     "value": "£",
+     "words": [
+      97
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      76,
+      77,
+      78,
+      79,
+      80,
+      81
+     ]
+    },
+    "subtotal": {
+     "value": "£1,711.49",
+     "words": [
+      84
+     ]
+    },
+    "discount": {
+     "value": "·£171.15",
+     "words": [
+      90
+     ]
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "£308.07",
+     "words": [
+      92
+     ]
+    },
+    "total": {
+     "value": "£1,848.41",
+     "words": [
+      97
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       32,
+       33,
+       34,
+       35,
+       36,
+       37
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       38
+      ]
+     },
+     "unit_price": {
+      "value": "41.89",
+      "words": [
+       39
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       40
+      ]
+     },
+     "amount": {
+      "value": "460.79",
+      "words": [
+       41
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       45,
+       46,
+       47,
+       48,
+       49
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       50
+      ]
+     },
+     "unit_price": {
+      "value": "31.67",
+      "words": [
+       51
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       52
+      ]
+     },
+     "amount": {
+      "value": "95.01",
+      "words": [
+       53
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       56,
+       57,
+       58,
+       59,
+       60,
+       61
+      ]
+     },
+     "quantity": {
+      "value": "5",
+      "words": [
+       62
+      ]
+     },
+     "unit_price": {
+      "value": "25.05",
+      "words": [
+       63
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       64
+      ]
+     },
+     "amount": {
+      "value": "125.25",
+      "words": [
+       65
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       67,
+       68,
+       69,
+       70
+      ]
+     },
+     "quantity": {
+      "value": "12",
+      "words": [
+       71
+      ]
+     },
+     "unit_price": {
+      "value": "85.87",
+      "words": [
+       72
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       73
+      ]
+     },
+     "amount": {
+      "value": "1,030.44",
+      "words": [
+       74
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "20%",
+      "words": [
+       94
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "£308.07",
+      "words": [
+       92
+      ]
+     }
+    }
+   ]
+  },
+  "q3da68d": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Vellorwick Lighting Ltd",
+     "words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "GB000000003",
+     "words": [
+      54
+     ]
+    },
+    "invoice_number": {
+     "value": "VL2026/5769",
+     "words": [
+      23
+     ]
+    },
+    "issue_date": {
+     "value": "27/10/2026",
+     "words": [
+      33
+     ]
+    },
+    "due_date": {
+     "value": "26/11/2026",
+     "words": [
+      44
+     ]
+    },
+    "currency": {
+     "value": "£",
+     "words": [
+      72
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      61,
+      62,
+      63,
+      64,
+      66,
+      67
+     ]
+    },
+    "subtotal": {
+     "value": "£1,179.76",
+     "words": [
+      57
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "£71.00",
+     "words": [
+      60
+     ]
+    },
+    "tax_total": {
+     "value": "£250.15",
+     "words": [
+      65
+     ]
+    },
+    "total": {
+     "value": "£1,500.91",
+     "words": [
+      72
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       34,
+       35,
+       36,
+       37
+      ]
+     },
+     "quantity": {
+      "value": "6",
+      "words": [
+       38
+      ]
+     },
+     "unit_price": {
+      "value": "89.80",
+      "words": [
+       39
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       40
+      ]
+     },
+     "amount": {
+      "value": "538.80",
+      "words": [
+       41
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       45,
+       46,
+       47
+      ]
+     },
+     "quantity": {
+      "value": "8",
+      "words": [
+       48
+      ]
+     },
+     "unit_price": {
+      "value": "80.12",
+      "words": [
+       49
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       50
+      ]
+     },
+     "amount": {
+      "value": "640.96",
+      "words": [
+       51
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "20%",
+      "words": [
+       69
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "£250.15",
+      "words": [
+       65
+      ]
+     }
+    }
+   ]
+  },
+  "q3ead3c": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Kestrelby Couriers Pte. Ltd.",
+     "words": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "M0-0000007-0",
+     "words": [
+      15
+     ]
+    },
+    "invoice_number": {
+     "value": "KC006559",
+     "words": [
+      17
+     ]
+    },
+    "issue_date": {
+     "value": "29 Nov 2026",
+     "words": [
+      19,
+      20,
+      21
+     ]
+    },
+    "due_date": {
+     "value": "13 Dec 2026",
+     "words": [
+      23,
+      24,
+      25
+     ]
+    },
+    "currency": {
+     "value": "S$",
+     "words": [
+      96
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** ***",
+     "words": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105
+     ]
+    },
+    "subtotal": {
+     "value": "S$2,547.02",
+     "words": [
+      90
+     ]
+    },
+    "discount": {
+     "value": "",
+     "words": []
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "SS229.23",
+     "words": [
+      93
+     ]
+    },
+    "total": {
+     "value": "S$2,776.25",
+     "words": [
+      96
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       44,
+       45,
+       46,
+       47
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       48
+      ]
+     },
+     "unit_price": {
+      "value": "169.55",
+      "words": [
+       49
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "508.65",
+      "words": [
+       50
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       51,
+       52
+      ]
+     },
+     "quantity": {
+      "value": "8",
+      "words": [
+       53
+      ]
+     },
+     "unit_price": {
+      "value": "75.84",
+      "words": [
+       54
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "606.72",
+      "words": [
+       55
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       56,
+       57,
+       58
+      ]
+     },
+     "quantity": {
+      "value": "8",
+      "words": [
+       59
+      ]
+     },
+     "unit_price": {
+      "value": "14.45",
+      "words": [
+       60
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "115.60",
+      "words": [
+       61
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       62,
+       63,
+       64,
+       65
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       66
+      ]
+     },
+     "unit_price": {
+      "value": "113.27",
+      "words": [
+       67
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "226.54",
+      "words": [
+       68
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       69,
+       70
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       71
+      ]
+     },
+     "unit_price": {
+      "value": "104.65",
+      "words": [
+       72
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "313.95",
+      "words": [
+       73
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       74,
+       75,
+       76,
+       77,
+       78
+      ]
+     },
+     "quantity": {
+      "value": "36",
+      "words": [
+       79
+      ]
+     },
+     "unit_price": {
+      "value": "11.44",
+      "words": [
+       80
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "411.84",
+      "words": [
+       81
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       82,
+       83,
+       84,
+       85
+      ]
+     },
+     "quantity": {
+      "value": "12",
+      "words": [
+       86
+      ]
+     },
+     "unit_price": {
+      "value": "30.31",
+      "words": [
+       87
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "363.72",
+      "words": [
+       88
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "9%",
+      "words": [
+       92
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "SS229.23",
+      "words": [
+       93
+      ]
+     }
+    }
+   ]
+  },
+  "q418f95": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Ostrapeak Fasteners Inc.",
+     "words": [
+      2,
+      3,
+      4
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "00-1000002",
+     "words": [
+      13
+     ]
+    },
+    "invoice_number": {
+     "value": "0006699",
+     "words": [
+      24
+     ]
+    },
+    "issue_date": {
+     "value": "Nov 23, 2026",
+     "words": [
+      25,
+      26,
+      27
+     ]
+    },
+    "due_date": {
+     "value": "Dec 23, 2026",
+     "words": [
+      28,
+      29,
+      30
+     ]
+    },
+    "currency": {
+     "value": "$",
+     "words": [
+      114
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      118,
+      119,
+      120,
+      121,
+      122,
+      123
+     ]
+    },
+    "subtotal": {
+     "value": "$679.37",
+     "words": [
+      102
+     ]
+    },
+    "discount": {
+     "value": "-$20.38",
+     "words": [
+      106
+     ]
+    },
+    "shipping": {
+     "value": "$52.99",
+     "words": [
+      108
+     ]
+    },
+    "tax_total": {
+     "value": "$46.28",
+     "words": [
+      111
+     ]
+    },
+    "total": {
+     "value": "$758.26",
+     "words": [
+      114
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       51,
+       52,
+       53,
+       54,
+       55
+      ]
+     },
+     "quantity": {
+      "value": "30",
+      "words": [
+       56
+      ]
+     },
+     "unit_price": {
+      "value": "2.45",
+      "words": [
+       57
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "73.50",
+      "words": [
+       58
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       60,
+       61,
+       62,
+       63,
+       64,
+       65,
+       66,
+       67
+      ]
+     },
+     "quantity": {
+      "value": "13",
+      "words": [
+       68
+      ]
+     },
+     "unit_price": {
+      "value": "10.45",
+      "words": [
+       69
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "135.85",
+      "words": [
+       70
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       72,
+       73,
+       74,
+       75
+      ]
+     },
+     "quantity": {
+      "value": "21",
+      "words": [
+       76
+      ]
+     },
+     "unit_price": {
+      "value": "2.82",
+      "words": [
+       77
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "59.22",
+      "words": [
+       78
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86,
+       87
+      ]
+     },
+     "quantity": {
+      "value": "30",
+      "words": [
+       88
+      ]
+     },
+     "unit_price": {
+      "value": "11.70",
+      "words": [
+       89
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "351.00",
+      "words": [
+       90
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       92,
+       93,
+       94,
+       95,
+       96,
+       97
+      ]
+     },
+     "quantity": {
+      "value": "13",
+      "words": [
+       98
+      ]
+     },
+     "unit_price": {
+      "value": "4.60",
+      "words": [
+       99
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "59.90",
+      "words": [
+       100
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "(6.5%)",
+      "words": [
+       110
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "$46.28",
+      "words": [
+       111
+      ]
+     }
+    }
+   ]
+  },
+  "q461ae7": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Cobbleray Plumbing Parts Pte. Ltd.",
+     "words": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "M0-0000010-0",
+     "words": [
+      17
+     ]
+    },
+    "invoice_number": {
+     "value": "CPP/2026/01829",
+     "words": [
+      22
+     ]
+    },
+    "issue_date": {
+     "value": "25/08/2026",
+     "words": [
+      28
+     ]
+    },
+    "due_date": {
+     "value": "24/09/2026",
+     "words": [
+      36
+     ]
+    },
+    "currency": {
+     "value": "SGD",
+     "words": [
+      127
+     ]
+    },
+    "po_number": {
+     "value": "PO-41442",
+     "words": [
+      42
+     ]
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      131,
+      132,
+      133,
+      134,
+      135,
+      136
+     ]
+    },
+    "subtotal": {
+     "value": "1,750.22",
+     "words": [
+      115
+     ]
+    },
+    "discount": {
+     "value": "-SGD 175.02",
+     "words": [
+      118,
+      119
+     ]
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "141.77",
+     "words": [
+      124
+     ]
+    },
+    "total": {
+     "value": "1,716.97",
+     "words": [
+      128
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       53,
+       54,
+       55
+      ]
+     },
+     "quantity": {
+      "value": "30",
+      "words": [
+       56
+      ]
+     },
+     "unit_price": {
+      "value": "12.15",
+      "words": [
+       57
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "364.50",
+      "words": [
+       58
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       60,
+       61,
+       62
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       63
+      ]
+     },
+     "unit_price": {
+      "value": "52.30",
+      "words": [
+       64
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "52.30",
+      "words": [
+       65
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       67,
+       68,
+       69
+      ]
+     },
+     "quantity": {
+      "value": "1",
+      "words": [
+       70
+      ]
+     },
+     "unit_price": {
+      "value": "129.75",
+      "words": [
+       71
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "129.75",
+      "words": [
+       72
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       74,
+       75,
+       76
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       77
+      ]
+     },
+     "unit_price": {
+      "value": "138.66",
+      "words": [
+       78
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "277.32",
+      "words": [
+       79
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       81,
+       82,
+       83
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       84
+      ]
+     },
+     "unit_price": {
+      "value": "40.97",
+      "words": [
+       85
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "81.94",
+      "words": [
+       86
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       88,
+       89,
+       90,
+       91,
+       92
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       93
+      ]
+     },
+     "unit_price": {
+      "value": "121.07",
+      "words": [
+       94
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "242.14",
+      "words": [
+       95
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       97,
+       98,
+       99,
+       100,
+       101,
+       102
+      ]
+     },
+     "quantity": {
+      "value": "11",
+      "words": [
+       103
+      ]
+     },
+     "unit_price": {
+      "value": "25.45",
+      "words": [
+       104
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "279.95",
+      "words": [
+       105
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       107,
+       108,
+       109
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       110
+      ]
+     },
+     "unit_price": {
+      "value": "107.44",
+      "words": [
+       111
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "322.32",
+      "words": [
+       112
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "9%",
+      "words": [
+       122
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "141.77",
+      "words": [
+       124
+      ]
+     }
+    }
+   ]
+  },
+  "q46d26a": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Wrenmoot Timber Co.",
+     "words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "00-1000001",
+     "words": [
+      14
+     ]
+    },
+    "invoice_number": {
+     "value": "WT-05174",
+     "words": [
+      28
+     ]
+    },
+    "issue_date": {
+     "value": "09/27/2026",
+     "words": [
+      33
+     ]
+    },
+    "due_date": {
+     "value": "10/27/2026",
+     "words": [
+      35
+     ]
+    },
+    "currency": {
+     "value": "$",
+     "words": [
+      81
+     ]
+    },
+    "po_number": {
+     "value": "PO-42575",
+     "words": [
+      38
+     ]
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      86,
+      87,
+      88,
+      89,
+      90,
+      91
+     ]
+    },
+    "subtotal": {
+     "value": "$1,003.78",
+     "words": [
+      72
+     ]
+    },
+    "discount": {
+     "value": "-$50.15",
+     "words": [
+      75
+     ]
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "$78.62",
+     "words": [
+      79
+     ]
+    },
+    "total": {
+     "value": "$1,031.55",
+     "words": [
+      81
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       44,
+       45,
+       46,
+       47
+      ]
+     },
+     "quantity": {
+      "value": "3",
+      "words": [
+       48
+      ]
+     },
+     "unit_price": {
+      "value": "44.38",
+      "words": [
+       49
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "133.14",
+      "words": [
+       50
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       51,
+       52,
+       53,
+       54,
+       55
+      ]
+     },
+     "quantity": {
+      "value": "19.5",
+      "words": [
+       56
+      ]
+     },
+     "unit_price": {
+      "value": "10.12",
+      "words": [
+       57
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "197.34",
+      "words": [
+       58
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       59,
+       60,
+       61
+      ]
+     },
+     "quantity": {
+      "value": "8",
+      "words": [
+       62
+      ]
+     },
+     "unit_price": {
+      "value": "65.85",
+      "words": [
+       63
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "526.80",
+      "words": [
+       64
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       65,
+       66,
+       67
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       68
+      ]
+     },
+     "unit_price": {
+      "value": "72.90",
+      "words": [
+       69
+      ]
+     },
+     "tax_rate": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "145.80",
+      "words": [
+       70
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "8.25%",
+      "words": [
+       78
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "$78.62",
+      "words": [
+       79
+      ]
+     }
+    }
+   ]
+  },
+  "q4c081b": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Vellorwick Lighting Ltd",
+     "words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "GB000000003",
+     "words": [
+      70
+     ]
+    },
+    "invoice_number": {
+     "value": "VL2026/5016",
+     "words": [
+      23
+     ]
+    },
+    "issue_date": {
+     "value": "07/12/2026",
+     "words": [
+      33
+     ]
+    },
+    "due_date": {
+     "value": "06/01/2027",
+     "words": [
+      43
+     ]
+    },
+    "currency": {
+     "value": "£",
+     "words": [
+      93
+     ]
+    },
+    "po_number": {
+     "value": "PO-43995",
+     "words": [
+      60
+     ]
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      75,
+      76,
+      77,
+      78,
+      83,
+      84
+     ]
+    },
+    "subtotal": {
+     "value": "£2,614.24",
+     "words": [
+      74
+     ]
+    },
+    "discount": {
+     "value": "-£130.71",
+     "words": [
+      79
+     ]
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "£496.71",
+     "words": [
+      87
+     ]
+    },
+    "total": {
+     "value": "£2,980.24",
+     "words": [
+      93
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       34,
+       35,
+       36
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       37
+      ]
+     },
+     "unit_price": {
+      "value": "165.13",
+      "words": [
+       38
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       39
+      ]
+     },
+     "amount": {
+      "value": "660.52",
+      "words": [
+       40
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       44,
+       45,
+       46
+      ]
+     },
+     "quantity": {
+      "value": "12",
+      "words": [
+       47
+      ]
+     },
+     "unit_price": {
+      "value": "79.36",
+      "words": [
+       48
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       49
+      ]
+     },
+     "amount": {
+      "value": "952.32",
+      "words": [
+       50
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       53,
+       54,
+       55
+      ]
+     },
+     "quantity": {
+      "value": "6",
+      "words": [
+       56
+      ]
+     },
+     "unit_price": {
+      "value": "55.90",
+      "words": [
+       57
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       58
+      ]
+     },
+     "amount": {
+      "value": "335.40",
+      "words": [
+       59
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       63,
+       64,
+       65
+      ]
+     },
+     "quantity": {
+      "value": "12",
+      "words": [
+       66
+      ]
+     },
+     "unit_price": {
+      "value": "55.50",
+      "words": [
+       67
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       68
+      ]
+     },
+     "amount": {
+      "value": "666.00",
+      "words": [
+       69
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "20%",
+      "words": [
+       86
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "£496.71",
+      "words": [
+       87
+      ]
+     }
+    }
+   ]
+  },
+  "q4e9459": {
+   "doc_type": "invoice",
+   "starts": [
+    1
+   ],
+   "fields": {
+    "vendor_name": {
+     "value": "Vellorwick Lighting Ltd",
+     "words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "vendor_tax_id": {
+     "value": "GB000000003",
+     "words": [
+      54
+     ]
+    },
+    "invoice_number": {
+     "value": "VL2026/1275",
+     "words": [
+      23
+     ]
+    },
+    "issue_date": {
+     "value": "03/09/2026",
+     "words": [
+      33
+     ]
+    },
+    "due_date": {
+     "value": "03/10/2026",
+     "words": [
+      43
+     ]
+    },
+    "currency": {
+     "value": "£",
+     "words": [
+      74
+     ]
+    },
+    "po_number": {
+     "value": "",
+     "words": []
+    },
+    "bank_account": {
+     "value": "**** **** **** **** **** **",
+     "words": [
+      63,
+      64,
+      65,
+      66,
+      67,
+      68
+     ]
+    },
+    "subtotal": {
+     "value": "£1,310.90",
+     "words": [
+      57
+     ]
+    },
+    "discount": {
+     "value": "-£131.09",
+     "words": [
+      62
+     ]
+    },
+    "shipping": {
+     "value": "",
+     "words": []
+    },
+    "tax_total": {
+     "value": "£235.96",
+     "words": [
+      71
+     ]
+    },
+    "total": {
+     "value": "£1,415.77",
+     "words": [
+      74
+     ]
+    }
+   },
+   "lines": [
+    {
+     "description": {
+      "words": [
+       34,
+       35,
+       36
+      ]
+     },
+     "quantity": {
+      "value": "4",
+      "words": [
+       37
+      ]
+     },
+     "unit_price": {
+      "value": "270.40",
+      "words": [
+       38
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       39
+      ]
+     },
+     "amount": {
+      "value": "1,081.60",
+      "words": [
+       40
+      ]
+     }
+    },
+    {
+     "description": {
+      "words": [
+       44,
+       45,
+       46,
+       47
+      ]
+     },
+     "quantity": {
+      "value": "2",
+      "words": [
+       48
+      ]
+     },
+     "unit_price": {
+      "value": "114.65",
+      "words": [
+       49
+      ]
+     },
+     "tax_rate": {
+      "value": "20%",
+      "words": [
+       50
+      ]
+     },
+     "amount": {
+      "value": "229.30",
+      "words": [
+       51
+      ]
+     }
+    }
+   ],
+   "taxes": [
+    {
+     "rate": {
+      "value": "20%",
+      "words": [
+       70
+      ]
+     },
+     "base": {
+      "value": "",
+      "words": []
+     },
+     "amount": {
+      "value": "£235.96",
+      "words": [
+       71
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -320,6 +320,11 @@ def _evidence(ext: Extraction, sums: list[Check], reported: set[str]) -> list[Ch
         out.append(Check("required", False, "Not found on the document: " + ", ".join(label(n).lower() for n in missing) + ".", fields=missing))
     # A sum that works settles which of two readings of an amount was right.
     settled = {path for check in sums if (check.ok and check.equation) or (check.ok and check.code == "line_math") for path in check.fields}
+    if ext.taxes and "taxes.0.amount" in settled and ext.fields["tax_total"].words == ext.taxes[0]["amount"].words:
+        settled.add("tax_total")  # the same words on the page, so the same proof
+    # Where "543.50" is read as "S43.50" in every place, all sums still work. Only a total that was read plainly rules that out.
+    if v.parse_money(ext.fields["total"].raw) is None:
+        settled -= {path for path, x in ext.all() if x.kind == "money" and v.letter_for_sign(x.raw)}
     open_ = [(path, x) for path, x in ext.all() if path not in reported and (x.status == "unconfirmed" or (x.status == "doubtful" and path not in settled))]
     for path, x in open_[:12]:
         out.append(Check("evidence", False, f"{label(path)}: {x.note}", fields=[path]))
@@ -461,7 +466,7 @@ def _on_the_page(ext: Extraction, doc: Document, vendor: dict | None, orders: di
         out.append(Check("overlooked", False, f"The page names purchase order {seen[0]}, which was not picked up.", fields=["po_number"]))
     shapes = {number_shape(n) for n in vendor.get("past_credit_numbers" if ext.doc_type == "credit_note" else "past_numbers", [])}
     taken = {normal for name in ("invoice_number", "vendor_tax_id", "po_number") if (normal := v.normal_number(f[name].value or ""))}
-    rivals = sorted(t for t in texts if len(t) >= 5 and number_shape(t) in shapes and v.normal_number(t) not in taken and not v.parse_money(t))
+    rivals = sorted(t for t in texts if len(t) >= 5 and number_shape(t) in shapes and v.normal_number(t) not in taken and not v.parse_money(t) and not v.repair_money(t))
     if f["invoice_number"].value and rivals:
         out.append(Check("two_numbers", False, f"The page also holds {rivals[0]}, which looks like an invoice number of this vendor.", fields=["invoice_number"]))
     if f["vendor_tax_id"].value is None and vendor["tax_id"].upper() in texts:

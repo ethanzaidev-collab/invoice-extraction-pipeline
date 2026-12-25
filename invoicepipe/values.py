@@ -83,6 +83,29 @@ def parse_money(text: str) -> Decimal | None:
     return -value if negative else value
 
 
+def repair_money(text: str) -> Decimal | None:
+    """An amount from a scan whose signs were misread while its digits look whole.
+
+    ``S287.20`` for $287.20, ``SS86.37`` for S$86.37, ``$1.142,920.00`` for $1,142,920.00 and
+    a minus read as a dot. This is a guess: the S could have been a 5. Whoever uses it must
+    have a sum that proves it.
+    """
+    body = clean(text)
+    minus = re.match(rf"[{_MINUS}·•] ?", body)
+    body = body[minus.end() :] if minus else body
+    body = re.sub(r"^(?:US\$|S\$|SS|S|\$|£|€) ?(?=\d)", "", body, flags=re.IGNORECASE)
+    match = None if _foreign_digits(body) else re.fullmatch(r"(\d{1,3}(?:[.,]\d{3})+|\d+)[.,](\d{2})(?: ?€)?", body)
+    if not match or (len(match[1]) > 1 and match[1][0] == "0"):
+        return None
+    value = Decimal(f"{re.sub(r'[.,]', '', match[1])}.{match[2]}")
+    return -value if minus else value
+
+
+def letter_for_sign(text: str) -> bool:
+    """Whether an S stands where a currency sign or a 5 may have been printed."""
+    return bool(re.match(rf"[{_MINUS}·•]? ?SS? ?\d", clean(text), re.IGNORECASE))
+
+
 def parse_quantity(text: str) -> Decimal | None:
     body = clean(text)
     negative = body[:1] != "" and body[0] in _MINUS
@@ -113,6 +136,9 @@ def parse_date(text: str, day_first: bool | None = None) -> tuple[date | None, b
     body = clean(text).strip(",;")
     if _foreign_digits(body):
         return None, False
+    label = re.match(r"([^\W\d]{3,})[.:]?(?=\d)", body)  # "Issued10 Oct 2026", a space lost in a scan
+    if label and label[1].lower() not in _MONTHS:
+        body = body[label.end() :]
     if match := re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", body):
         return _make(int(match[1]), int(match[2]), int(match[3])), False
     if match := re.fullmatch(r"(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})", body):
@@ -127,7 +153,7 @@ def parse_date(text: str, day_first: bool | None = None) -> tuple[date | None, b
     if match := re.fullmatch(r"(\d{1,2})[. -]{1,2}([^\W\d]+)\.?[ -](\d{4}|\d{2})", body):
         month = _MONTHS.get(match[2].lower())
         return (_make(int(match[3]), month, int(match[1])) if month else None), False
-    if match := re.fullmatch(r"([^\W\d]+)\.? (\d{1,2}),? (\d{4})", body):
+    if match := re.fullmatch(r"([^\W\d]+)\.? (\d{1,2})(?:,? |[.,] ?)(\d{4})", body):  # "Aug 6.2026" is a comma read as a point
         month = _MONTHS.get(match[1].lower())
         return (_make(int(match[3]), month, int(match[2])) if month else None), False
     return None, False

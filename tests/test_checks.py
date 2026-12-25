@@ -12,6 +12,7 @@ from conftest import from_truth
 
 from invoicepipe import checks
 from invoicepipe.checks import Past
+from invoicepipe.ground import FIELDS, Extraction, Value
 
 TODAY = date(2026, 12, 22)
 
@@ -187,6 +188,40 @@ def test_a_doubtful_amount_is_settled_by_a_sum_and_a_doubtful_number_is_not(clea
     assert judge(ext, empty_document, world)[0] == "ready"
     ext.fields["invoice_number"].status = "doubtful"
     assert judge(ext, empty_document, world) == ("needs_review", {"evidence"})
+
+
+def test_a_letter_for_a_currency_sign_needs_a_sum_and_a_total_that_was_read_plainly(clean, world, empty_document):
+    ext = from_truth(next(r for r in clean if len(r["taxes"]) == 1))
+    tax, total = ext.taxes[0]["amount"], ext.fields["total"]
+    tax.status, tax.raw, total.raw = "doubtful", f"S{tax.value}", f"${total.value}"
+    assert judge(ext, empty_document, world)[0] == "ready"
+    total.status, total.raw = "doubtful", f"S{total.value}"
+    assert judge(ext, empty_document, world) == ("needs_review", {"evidence"})
+
+
+def test_a_misread_five_that_fits_every_sum_does_not_pass():
+    """One item, no tax, and 543.50 read as S43.50 all over the page: every sum works and every amount is wrong."""
+    def amount():
+        return Value("money", "43.50", "S43.50", [1], [], "doubtful")
+
+    ext = Extraction(fields={name: Value(kind) for name, kind in FIELDS.items()} | {"subtotal": amount(), "total": amount()})
+    ext.lines = [{"description": Value("text", "Lift", "Lift", [2], [], "confirmed"), "quantity": Value("quantity", "1", "1", [3], [], "confirmed"),
+                  "unit_price": amount(), "tax_rate": Value("rate"), "amount": amount()}]
+    sums = checks._arithmetic(ext)
+    assert {c.code for c in sums if c.ok} == {"line_math", "lines_sum", "total"}
+    open_ = {path for c in checks._evidence(ext, sums, set()) if c.code == "evidence" and not c.ok for path in c.fields}
+    assert open_ == {"subtotal", "total", "lines.0.unit_price", "lines.0.amount"}
+
+
+def test_the_tax_total_shares_the_proof_of_the_only_tax_row(clean, world, empty_document):
+    ext = from_truth(next(r for r in clean if len(r["taxes"]) == 1))
+    row = ext.taxes[0]["amount"]
+    row.words, row.status = [7], "doubtful"
+    ext.fields["tax_total"] = copy.deepcopy(row)
+    assert judge(ext, empty_document, world)[0] == "ready"
+    ext.fields["tax_total"].words = [8]
+    ext.fields["tax_total"].value = "1.00"
+    assert judge(ext, empty_document, world)[0] != "ready"
 
 
 def test_hidden_text_is_high_risk(clean, world, empty_document):

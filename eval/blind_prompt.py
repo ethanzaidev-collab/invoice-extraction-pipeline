@@ -4,8 +4,8 @@
 
 The stand-in sees the system prompt and, for each invoice, the user message the app would send,
 with accounts, mail addresses and phone numbers masked as in the app. It never sees the answers,
-the ids used in the truth file or the layout. Replies go to eval/blind_run_<split>.json and are
-graded with eval/replay_eval.py.
+the ids used in the truth file or the layout. eval/join_blind.py puts
+the replies into eval/blind_run_<split>.json, and eval/replay_eval.py grades them.
 """
 
 from __future__ import annotations
@@ -52,6 +52,13 @@ def order(split: str) -> list[str]:
 def user_message(doc: Document) -> tuple[str, frozenset[int]]:
     masked = words_to_mask(doc, frozenset(MASKS))
     return render(doc, masked), masked
+
+
+def prompt_digest(split: str, asked: list[str]) -> str:
+    """Stands for everything the model was shown for these requests. Saved with the replies, so a changed prompt is noticed."""
+    names, readings = {request_name(key): key for key in order(split)}, load_readings(split)
+    shown = [system_prompt(Settings().buyer_name), json.dumps(SCHEMA), *(user_message(Document.from_json(readings[names[n]]))[0] for n in asked)]
+    return hashlib.sha256("\0".join(shown).encode()).hexdigest()[:16]
 
 
 def batch_prompt(split: str, number: int, size: int = BATCH) -> str:

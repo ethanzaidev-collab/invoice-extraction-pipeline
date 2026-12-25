@@ -28,6 +28,26 @@ def test_text_that_breaks_its_own_format_is_not_guessed(text):
     assert v.parse_money(text) is None
 
 
+@pytest.mark.parametrize(("text", "value"), [
+    ("S287.20", "287.20"), ("SS86.37", "86.37"), ("-SS9.90", "-9.90"), ("$1.142,920.00", "1142920.00"), ("£1.596.65", "1596.65"),
+    ("·£171.15", "-171.15"), ("S1,217,209.80", "1217209.80"), ("1,596,65 €", "1596.65"),
+])
+def test_a_misread_sign_can_be_repaired_when_the_digits_look_whole(text, value):
+    assert v.parse_money(text) is None and v.repair_money(text) == Decimal(value)
+
+
+@pytest.mark.parametrize("text", [
+    "", "S", "SSS5.00", "$S71.50", "$12.65214", "1,23,4.50", "12.5", "1 234.50", "l2.00", "12.OO", "0,123.45", "S 1 2.00", "KC5.00", "1,2345.00", "\u0661\u0662.\u0660\u0660",
+])
+def test_damaged_digits_are_not_repaired(text):
+    assert v.repair_money(text) is None
+
+
+@given(amounts, st.sampled_from(["$", "£", "S$", ""]))
+def test_a_repair_never_changes_an_amount_that_can_be_read(value, sign):
+    assert v.repair_money(("-" if value < 0 else "") + f"{sign}{abs(value):,.2f}") == value
+
+
 @given(amounts, st.sampled_from(["en", "de"]), st.sampled_from(["", "$", "£", "S$", "EUR "]))
 def test_every_printed_amount_reads_back(value, style, sign):
     text = f"{abs(value):,.2f}"
@@ -38,7 +58,7 @@ def test_every_printed_amount_reads_back(value, style, sign):
 
 @given(st.text(max_size=30))
 def test_no_text_crashes_a_parser(text):
-    for parser in (v.parse_money, v.parse_quantity, v.parse_rate, v.parse_date, v.parse_currency, v.normal_account, v.normal_number, v.clean):
+    for parser in (v.parse_money, v.repair_money, v.letter_for_sign, v.parse_quantity, v.parse_rate, v.parse_date, v.parse_currency, v.normal_account, v.normal_number, v.clean):
         parser(text)
 
 
@@ -51,6 +71,7 @@ def test_rates(text, value):
     ("11/04/2026", False, date(2026, 11, 4)), ("11/04/2026", True, date(2026, 4, 11)), ("14.11.2026", None, date(2026, 11, 14)),
     ("Nov 4, 2026", None, date(2026, 11, 4)), ("4 November 2026", None, date(2026, 11, 4)), ("04-Nov-26", None, date(2026, 11, 4)),
     ("2026-11-04", None, date(2026, 11, 4)), ("4. März 2026", None, date(2026, 3, 4)), ("25/12/2026", None, date(2026, 12, 25)),
+    ("Aug 6.2026", None, date(2026, 8, 6)), ("Sep 15. 2026", None, date(2026, 9, 15)), ("Issued10 Oct 2026", None, date(2026, 10, 10)), ("Due:10/11/2026", True, date(2026, 11, 10)),
 ])
 def test_dates(text, day_first, expected):
     assert v.parse_date(text, day_first) == (expected, False)
@@ -60,7 +81,7 @@ def test_a_date_with_two_meanings_is_not_guessed():
     assert v.parse_date("11/04/2026") == (None, True)
 
 
-@pytest.mark.parametrize("text", ["31/02/2026", "32.01.2026", "2026-13-01", "Foo 4, 2026", "2026", "4/2026"])
+@pytest.mark.parametrize("text", ["31/02/2026", "32.01.2026", "2026-13-01", "Foo 4, 2026", "2026", "4/2026", "Aug 62026", "Aug6, 2026", "Oct10 2026", "Rev2 10 Oct 2026"])
 def test_impossible_dates(text):
     assert v.parse_date(text, True)[0] is None
 

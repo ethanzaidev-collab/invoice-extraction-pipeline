@@ -5,7 +5,8 @@ what it thinks the words say. It is trusted with neither. For every field this m
 takes the cited words, reads the value from them in code, and compares. A field is
 
 * ``confirmed`` when the words exist, can be read, and agree with the answer,
-* ``doubtful`` when they do, but a second look at the scan read something else,
+* ``doubtful`` when they do, but a second look at the scan read something else, or a sign
+  in the amount was misread. A sum that works settles it, see checks.py,
 * ``unconfirmed`` when anything else is the case. The note says what.
 * ``missing`` when the extractor found nothing.
 
@@ -167,6 +168,10 @@ def ground_value(kind: str, item: Any, words: dict[int, Word], hints: Hints = Hi
     reading, reason = canonical(kind, raw, hints)
     if kind == "id" and (part := _unglued(raw, v.clean(answer))):
         reading, reason = part, ""
+    repaired = kind == "money" and reading is None and all(w.source != "text" for w in used) and v.repair_money(raw)
+    if repaired:
+        reading = f"{repaired:.2f}"
+        guess = guess or (f"{again:.2f}" if (again := v.repair_money(answer)) is not None else None)
     if reading is None:
         out.value, out.status, out.note = guess, "unconfirmed", f'"{raw[:60]}" {reason}.'
         return out
@@ -182,6 +187,9 @@ def ground_value(kind: str, item: Any, words: dict[int, Word], hints: Hints = Hi
     if doubts:
         out.status = "doubtful"
         out.note = "A second look at the scan read " + ", ".join(f'"{w.doubt}" for "{w.text}"' for w in doubts[:3]) + "."
+        return out
+    if repaired:
+        out.status, out.note = "doubtful", f'The scan shows "{raw[:60]}", which was taken for {reading}.'
         return out
     out.status = "confirmed"
     return out

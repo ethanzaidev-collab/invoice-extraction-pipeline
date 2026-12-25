@@ -135,3 +135,28 @@ def test_a_small_run_is_judged_only_on_what_was_asked(readings, tmp_path):
     path.write_text(json.dumps({"about": {}, "replies": {"q000000": {}}}))
     done = subprocess.run([sys.executable, str(ROOT / "eval" / "replay_eval.py"), str(path), "--split", "dev"], capture_output=True, text=True, cwd=ROOT)
     assert done.returncode == 1 and "not in this split" in done.stderr
+
+
+@pytest.mark.parametrize("split", ["dev", "test"])
+def test_saved_replies_belong_to_the_prompt_of_today(split):
+    """Red after any change to the prompt, the schema or the masking: the published numbers then need a new blind run."""
+    path = ROOT / "eval" / f"blind_run_{split}.json"
+    if not path.exists():
+        pytest.skip("There is no blind run of this split.")
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    assert saved["about"]["prompt"] == blind_prompt.prompt_digest(split, saved["asked"])
+    assert set(saved["replies"]) <= set(saved["asked"])
+
+
+def test_joining_keeps_a_request_without_an_answer(tmp_path):
+    import join_blind
+
+    (tmp_path / "dev-01.txt").write_text("===== REQUEST qaaaaaa =====\n\n===== REQUEST qbbbbbb =====\n", encoding="utf-8")
+    (tmp_path / "dev-01.json").write_text('{"qaaaaaa": {"doc_type": "invoice"}}', encoding="utf-8")
+    (tmp_path / "dev-02.txt").write_text("===== REQUEST qcccccc =====\n", encoding="utf-8")
+    (tmp_path / "dev-02.json").write_text("Sorry", encoding="utf-8")
+    asked, replies = join_blind.join("dev", tmp_path)
+    assert asked == ["qaaaaaa", "qbbbbbb", "qcccccc"] and set(replies) == {"qaaaaaa"}
+    (tmp_path / "dev-02.json").write_text('{"qaaaaaa": {}}', encoding="utf-8")
+    with pytest.raises(SystemExit, match="not in its prompt"):
+        join_blind.join("dev", tmp_path)
