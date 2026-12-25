@@ -1,0 +1,21 @@
+{
+ "price_tolerance": {
+  "percent": "2",
+  "most": "25.00"
+ },
+ "passes_alone_up_to": {
+  "USD": "30000",
+  "GBP": "25000",
+  "EUR": "28000",
+  "SGD": "40000"
+ },
+ "approval_limits": {
+  "reviewer": {
+   "USD": "5000",
+   "GBP": "4000",
+   "EUR": "4500",
+   "SGD": "6500"
+  }
+ },
+ "second_person": true
+}

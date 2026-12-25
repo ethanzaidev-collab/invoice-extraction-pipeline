@@ -1,6 +1,8 @@
 """The process that opens uploaded files. Started by ``sandbox.py`` for one file, then gone.
 
-    python -m invoicepipe.worker <file> <output folder> <max pages> <ocr threads>
+    python -m invoicepipe.worker <file> <output folder> <max pages> <ocr threads> [<pages of a part> ...]
+
+With page ranges such as 1-2 3-3 the file is taken apart into part-1.pdf, part-2.pdf, ... instead of being read.
 
 It gets no secrets in its environment, limits its own memory, CPU time and file size before
 it touches the file, and leaves its answer as JSON in the output folder.
@@ -25,8 +27,13 @@ def main() -> int:
     resource.setrlimit(resource.RLIMIT_FSIZE, (FILE_SIZE, FILE_SIZE))
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
 
-    from invoicepipe.reader import Limits, Unreadable, read
+    from invoicepipe.reader import Limits, Unreadable, read, split
 
+    if len(sys.argv) > 5:
+        ranges = [tuple(map(int, x.split("-"))) for x in sys.argv[5:]]
+        for number, part in enumerate(split(source.read_bytes(), ranges), 1):
+            (target / f"part-{number}.pdf").write_bytes(part)
+        return 0
     try:
         result = {"document": read(source.read_bytes(), Limits(max_pages, threads), target).to_json()}
     except Unreadable as error:

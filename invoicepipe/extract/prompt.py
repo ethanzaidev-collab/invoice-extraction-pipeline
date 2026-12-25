@@ -14,6 +14,7 @@ from typing import Any
 
 from invoicepipe.accounts import account_like, find_accounts
 from invoicepipe.ground import FIELDS
+from invoicepipe.kinds import KINDS
 from invoicepipe.words import Document, Word
 
 MASKS = ("accounts", "emails", "phones")
@@ -36,7 +37,12 @@ How to answer
 - If the document does not print a value, answer with an empty "value" and an empty list of "words". Never guess.
 
 Fields
-- doc_type: "credit_note" if the document gives money back (credit note, credit memo, Gutschrift), otherwise "invoice".
+- doc_type: what the document is.
+  "invoice" asks for payment of goods or services listed on it. "credit_note" gives money back (credit memo, Gutschrift).
+  "statement" lists several earlier invoices or a balance. "reminder" asks again for payment of an earlier invoice. "quote" is an offer, an estimate or a pro forma invoice.
+  "order_confirmation" confirms an order. "delivery_note" lists what was delivered or packed. "other" is anything else.
+  For everything except "invoice" and "credit_note", give vendor_name, and issue_date if printed, and leave all other fields, lines and taxes empty.
+- starts: the page numbers on which a separate document begins. Usually [1]. A further page starts a new document only if it has its own heading and its own number, not if it continues the table or shows the totals. If there are several documents, answer the fields for the first one only.
 - vendor_name: the company that sent the document, never {buyer}.
 - vendor_tax_id: the vendor's own tax number (VAT, GST, EIN, USt-IdNr., Steuernummer).
 - invoice_number: the number of this document. Not a customer, order, client or account number, and not the number of another invoice it refers to.
@@ -62,7 +68,8 @@ _WORDS = {"type": "array", "items": {"type": "integer"}}
 _CITED = _object({"value": {"type": "string"}, "words": _WORDS})
 # No optional and no nullable parts: both providers accept this form, and "not printed" is an empty value.
 SCHEMA: dict[str, Any] = _object({
-    "doc_type": {"type": "string", "enum": ["invoice", "credit_note"]},
+    "doc_type": {"type": "string", "enum": list(KINDS)},
+    "starts": {"type": "array", "items": {"type": "integer"}},
     "fields": _object(dict.fromkeys(FIELDS, _CITED)),
     "lines": {"type": "array", "items": _object({"description": _object({"words": _WORDS}), "quantity": _CITED, "unit_price": _CITED, "tax_rate": _CITED, "amount": _CITED})},
     "taxes": {"type": "array", "items": _object({"rate": _CITED, "base": _CITED, "amount": _CITED})},

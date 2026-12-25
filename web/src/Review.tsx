@@ -1,5 +1,5 @@
 import { type FormEvent, useCallback, useEffect, useMemo, useState } from "react";
-import { type Check, type Detail, type Me, type Value, get, send } from "./api";
+import { type Check, type Coding, type Detail, type Matched, type Me, type Value, get, send } from "./api";
 import { amount, plural, show, time } from "./format";
 import { type Spot, Pages } from "./Pages";
 import { Sum } from "./Sum";
@@ -10,7 +10,13 @@ const OPEN = ["needs_review", "high_risk", "duplicate"];
 const STANDS: Record<string, string> = {
   received: "Waiting to be read.", reading: "Being read.", ready: "Passed every check. No person was needed.", needs_review: "A person has to look at this.",
   high_risk: "High risk. Decide this one on its own, not in passing.", duplicate: "Already received. It will not be booked again.", failed: "This file could not be read.",
+  split: "This file held several invoices. Each of them went its own way.",
 };
+const KINDS: Record<string, string> = {
+  invoice: "Invoice", credit_note: "Credit note", statement: "Statement of account", reminder: "Payment reminder", quote: "Quote or pro forma",
+  order_confirmation: "Order confirmation", delivery_note: "Delivery note", other: "Something else",
+};
+const BOOKABLE = ["invoice", "credit_note"];
 
 type Choose = (path: string) => void;
 
@@ -54,6 +60,7 @@ export function Review({ id, me }: { id: number; me: Me }) {
   const change = (path: string, value: string) => run(send("PATCH", `/api/invoices/${id}`, { path, value, version: invoice.version }));
   const rows = (table: "lines" | "taxes", index: number | null) => run(send("POST", `/api/invoices/${id}/rows`, { table, index, version: invoice.version }));
   const { extraction } = invoice;
+  const bookable = !extraction || BOOKABLE.includes(extraction.doc_type);
 
   return (
     <main className="review">
@@ -67,6 +74,8 @@ export function Review({ id, me }: { id: number; me: Me }) {
             {invoice.status === "rejected" && `Rejected by ${invoice.decided_by}, ${time(invoice.decided_at)}. “${invoice.decision_note}”`}
             {STANDS[invoice.status]} {invoice.status === "failed" && invoice.reason}
           </p>
+          {invoice.parent && <p className="none">This is {invoice.part} of the file received as <a href={`#/invoice/${invoice.parent.id}`}>{invoice.parent.ref}</a>.</p>}
+          {!invoice.parent && invoice.part && <p className="none">This was {invoice.part} of a file that has been deleted.</p>}
         </header>
         {problem && <p className="problem" role="alert">{problem}</p>}
         {failed.length > 0 && (
@@ -74,22 +83,34 @@ export function Review({ id, me }: { id: number; me: Me }) {
             <ul className="faults">{failed.map((check, i) => <Fault key={i} check={check} spots={spots} onChoose={setChosen} />)}</ul>
           </section>
         )}
-        {extraction && (
+        {invoice.parts.length > 0 && (
+          <ul className="parts">{invoice.parts.map((part) => <li key={part.id}><a href={`#/invoice/${part.id}`}>{part.ref}</a> {part.part}: {part.vendor ?? "not read yet"} {part.number}</li>)}</ul>
+        )}
+        {extraction && invoice.status !== "split" && (
           <>
             <section>
               <dl className="fields">
+                <div className="field">
+                  <dt>Read as</dt>
+                  <dd>{editable ? (
+                    <select className="pick" aria-label="Type of document" value={extraction.doc_type} onChange={(e) => change("doc_type", e.target.value)}>
+                      {Object.entries(KINDS).map(([kind, name]) => <option key={kind} value={kind}>{name}</option>)}
+                    </select>
+                  ) : <span className="cell text">{KINDS[extraction.doc_type] ?? extraction.doc_type}</span>}</dd>
+                </div>
                 {HEADER.map((name) => {
                   const x = extraction.fields[name];
-                  return x && <Row key={name} path={name} label={invoice.labels[name] ?? name} x={x} chosen={chosen === name} editable={editable} onChoose={setChosen} onChange={change} />;
+                  return x && (bookable || x.value !== null) && <Row key={name} path={name} label={invoice.labels[name] ?? name} x={x} chosen={chosen === name} editable={editable} onChoose={setChosen} onChange={change} />;
                 })}
               </dl>
             </section>
-            <Lines invoice={invoice} chosen={chosen} editable={editable} onChoose={setChosen} onChange={change} onRows={rows} />
-            <Totals invoice={invoice} chosen={chosen} editable={editable} onChoose={setChosen} onChange={change} onRows={rows} />
+            {invoice.matching && <Order number={invoice.po_number} rows={invoice.matching} />}
+            {bookable && <Lines invoice={invoice} chosen={chosen} editable={editable} onChoose={setChosen} onChange={change} onRows={rows} />}
+            {bookable && <Totals invoice={invoice} chosen={chosen} editable={editable} onChoose={setChosen} onChange={change} onRows={rows} />}
           </>
         )}
         {invoice.status === "failed" && me.can.includes("upload") && <p><button className="act" onClick={() => run(send("POST", `/api/invoices/${id}/retry`))}>Try again</button></p>}
-        {open && me.can.includes("approve") && invoice.status !== "duplicate" && <Decide key={invoice.version} invoice={invoice} failed={failed} me={me} run={run} />}
+        {open && me.can.includes("approve") && invoice.status !== "duplicate" && <Decide key={invoice.version} invoice={invoice} failed={failed} run={run} />}
         {open && !me.can.includes("approve") && <p className="none">A reviewer or manager decides about this invoice.</p>}
         {passed.length > 0 && (
           <details className="passed">
@@ -106,7 +127,7 @@ export function Review({ id, me }: { id: number; me: Me }) {
         <footer>
           <p>{invoice.ref}, file {invoice.filename}, uploaded by {invoice.uploaded_by}, {time(invoice.created_at)}. Values found by {invoice.extractor ?? "nobody yet"}{invoice.usage?.input_tokens ? `, ${amount(String(invoice.usage.input_tokens))} tokens read and ${amount(String(invoice.usage.output_tokens ?? 0))} written` : ""}.
             {invoice.exports.map((item) => ` ${item.target === "ledger" ? `In the ledger as ${item.remote_id}` : `In a ${item.target.toUpperCase()} file`}, ${time(item.at)}.`)}</p>
-          {me.can.includes("delete") && !invoice.exports.some((item) => item.target === "ledger") && !waiting && <Erase id={id} onProblem={setProblem} />}
+          {me.can.includes("delete") && !invoice.exports.some((item) => item.target === "ledger") && !waiting && <Erase id={id} what={invoice.status === "split" ? "file" : "invoice"} onProblem={setProblem} />}
         </footer>
       </div>
     </main>
@@ -175,7 +196,12 @@ function Lines({ invoice, chosen, editable, onChoose, onChange, onRows }: BlockP
           <tr key={i}>
             {columns.map((c) => {
               const path = `lines.${i}.${c}`;
-              return <td key={c} className={c === "description" ? undefined : "num"}><Cell path={path} label={invoice.labels[path] ?? path} x={line[c]!} chosen={chosen === path} editable={editable} onChoose={onChoose} onChange={onChange} /></td>;
+              return (
+                <td key={c} className={c === "description" ? undefined : "num"}>
+                  <Cell path={path} label={invoice.labels[path] ?? path} x={line[c]!} chosen={chosen === path} editable={editable} onChoose={onChoose} onChange={onChange} />
+                  {c === "description" && invoice.coding[i] && <Account line={i} code={invoice.coding[i]} accounts={invoice.accounts} editable={editable} onChange={onChange} />}
+                </td>
+              );
             })}
             {editable && <td className="remove"><button className="plain" aria-label={`Remove line ${i + 1}`} title="Remove this line" onClick={() => onRows("lines", i)}>×</button></td>}
           </tr>
@@ -184,6 +210,42 @@ function Lines({ invoice, chosen, editable, onChoose, onChange, onRows }: BlockP
     </table>
     {add && <p className="under">{add}</p>}
     </div>
+  );
+}
+
+/** The ledger account of a line. A guess and a gap are marked, a known account stays quiet. */
+function Account({ line, code, accounts, editable, onChange }: { line: number; code: Coding; accounts: Detail["accounts"]; editable: boolean; onChange: (path: string, value: string) => void }) {
+  const state = code.account === null ? "gap" : code.sure ? "known" : "guess";
+  const name = (number: string) => `${number} ${accounts.find((a) => a.number === number)?.name ?? ""}`;
+  if (!editable) return <span className={`booked ${state}`} title={code.why}>{code.account ? name(code.account) : "no account"}</span>;
+  return (
+    <span className={`booked ${state}`}>
+      <select aria-label={`Account of line ${line + 1}`} title={code.why} value={code.account ?? ""} onChange={(e) => onChange(`lines.${line}.account`, e.target.value)}>
+        {code.account === null && <option value="" disabled>Choose an account</option>}
+        {accounts.map((a) => <option key={a.number} value={a.number}>{a.number} {a.name}</option>)}
+      </select>
+      {state === "guess" && <button className="plain" onClick={() => onChange(`lines.${line}.account`, code.account!)}>That is right</button>}
+    </span>
+  );
+}
+
+/** Ordered, received, billed before and now, side by side. */
+function Order({ number, rows }: { number: string | null; rows: Matched[] }) {
+  const here = rows.filter((row) => row.billed !== "0" || !row.ok);
+  const rest = rows.length - here.length;
+  return (
+    <section>
+      <h2>Purchase order {number}</h2>
+      <table className="lines order">
+        <thead><tr><th>Item</th><th className="num">Ordered</th><th className="num">Received</th><th className="num">Billed before</th><th className="num">Now</th></tr></thead>
+        <tbody>{here.map((row, i) => (
+          <tr key={i} className={row.ok ? undefined : "off"}>
+            <td>{row.item}</td><td className="num">{amount(row.ordered)}</td><td className="num">{row.received === null ? "service" : amount(row.received)}</td><td className="num">{amount(row.before)}</td><td className="num">{amount(row.billed)}</td>
+          </tr>
+        ))}</tbody>
+      </table>
+      {rest > 0 && <p className="none under">{plural(rest, "more item")} of this order {rest === 1 ? "is" : "are"} not on this invoice.</p>}
+    </section>
   );
 }
 
@@ -219,25 +281,30 @@ function Totals({ invoice, chosen, editable, onChoose, onChange, onRows }: Block
   );
 }
 
-function Decide({ invoice, failed, me, run }: { invoice: Detail; failed: Check[]; me: Me; run: (action: Promise<unknown>) => Promise<unknown> }) {
+function Decide({ invoice, failed, run }: { invoice: Detail; failed: Check[]; run: (action: Promise<unknown>) => Promise<unknown> }) {
   const [note, setNote] = useState("");
+  const kind = invoice.extraction?.doc_type ?? "invoice";
+  const decide = (what: string, why: string) => run(send("POST", `/api/invoices/${invoice.id}/${what}`, { note: why, version: invoice.version }));
+  if (!BOOKABLE.includes(kind)) {
+    return <section className="decide"><button className="act" onClick={() => decide("reject", `Not an invoice: ${(KINDS[kind] ?? kind).toLowerCase()}`)}>Set aside</button></section>;
+  }
   const high = failed.some((check) => check.level === "high");
-  if (high && !me.can.includes("approve_high_risk")) return <p className="none">Only a manager can accept a high-risk invoice.</p>;
-  const decide = (what: string) => run(send("POST", `/api/invoices/${invoice.id}/${what}`, { note, version: invoice.version }));
+  const asks = invoice.needs_reason;
   return (
     <section className="decide">
-      <label>{failed.length ? "Why is this invoice all right, or why not?" : "Note (optional)"}
-        <textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder={high ? "For example: called the vendor on the number we have on file, new account confirmed" : ""} />
+      {invoice.obstacle && <p className="obstacle">{invoice.obstacle}</p>}
+      <label>{invoice.obstacle ? "Why is this invoice not all right?" : asks ? "Why is this invoice all right, or why not?" : "Note (optional)"}
+        <textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder={high && !invoice.obstacle ? "For example: called the vendor on the number we have on file, new account confirmed" : ""} />
       </label>
-      <button className="act" disabled={failed.length > 0 && note.trim().length < 10} onClick={() => decide("approve")}>{failed.length ? "Approve anyway" : "Approve"}</button>
-      <button disabled={note.trim().length < 3} onClick={() => decide("reject")}>Reject</button>
+      {!invoice.obstacle && <button className="act" disabled={asks && note.trim().length < 10} onClick={() => decide("approve", note)}>{asks ? "Approve anyway" : "Approve"}</button>}
+      <button disabled={note.trim().length < 3} onClick={() => decide("reject", note)}>Reject</button>
     </section>
   );
 }
 
-function Erase({ id, onProblem }: { id: number; onProblem: (text: string) => void }) {
+function Erase({ id, what, onProblem }: { id: number; what: string; onProblem: (text: string) => void }) {
   const [sure, setSure] = useState(false);
-  if (!sure) return <button className="plain" onClick={() => setSure(true)}>Delete this invoice</button>;
+  if (!sure) return <button className="plain" onClick={() => setSure(true)}>Delete this {what}</button>;
   return (
     <p>This removes the file, the page pictures and everything read from them.{" "}
       <button onClick={() => send("DELETE", `/api/invoices/${id}`).then(() => { window.location.hash = "#/"; }, (error: Error) => onProblem(error.message))}>Delete for good</button>{" "}

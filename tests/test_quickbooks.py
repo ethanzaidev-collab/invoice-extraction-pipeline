@@ -20,14 +20,17 @@ from invoicepipe.export import LedgerError
 from invoicepipe.quickbooks import QuickBooksLedger, QuickBooksSetup, to_quickbooks
 
 SCHEMA = json.loads((Path(__file__).parent / "contract" / "quickbooks_types.json").read_text())
-SETUP = QuickBooksSetup("1234567890", "sandbox", {f"V{i:02d}": str(200 + i) for i in range(1, 15)}, {"goods": "80", "shipping": "81", "tax": "82", "discount": "83"})
+ACCOUNTS = {"shipping": "81", "tax": "82", "discount": "83", **{a["number"]: str(int(a["number"]) + 100) for a in load("accounts.json")}}
+SETUP = QuickBooksSetup("1234567890", "sandbox", {f"V{i:02d}": str(200 + i) for i in range(1, 15)}, ACCOUNTS)
 
 
 def record(truth: dict) -> dict:
     """An export record, as invoicepipe.export.record makes it."""
     ext = from_truth(truth)
+    lines = [{**{k: x.value for k, x in line.items()}, "account": known["account"]["value"]} for line, known in zip(ext.lines, truth["lines"], strict=True)]
     return {"reference": "R-0001", "vendor_id": truth["vendor_id"], "document_type": ext.doc_type, **{k: x.value for k, x in ext.fields.items()},
-            "lines": [{k: x.value for k, x in line.items()} for line in ext.lines], "taxes": [{k: x.value for k, x in tax.items()} for tax in ext.taxes]}
+            "lines": lines,
+            "taxes": [{k: x.value for k, x in tax.items()} for tax in ext.taxes]}
 
 
 def fields_of(name: str) -> dict:
@@ -168,11 +171,23 @@ def test_a_line_accepted_without_quantity_or_description_is_still_booked(clean):
     assert body["Line"][0]["Description"] == "No description"
 
 
+def test_each_line_goes_to_its_own_account(clean):
+    truth = next(t for t in clean if len({x["account"]["value"] for x in t["lines"]}) > 1)
+    _, body = to_quickbooks(record(truth), SETUP)
+    booked = [x["AccountBasedExpenseLineDetail"]["AccountRef"]["value"] for x in body["Line"]]
+    assert booked[: len(truth["lines"])] == [SETUP.accounts[x["account"]["value"]] for x in truth["lines"]]
+    bill = record(truth)
+    for account in (None, "9999"):
+        bill["lines"][0]["account"] = account
+        with pytest.raises(LedgerError, match="no QuickBooks account"):
+            to_quickbooks(bill, SETUP)
+
+
 def test_the_example_setup_can_be_loaded_and_bad_ones_are_explained(tmp_path):
     example = Path(__file__).parent.parent / "quickbooks.example.json"
     assert QuickBooksSetup.load(example).environment == "sandbox"
     good = json.loads(example.read_text())
-    for change in ({"company": "../x"}, {"environment": "live"}, {"accounts": {"goods": "1"}}, {"vendors": None}):
+    for change in ({"company": "../x"}, {"environment": "live"}, {"accounts": {"tax": "1"}}, {"vendors": None}):
         path = tmp_path / "x.json"
         path.write_text(json.dumps({**good, **change}))
         with pytest.raises(SystemExit):

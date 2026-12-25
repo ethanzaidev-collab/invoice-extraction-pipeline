@@ -24,6 +24,7 @@ import pypdfium2 as pdfium
 import pypdfium2.raw as pdfium_c
 from PIL import Image, ImageOps
 
+from invoicepipe import einvoice
 from invoicepipe.words import Document, PageInfo, Word, layer_words, number_lines
 
 DPI = 170
@@ -50,6 +51,8 @@ def sniff(data: bytes) -> str | None:
         return "jpg"
     if data[:8] == b"\x89PNG\r\n\x1a\n":
         return "png"
+    if einvoice.is_xml(data):
+        return "xml"
     return None
 
 
@@ -370,11 +373,55 @@ def _open_picture(data: bytes) -> np.ndarray:
         raise Unreadable("The picture is damaged and cannot be opened.") from error
 
 
+def _attached(pdf: pdfium.PdfDocument) -> dict | None:
+    """The e-invoice data that a ZUGFeRD or Factur-X file carries. Other attachments are not opened."""
+    for index in range(min(pdf.count_attachments(), 50)):
+        attachment = pdf.get_attachment(index)
+        if attachment.get_name().strip().lower() not in einvoice.ATTACHMENTS:
+            continue
+        try:
+            return einvoice.parse(bytes(attachment.get_data()))
+        except einvoice.NotAnEInvoice as error:
+            return {"error": str(error)}
+        except pdfium.PdfiumError:
+            return {"error": "The attachment is damaged."}
+    return None
+
+
+def _read_xml(data: bytes, pages_dir: Path | None) -> Document:
+    try:
+        found = einvoice.parse(data)
+    except einvoice.NotAnEInvoice as error:
+        raise Unreadable(str(error)) from error
+    pictures, words, places = einvoice.draw(found)
+    if pages_dir is not None:
+        for index, picture in enumerate(pictures, 1):
+            picture.save(pages_dir / f"page-{index}.jpg", quality=90)
+    doc = Document([PageInfo(i, einvoice.WIDTH, einvoice.HEIGHT, "data") for i in range(len(pictures))], number_lines(words))
+    doc.einvoice = {**found, "places": {path: [w.id for w in part] for path, part in places.items()}}
+    return doc
+
+
+def split(data: bytes, ranges: list[tuple[int, int]]) -> list[bytes]:
+    """The pages of a PDF as separate files. Ranges count from 1 and include their last page."""
+    out = []
+    with pdfium.PdfDocument(data) as pdf:
+        for first, last in ranges:
+            with pdfium.PdfDocument.new() as part:
+                part.import_pages(pdf, list(range(first - 1, last)))
+                target = io.BytesIO()
+                part.save(target)
+                out.append(target.getvalue())
+    return out
+
+
 def read(data: bytes, limits: Limits, pages_dir: Path | None = None) -> Document:
     """Read a file. Page pictures are written to ``pages_dir`` as page-1.jpg, page-2.jpg, ..."""
     kind = sniff(data)
     if kind is None:
-        raise Unreadable("Only PDF, JPG and PNG files can be read.")
+        raise Unreadable("Only PDF, JPG, PNG and e-invoice XML files can be read.")
+    if kind == "xml":
+        return _read_xml(data, pages_dir)
     doc = Document()
     words: list[Word] = []
     hidden: list[tuple[Word, str]] = []
@@ -413,6 +460,7 @@ def read(data: bytes, limits: Limits, pages_dir: Path | None = None) -> Document
                 raise Unreadable("The PDF has no pages.")
             if len(pdf) > limits.max_pages:
                 raise Unreadable(f"The PDF has {len(pdf)} pages. The limit is {limits.max_pages}.")
+            doc.einvoice = _attached(pdf)
             for index in range(len(pdf)):
                 page = pdf[index]
                 width, height = page.get_size()

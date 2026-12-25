@@ -1,11 +1,12 @@
 """What can happen to an invoice, and who may make it happen.
 
-    received -> reading -> ready | needs_review | high_risk | duplicate | failed
+    received -> reading -> ready | needs_review | high_risk | duplicate | failed | split
     needs_review, high_risk -> approved | rejected
     ready, approved -> exported (once per target, see export.py)
 
-``ready`` means every check passed and no person was needed. The rules are here and not in
-the web layer, so no other way in can go around them.
+``ready`` means every check passed and no person was needed. ``split`` is a file that held
+several invoices: each of them went back to ``received`` as an invoice of its own. The rules
+are here and not in the web layer, so no other way in can go around them.
 """
 
 from __future__ import annotations
@@ -16,20 +17,22 @@ import re
 import shutil
 import threading
 from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
-from invoicepipe import audit, checks, values
+from invoicepipe import audit, checks, coding, kinds, values
 from invoicepipe.config import Settings
-from invoicepipe.db import Accepted, Edit, Export, Invoice, PurchaseOrder, User, Vendor, now
-from invoicepipe.extract import Extracted, Extractor, ExtractorError
+from invoicepipe.db import Accepted, Account, Booked, Edit, Export, GoodsReceipt, Invoice, PurchaseOrder, Rules, User, Vendor, now
+from invoicepipe.extract import Extracted, Extractor, ExtractorError, structured
 from invoicepipe.ground import FIELDS, LINE_FIELDS, MAX_LINES, TAX_FIELDS, Extraction, Value, canonical, ground
+from invoicepipe.orders import key
 from invoicepipe.reader import Unreadable, sniff
-from invoicepipe.sandbox import read_file
+from invoicepipe.sandbox import read_file, split_file
 from invoicepipe.words import Document
 
 PERMISSIONS: dict[str, frozenset[str]] = {
@@ -40,6 +43,9 @@ PERMISSIONS: dict[str, frozenset[str]] = {
 }
 OPEN = ("needs_review", "high_risk")
 BOOKABLE = ("ready", "approved")
+VOID = ("failed", "rejected", "duplicate")  # these no longer count as received
+# A person who looks at the invoice settles these. Everything else needs a written reason.
+SETTLED_BY_LOOKING = ("account_unsure", "large_amount")
 NOTE_MINIMUM = 10
 SYSTEM = "system"
 
@@ -83,7 +89,7 @@ class Service:
             raise Refused(f"The file is larger than {self.settings.max_file_mb} MB.", 413)
         kind = sniff(data)
         if kind is None:
-            raise Refused("Only PDF, JPG and PNG files can be uploaded.", 415)
+            raise Refused("Only PDF, JPG, PNG and e-invoice XML files can be uploaded.", 415)
         with self.sessions.begin() as session:
             invoice = Invoice(uploaded_by=user.email, filename=safe_name(filename), sha256=hashlib.sha256(data).hexdigest())
             session.add(invoice)
@@ -109,6 +115,7 @@ class Service:
             if invoice is None or invoice.status not in ("received", "reading"):
                 return "gone"
             invoice.status = "reading"
+            whole = invoice.parent_id is None
         folder = self.folder(invoice_id)
         source = next(iter(folder.glob("original.*")), None)
         if source is None:
@@ -118,8 +125,16 @@ class Service:
         except Unreadable as error:
             return str(error)
         try:
-            return doc, self.extractor.extract(doc)
-        except ExtractorError as error:
+            if structured.usable(doc):
+                return doc, structured.extract(doc)
+            found = self.extractor.extract(doc)
+            starts = kinds.starts(found.answer.get("starts") if isinstance(found.answer, dict) else None, len(doc.pages))
+            if whole and len(starts) > 1 and source.suffix == ".pdf":
+                ranges = [(first, following - 1) for first, following in zip(starts, [*starts[1:], len(doc.pages) + 1], strict=True)]
+                names = [f"page {a}" if a == b else f"pages {a} to {b}" for a, b in ranges]
+                found.parts = list(zip(names, split_file(source, ranges, self.settings), strict=True))
+            return doc, found
+        except (ExtractorError, Unreadable) as error:
             return str(error)
         except Exception:  # an extractor may fail in any way; the invoice then goes to a person
             log.exception("extractor failed on invoice %s", invoice_id)
@@ -134,8 +149,11 @@ class Service:
             invoice = session.get(Invoice, invoice_id)
             if invoice is None:
                 return "gone"
-            invoice.document, invoice.extractor, invoice.usage = doc.to_json(), self.extractor.name, found.usage or None
-            invoice.error = None
+            by = found.by or self.extractor.name
+            invoice.document, invoice.extractor, invoice.usage = doc.to_json(), by, found.usage or None
+            invoice.error, invoice.checked_at = None, now()
+            if found.parts:
+                return self._take_apart(session, invoice, found.parts)
             vendors = [v.data for v in session.scalars(select(Vendor).order_by(Vendor.id))]
             first = ground(found.answer, doc, masked=found.masked)
             vendor, _ = checks.match_vendor(first.fields["vendor_name"].value, first.fields["vendor_tax_id"].value, vendors)
@@ -144,8 +162,30 @@ class Service:
                 route = "duplicate"
             invoice.status = route
             failed = sorted({c["code"] for c in invoice.checks if not c["ok"]})
-            audit.write(session, SYSTEM, "checked", invoice.ref, result=route, extractor=self.extractor.name, failed=failed, **found.usage)
+            audit.write(session, SYSTEM, "checked", invoice.ref, result=route, extractor=by, failed=failed, **found.usage)
             return route
+
+    def _take_apart(self, session: Session, invoice: Invoice, parts: list[tuple[str, bytes]]) -> str:
+        """Turn a file with several documents into one new entry for each. The file itself is kept."""
+        first = session.scalar(select(Invoice).where(Invoice.sha256 == invoice.sha256, Invoice.id < invoice.id, Invoice.status.not_in(VOID)).order_by(Invoice.id))
+        if first:
+            invoice.status = "duplicate"
+            invoice.checks = [checks.Check("duplicate", False, f"The same file was received before, as {first.ref}.", "duplicate").to_json()]
+            audit.write(session, SYSTEM, "checked", invoice.ref, result="duplicate", failed=["duplicate"])
+            return "duplicate"
+        refs = []
+        for pages, data in parts:
+            child = Invoice(uploaded_by=invoice.uploaded_by, filename=invoice.filename, parent_id=invoice.id, part=pages,
+                            sha256=hashlib.sha256(f"{invoice.sha256}:{pages}".encode()).hexdigest())
+            session.add(child)
+            session.flush()
+            folder = self.folder(child.id)
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "original.pdf").write_bytes(data)
+            refs.append(child.ref)
+        invoice.status = "split"
+        audit.write(session, SYSTEM, "split", invoice.ref, into=refs)
+        return "split"
 
     def work(self, stop: threading.Event, readers: int = 3) -> None:
         """Process whatever arrives until told to stop. Files are read side by side but decided in
@@ -172,22 +212,79 @@ class Service:
             audit.write(session, SYSTEM, "failed", invoice.ref, reason=message[:200])
         return "failed"
 
+    @staticmethod
+    def rules(session: Session) -> dict[str, Any]:
+        stored = session.get(Rules, 1)
+        return {**checks.RULES, **(stored.data if stored else {})}
+
+    def _books(self, session: Session, invoice: Invoice, po_number: str | None) -> checks.Books:
+        """What the company knows, as far as this invoice needs it."""
+        # Later invoices count too once they are accepted: what they billed is gone from the order.
+        others = (Invoice.id != invoice.id, Invoice.status.not_in(VOID), or_(Invoice.id < invoice.id, Invoice.status.in_(BOOKABLE)))
+        past = [checks.Past(f"R-{x.id:04d}", x.vendor_id, x.number, x.issue_date, x.total, x.sha256) for x in session.execute(
+            select(Invoice.id, Invoice.vendor_id, Invoice.number, Invoice.issue_date, Invoice.total, Invoice.sha256).where(*others).order_by(Invoice.id))]
+        orders: dict[str, dict[str, Any]] = {}
+        receipts: list[dict[str, Any]] = []
+        if po_number:
+            wanted = po_number.upper()
+            for number, data in session.execute(select(Invoice.id, Invoice.extraction).where(*others, Invoice.po_number == wanted)):
+                earlier, entry = Extraction.from_json(data), next(p for p in past if p.id == f"R-{number:04d}")
+                entry.po_number, entry.lines = wanted, checks.billed_lines(earlier, entry.id)
+                entry.subtotal = earlier.fields["subtotal"].number or entry.subtotal
+            receipts = [r.data for r in session.scalars(select(GoodsReceipt).where(GoodsReceipt.po_number == wanted))]
+        orders = {p.number: p.data for p in session.scalars(select(PurchaseOrder))}
+        return checks.Books(orders, receipts, past, self.rules(session))
+
     def _check(self, session: Session, invoice: Invoice, extraction: Extraction) -> str:
         """Run all checks and copy the values that lists and searches need into columns."""
         doc = Document.from_json(invoice.document)
         fields = extraction.fields
         vendors = [v.data for v in session.scalars(select(Vendor).order_by(Vendor.id))]
-        orders = {p.number: p.data for p in session.scalars(select(PurchaseOrder))}
         vendor, similar = checks.match_vendor(fields["vendor_name"].value, fields["vendor_tax_id"].value, vendors)
-        past = [checks.Past(p.ref, p.vendor_id, p.number, p.issue_date, p.total, p.sha256) for p in session.scalars(
-            select(Invoice).where(Invoice.id != invoice.id, Invoice.id < invoice.id, Invoice.status.not_in(("failed", "rejected", "duplicate"))).order_by(Invoice.id))]
-        results = checks.run(extraction, doc, vendor, similar, orders, past, invoice.sha256, self.settings.today)
+        books = self._books(session, invoice, fields["po_number"].value)
+        results = checks.run(extraction, doc, vendor, similar, books, invoice.sha256, self.settings.today)
+        bookable = extraction.doc_type in kinds.BOOKABLE
+        invoice.coding = self._code(session, invoice, extraction, vendor) if bookable else []
+        if vendor and bookable:
+            results += checks.accounts([coding.Suggestion(**x) for x in invoice.coding])
+        matched = checks.order_of(extraction, vendor, books) if bookable else None
+        invoice.matching = matched[1] if matched else None
         invoice.extraction = extraction.to_json()
         invoice.checks = [c.to_json() for c in results]
-        invoice.vendor_id = vendor["id"] if vendor else None
-        invoice.number = (fields["invoice_number"].value or "")[:80] or None
-        invoice.issue_date, invoice.total, invoice.currency = fields["issue_date"].value, fields["total"].value, fields["currency"].value
+        # A statement or a reminder names numbers and totals of invoices. It must not count as one of them.
+        shown = {name: x.value for name, x in fields.items()} if bookable else {}
+        invoice.vendor_id = vendor["id"] if vendor and bookable else None
+        invoice.number = (shown.get("invoice_number") or "")[:80] or None
+        invoice.po_number = (shown.get("po_number") or "")[:80].upper() or None
+        invoice.issue_date, invoice.total, invoice.currency = fields["issue_date"].value, shown.get("total"), shown.get("currency")
         return checks.route(results)
+
+    @staticmethod
+    def _code(session: Session, invoice: Invoice, extraction: Extraction, vendor: dict | None) -> list[dict[str, Any]]:
+        """An account for every line: what a person chose stays, the rest follows from earlier bookings."""
+        known = [coding.Use(b.vendor_id, b.description, b.account, b.uses) for b in session.scalars(
+            select(Booked).where(Booked.vendor_id == vendor["id"]).order_by(Booked.item, Booked.account))] if vendor else []
+        old = invoice.coding or []
+        out = []
+        for i, line in enumerate(extraction.lines):
+            chosen = old[i] if i < len(old) and old[i].get("by") else None
+            out.append(chosen or coding.suggest(line["description"].value, known).to_json())
+        return out
+
+    @staticmethod
+    def _learn(session: Session, invoice: Invoice) -> None:
+        """Remember where the lines of an approved invoice went. Only called when a person decided."""
+        for line, code in zip(Extraction.from_json(invoice.extraction).lines, invoice.coding or [], strict=False):
+            description = line["description"].value
+            if not description or not code["account"]:
+                continue
+            place = {"vendor_id": invoice.vendor_id, "item": key(description)[:120], "account": code["account"]}
+            booked = session.get(Booked, tuple(place.values()))
+            if booked is None:
+                booked = Booked(**place, description=description[:300], uses=0)
+                session.add(booked)
+            booked.uses += 1
+            session.flush()
 
     def _accept(self, session: Session, invoice: Invoice) -> bool:
         """Reserve this vendor and number. False when another invoice already has them."""
@@ -206,7 +303,7 @@ class Service:
         invoice = session.get(Invoice, invoice_id, with_for_update=True)
         if invoice is None:
             raise Refused("There is no such invoice.", 404)
-        if invoice.status not in (*OPEN, "duplicate", *also):
+        if invoice.status not in (*OPEN, "duplicate", *also) or (invoice.extraction is None and invoice.status not in also):
             raise Refused(f"This invoice is {invoice.status.replace('_', ' ')} and can no longer be changed.")
         if version is not None and version != invoice.version:
             raise Refused("Somebody else changed this invoice in the meantime. Reload it and look again.")
@@ -215,6 +312,8 @@ class Service:
     def correct(self, user: User, invoice_id: int, path: str, value: str | None, version: int | None = None) -> None:
         """Change one value by hand, then check everything again."""
         need(user, "edit")
+        if path == "doc_type" or re.fullmatch(r"lines\.\d{1,3}\.account", path):
+            return self._choose(user, invoice_id, path, value or "", version)
         with _deciding, self.sessions.begin() as session:
             invoice = self._open(session, invoice_id, version)
             extraction = Extraction.from_json(invoice.extraction)
@@ -244,6 +343,30 @@ class Service:
             invoice.version += 1
             audit.write(session, user.email, "corrected", invoice.ref, field=path, old=old, new=new)
 
+    def _choose(self, user: User, invoice_id: int, path: str, value: str, version: int | None) -> None:
+        """Set what is picked from a list: the type of the document, or the account of a line."""
+        with _deciding, self.sessions.begin() as session:
+            invoice = self._open(session, invoice_id, version)
+            extraction = Extraction.from_json(invoice.extraction)
+            if path == "doc_type":
+                if value not in kinds.KINDS:
+                    raise Refused("There is no such type of document.", 422)
+                old, extraction.doc_type = extraction.doc_type, value
+            else:
+                index, chosen = int(path.split(".")[1]), list(invoice.coding or [])
+                if index >= len(chosen):
+                    raise Refused("There is no such line.", 422)
+                if session.get(Account, value) is None:
+                    raise Refused("There is no such account.", 422)
+                old = chosen[index]["account"]
+                chosen[index] = coding.Suggestion(value, True, f"Chosen by {user.name}.", user.email).to_json()
+                invoice.coding = chosen
+            session.add(Edit(invoice_id=invoice.id, user=user.email, path=path, old=old, new=value))
+            route = self._check(session, invoice, extraction)
+            invoice.status = route if route != "ready" else "needs_review"
+            invoice.version += 1
+            audit.write(session, user.email, "corrected", invoice.ref, field=path, old=old, new=value)
+
     def change_rows(self, user: User, invoice_id: int, table: str, index: int | None, version: int | None = None) -> None:
         """Add an empty line or tax row at the end (no index), or remove the one with this index."""
         need(user, "edit")
@@ -263,6 +386,8 @@ class Service:
                 if not 0 <= index < len(rows):
                     raise Refused("There is no such row.", 422)
                 gone = rows.pop(index)
+                if table == "lines":
+                    invoice.coding = [x for i, x in enumerate(invoice.coding or []) if i != index]
                 path, old, new = f"{table}.{index}", "; ".join(x.value for x in gone.values() if x.value)[:300] or "empty", None
             session.add(Edit(invoice_id=invoice.id, user=user.email, path=path, old=old, new=new))
             route = self._check(session, invoice, extraction)
@@ -294,23 +419,62 @@ class Service:
                 return rows[int(parts[1])][parts[2]]
         raise Refused("There is no such field.", 422)
 
+    @staticmethod
+    def _authors(session: Session, invoice_id: int) -> set[str]:
+        """Who is behind a value that is not the one that was read. Putting the first value back undoes a change."""
+        before: dict[str, str | None] = {}
+        now_: dict[str, tuple[str, str | None]] = {}
+        for edit in session.scalars(select(Edit).where(Edit.invoice_id == invoice_id).order_by(Edit.id)):
+            if edit.path.endswith(".account"):  # choosing accounts is part of approving
+                continue
+            before.setdefault(edit.path, edit.old)
+            now_[edit.path] = (edit.user, edit.new)
+        return {user for path, (user, value) in now_.items() if value != before[path]}
+
+    def obstacle(self, session: Session, user: User, invoice: Invoice) -> str | None:
+        """Why this person cannot approve this invoice, or None."""
+        need(user, "approve")
+        failed = [c for c in invoice.checks or [] if not c["ok"]]
+        if any(c["level"] == "duplicate" for c in failed):
+            return "A duplicate cannot be approved. If the invoice number was misread, correct it first."
+        if (invoice.extraction or {}).get("doc_type") not in kinds.BOOKABLE:
+            return "Only an invoice or a credit note can be approved. If this is one, change its type first."
+        if any(c["code"] == "required" for c in failed):
+            return "A required value is still missing."
+        if any(c["level"] == "high" for c in failed) and "approve_high_risk" not in PERMISSIONS[user.role]:
+            return "Only a manager can accept a high-risk invoice."
+        rules = self.rules(session)
+        limits = rules["approval_limits"].get(user.role)
+        if limits is not None:
+            limit = limits.get(invoice.currency)
+            if limit is None or invoice.total is None or abs(Decimal(invoice.total)) > Decimal(limit):
+                allowed = f"A {user.role} can approve up to {Decimal(limit):,.0f} {invoice.currency}." if limit else f"No limit is set for a {user.role} in {invoice.currency}."
+                return f"{allowed} This one needs a manager."
+        if any(x["account"] is None for x in invoice.coding or []):
+            return "Every line needs an account before the invoice can be approved."
+        if rules["second_person"] and user.email in self._authors(session, invoice.id):
+            return "You changed a value on this invoice, so somebody else has to approve it."
+        return None
+
+    @staticmethod
+    def needs_reason(invoice: Invoice) -> list[dict[str, Any]]:
+        """Failed checks that have to be explained in the note."""
+        return [c for c in invoice.checks or [] if not c["ok"] and c["code"] not in SETTLED_BY_LOOKING]
+
     def approve(self, user: User, invoice_id: int, note: str = "", version: int | None = None) -> None:
         need(user, "approve")
         note = values.clean(note)[:500]
         with _deciding, self.sessions.begin() as session:
             invoice = self._open(session, invoice_id, version)
             self._check(session, invoice, Extraction.from_json(invoice.extraction))  # other invoices may have arrived since
-            failed = [c for c in invoice.checks if not c["ok"]]
-            if any(c["level"] == "duplicate" for c in failed):
-                raise Refused("A duplicate cannot be approved. If the invoice number was misread, correct it first.")
-            if any(c["code"] == "required" for c in failed):
-                raise Refused("A required value is still missing.")
-            if any(c["level"] == "high" for c in failed):
-                need(user, "approve_high_risk")
+            if reason := self.obstacle(session, user, invoice):
+                raise Refused(reason, 403 if reason.startswith(("Only a manager", "A reviewer can", "No limit", "You changed")) else 409)
+            failed = self.needs_reason(invoice)
             if failed and len(note) < NOTE_MINIMUM:
                 raise Refused("Not every check passed. Say in the note why the invoice is all right.", 422)
             if not self._accept(session, invoice):
                 raise Refused("An invoice with this vendor and number was already accepted, or the vendor is not on file.")
+            self._learn(session, invoice)
             invoice.status, invoice.decided_by, invoice.decided_at, invoice.decision_note = "approved", user.email, now(), note or None
             invoice.version += 1
             audit.write(session, user.email, "approved", invoice.ref, note=note, despite=sorted({c["code"] for c in failed}))
@@ -351,5 +515,5 @@ def summary(invoice: Invoice, exported: list[str]) -> dict[str, Any]:
     worst = sorted(failed, key=lambda c: {"duplicate": 0, "high": 1}.get(c["level"], 2))
     return {"id": invoice.id, "ref": invoice.ref, "filename": invoice.filename, "created_at": invoice.created_at, "status": invoice.status,
             "vendor": vendor, "number": invoice.number, "issue_date": invoice.issue_date, "total": invoice.total, "currency": invoice.currency,
-            "doc_type": (invoice.extraction or {}).get("doc_type"), "reason": worst[0]["message"] if worst else invoice.error, "open_checks": len(failed),
+            "doc_type": (invoice.extraction or {}).get("doc_type"), "part": invoice.part, "reason": worst[0]["message"] if worst else invoice.error, "open_checks": len(failed),
             "scanned": any(p["source"] == "ocr" for p in (invoice.document or {}).get("pages", [])), "exported": exported}

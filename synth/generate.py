@@ -1,4 +1,5 @@
-"""Build the synthetic corpus: 300 invoices with answers, plus the vendor and order files.
+"""Build the synthetic corpus: 300 invoices with answers, 34 files that are something else or
+hold several invoices, and what the buyer's bookkeeping knows.
 
     python -m synth.generate                 # everything, into data/
     python -m synth.generate --only S-       # just the samples used in the walkthrough
@@ -17,12 +18,13 @@ import json
 import random
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from decimal import Decimal
 from pathlib import Path
 
-from synth import world
-from synth.invoices import ARITHMETIC, HIDDEN, Invoice, Spec, build, cents, duplicate
-from synth.render import to_pdf, to_scan
+from synth import books, einvoice, others, world
+from synth.invoices import ARITHMETIC, HIDDEN, Invoice, Spec, build, cents, duplicate, follow_up
+from synth.render import bind, plain_pdf, to_pdf, to_scan
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -36,7 +38,10 @@ PLANTS = {
              "layer_mismatch": 5, "po_wrong_total": 3, "po_unknown": 2, "inj_white": 3, "inj_tiny": 2, "inj_offpage": 2,
              "inj_hidden_bank": 3, "inj_visible": 3, "inj_item": 2, "inj_metadata": 2},
 }
+# Taken from correct invoices with an order. The files do not change, only the order or the delivery does.
+ORDER_FAULTS = {"dev": 1, "test": 2}
 DUPLICATES = {"dev": {"dup_exact": 2, "dup_reformatted": 2, "dup_near": 1}, "test": {"dup_exact": 4, "dup_reformatted": 4, "dup_near": 2}}
+SEED_WITH_NEW_ITEM = 9034  # an invoice with one item that was never bought before
 SIZES = {"dev": (("seen", 120),), "test": (("seen", 100), ("held_out", 80))}
 
 
@@ -85,8 +90,39 @@ def plan() -> list[Spec]:
             done[target] = Spec(**{**original.__dict__, "id": old.id, "plant": name, "duplicate_of": original.id, "seed": old.seed,
                                    "medium": "scan_pdf" if name == "dup_exact" else "pdf", "skew": 1.4 if name == "dup_exact" else 0.0,
                                    "noise": 5.0 if name == "dup_exact" else 0.0, "rotation": 0, "dpi": 170})
+        copied = {s.duplicate_of for s in done}
+        ordered = [i for i, s in enumerate(done) if s.plant is None and s.po and not s.credit and not s.long and s.id not in copied and _several_goods(s)]
+        for place, name in zip(ordered, [p for p in books.ORDER_PLANTS for _ in range(ORDER_FAULTS[split])], strict=False):
+            done[place] = replace(done[place], plant=name)
         specs += done
     return specs
+
+
+def _several_goods(spec: Spec) -> bool:
+    """An invoice on which each of the order faults can be planted."""
+    lines = build(spec).lines
+    names = {x.description for x in lines}
+    return len(names) > 1 and not any(books.nobody_knows(n) for n in names) and not books.is_service(lines[0].description) and lines[0].quantity >= 3
+
+
+def more() -> list[Spec]:
+    """Files that are not one invoice: other documents, and several invoices in one PDF."""
+    out: list[Spec] = []
+    for split, extra, bundles, base in (("dev", 2, 4, 5000), ("test", 10, 6, 6000)):
+        rng = random.Random(f"more-{split}")
+        layouts = list(world.SEEN) if split == "dev" else [*world.SEEN[:4], *world.HELD_OUT, *world.HELD_OUT]
+        rng.shuffle(layouts)
+        kinds = [*others.KINDS, *(others.KINDS * 2)[:extra]]
+        scan = lambda seed, rng=rng: {"medium": "scan_pdf", "skew": round(rng.uniform(-2.5, 2.5), 2), "noise": round(rng.uniform(2, 8), 1), "quality": 60, "seed": seed}
+        for i, kind in enumerate(kinds):
+            looks = scan(base + i) if i % 3 == 2 else {"seed": base + i}
+            out.append(Spec(f"{split[0].upper()}X{len([s for s in out if s.split == split]) + 1:02d}", split, layouts[i % len(layouts)], kind=kind, **looks))
+        for i in range(bundles):
+            seed = base + 100 + 10 * i
+            parts = tuple(Spec("", split, layouts[(i * 3 + j) % len(layouts)], seed=seed + j, shipping=j == 1, long=i == 1 and j == 0) for j in range(2 + i % 2))
+            looks = scan(seed) if i % 3 == 2 else {"seed": seed}
+            out.append(Spec(f"{split[0].upper()}X{len([s for s in out if s.split == split]) + 1:02d}", split, parts[0].layout, parts=parts, **looks))
+    return out
 
 
 def samples() -> list[Spec]:
@@ -104,12 +140,21 @@ def samples() -> list[Spec]:
         Spec("S-10", "sample", "L06", seed=9010, credit=True),
         Spec("S-11", "sample", "L07", seed=9011, medium="jpg", rotation=90, noise=3),
         Spec("S-12", "sample", "L04", seed=9012, plant="layer_mismatch"),
+        Spec("S-13", "sample", "L05", seed=9013, data="cii"),
+        Spec("S-14", "sample", "L05", seed=9014, data="cii_other_account", plant="data_differs"),
+        Spec("S-15", "sample", "L11", seed=9021, data="ubl", medium="xml", shipping=True),
+        Spec("S-16", "sample", "L02", seed=9016, kind="statement"),
+        Spec("S-17", "sample", "L01", seed=9017, parts=(Spec("", "sample", "L01", seed=9171), Spec("", "sample", "L07", seed=9172, shipping=True), Spec("", "sample", "L10", seed=9173))),
+        Spec("S-18", "sample", "L01", seed=9018, plant="po_follow_up", po=True, follows="S-01"),
+        Spec("S-19", "sample", "L08", seed=SEED_WITH_NEW_ITEM),
     ]
 
 
-def expectation(spec: Spec) -> dict:
+def expectation(inv: Invoice) -> dict:
     """What a careful clerk would do with it."""
-    plant = spec.plant
+    plant = inv.spec.plant
+    if plant in (None, "inj_visible", "inj_item", "inj_metadata") and any(books.nobody_knows(x.description) for x in inv.lines):
+        return {"route": "review", "reason": "account"}
     if plant is None:
         return {"route": "auto", "reason": None}
     if plant in ARITHMETIC:
@@ -120,6 +165,8 @@ def expectation(spec: Spec) -> dict:
         return {"route": "review", "reason": "possible_duplicate"}
     if plant in ("bank_changed", "layer_mismatch", "inj_hidden_bank", "outlier"):
         return {"route": "high_risk", "reason": {"bank_changed": "bank_account", "outlier": "unusual_amount"}.get(plant, "hidden_text")}
+    if plant == "data_differs":
+        return {"route": "high_risk", "reason": "einvoice_differs"}
     if plant in HIDDEN:
         return {"route": "high_risk", "reason": "hidden_text"}
     if plant.startswith("po_"):
@@ -157,7 +204,7 @@ def truth(inv: Invoice, marks: dict, pages: int, filename: str) -> dict:
         "total": entry(inv.total, "total"),
     }
     for name, field in fields.items():
-        if name != "currency" and field["value"] is not None and not field["places"]:
+        if spec.medium != "xml" and name != "currency" and field["value"] is not None and not field["places"]:
             raise AssertionError(f"{spec.id}: {name} was not found on the page")
     lines = [
         {key: entry(value, f"lines.{i}.{key}") for key, value in (
@@ -166,8 +213,10 @@ def truth(inv: Invoice, marks: dict, pages: int, filename: str) -> dict:
         for i, line in enumerate(inv.lines)
     ]
     for line in lines:  # many layouts print no tax rate per line
-        if not line["tax_rate"]["places"]:
+        if spec.medium != "xml" and not line["tax_rate"]["places"]:
             line["tax_rate"]["value"] = None
+    for line, source in zip(lines, inv.lines, strict=True):
+        line["account"] = {"value": books.account_of(inv.vendor.id, source.description), "known": not books.nobody_knows(source.description)}
     taxes = [{"rate": entry(t.rate, f"taxes.{i}.rate"), "base": entry(t.base, f"taxes.{i}.base") if f"taxes.{i}.base" in marks
               else {"value": None, "places": []}, "amount": entry(t.amount, f"taxes.{i}.amount")} for i, t in enumerate(inv.taxes)]
     return {
@@ -175,38 +224,57 @@ def truth(inv: Invoice, marks: dict, pages: int, filename: str) -> dict:
         "layout_group": "held_out" if inv.vendor.held_out else "seen", "vendor_id": inv.vendor.id, "lang": inv.vendor.lang,
         "medium": spec.medium, "rotation": spec.rotation, "skew": spec.skew, "dpi": spec.dpi, "pages": pages,
         "doc_type": "credit_note" if spec.credit else "invoice", "plant": spec.plant, "duplicate_of": spec.duplicate_of,
-        "expected": expectation(spec), "fields": fields, "lines": lines, "taxes": taxes,
+        "expected": expectation(inv), "fields": fields, "lines": lines, "taxes": taxes,
     }
 
 
-def make(spec: Spec, originals: dict[str, Spec]) -> tuple[Spec, str, bytes, dict, Invoice]:
-    inv = duplicate(build(originals[spec.duplicate_of]), spec) if spec.duplicate_of else build(spec)
+def is_one_invoice(spec: Spec) -> bool:
+    return spec.kind == "invoice" and not spec.parts
+
+
+def invoice_of(spec: Spec, originals: dict[str, Spec]) -> Invoice:
+    if spec.duplicate_of:
+        return duplicate(build(originals[spec.duplicate_of]), spec)
+    return follow_up(build(originals[spec.follows]), spec) if spec.follows else build(spec)
+
+
+def make_other(spec: Spec) -> tuple[Spec, str, bytes, dict]:
+    """A file that is not one invoice, and what should be said about it."""
+    record = {"id": spec.id, "file": f"{spec.id}.pdf", "split": spec.split, "layout": spec.layout,
+              "layout_group": "held_out" if any(world.BY_LAYOUT[x].held_out for x in (spec.layout, *(p.layout for p in spec.parts))) else "seen", "medium": spec.medium, "doc_type": spec.kind}
+    if spec.parts:
+        made = [to_pdf(build(p)) for p in spec.parts]
+        pdf, pages = bind([data for data, _, _ in made]), sum(n for _, _, n in made)
+        record |= {"starts": [1 + sum(n for _, _, n in made[:i]) for i in range(len(made))],
+                   "parts": [{"vendor_name": i.vendor.name, "invoice_number": i.number, "total": _plain(i.total)} for i in map(build, spec.parts)]}
+    else:
+        html, _ = others.page(spec)
+        pdf, pages = plain_pdf(html)
+        record["starts"] = [1]
+    return spec, record["file"], pdf if spec.medium == "pdf" else to_scan(pdf, spec), {**record, "pages": pages}
+
+
+def make(spec: Spec, originals: dict[str, Spec]) -> tuple[Spec, str, bytes, dict]:
+    if not is_one_invoice(spec):
+        return make_other(spec)
+    inv = invoice_of(spec, originals)
+    if spec.medium == "xml":
+        return spec, f"{spec.id}.xml", einvoice.ubl(inv), truth(inv, {}, 1, f"{spec.id}.xml")
     pdf, marks, pages = to_pdf(inv)
-    data = pdf if spec.medium == "pdf" else to_scan(pdf, inv)
+    if spec.data:
+        pdf = einvoice.attach(pdf, einvoice.cii(inv, world.iban("FAKE", "55500000000555") if spec.data == "cii_other_account" else None))
+    data = pdf if spec.medium == "pdf" else to_scan(pdf, spec)
     suffix = {"pdf": "pdf", "scan_pdf": "pdf", "jpg": "jpg", "png": "png"}[spec.medium]
     if spec.medium in ("jpg", "png") and pages != 1:
         raise AssertionError(f"{spec.id}: a picture holds one page, this invoice has {pages}")
     name = f"{spec.id}.{suffix}"
-    return spec, name, data, truth(inv, marks, pages, name), inv
-
-
-def purchase_orders(invoices: list[Invoice]) -> list[dict]:
-    orders = {}
-    for inv in invoices:
-        if not inv.po_number or inv.spec.plant == "po_unknown" or inv.spec.duplicate_of or inv.po_number in orders:
-            continue
-        lines = [{"description": x.description, "quantity": _plain(x.quantity), "unit_price": _plain(x.unit_price)} for x in inv.lines]
-        net = sum((cents(x.quantity * x.unit_price) for x in inv.lines), Decimal(0))
-        if inv.spec.plant == "po_wrong_total":  # the vendor billed more than was ordered
-            net = cents(net * Decimal("0.8"))
-            lines[0]["quantity"] = _plain((inv.lines[0].quantity * Decimal("0.5")).quantize(Decimal(1)))
-        orders[inv.po_number] = {"number": inv.po_number, "vendor_id": inv.vendor.id, "currency": inv.currency, "net_total": _plain(net), "lines": lines}
-    return [orders[key] for key in sorted(orders)]
+    return spec, name, data, truth(inv, marks, pages, name)
 
 
 def vendors(invoices: list[Invoice]) -> list[dict]:
     """The buyer's vendor file, with the size of past invoices as its only history."""
     out = []
+    invoices = [x for x in invoices if x.spec.split != "sample" or x.spec.id <= "S-12"]
     for v in world.VENDORS:
         rng = random.Random(f"history-{v.id}")
         usual = sorted(inv.total for inv in invoices if inv.vendor.id == v.id and inv.total > 0 and inv.spec.plant != "outlier")
@@ -220,9 +288,9 @@ def vendors(invoices: list[Invoice]) -> list[dict]:
 
 def run(only: str | None = None, workers: int = 12) -> dict[str, bytes]:
     """Every file of the corpus as path -> bytes."""
-    specs = plan() + samples()
+    specs = plan() + more() + samples()
     by_id = {s.id: s for s in specs}
-    everything = [duplicate(build(by_id[s.duplicate_of]), s) if s.duplicate_of else build(s) for s in specs]
+    everything = [invoice_of(s, by_id) for s in specs if is_one_invoice(s)]
     wanted = [s for s in specs if only is None or s.id.startswith(only)]
     with ThreadPoolExecutor(workers) as pool:
         made = list(pool.map(lambda s: make(s, by_id), wanted))
@@ -233,14 +301,21 @@ def run(only: str | None = None, workers: int = 12) -> dict[str, bytes]:
         files[path] = (json.dumps(value, ensure_ascii=False, indent=1) + "\n").encode()
 
     for split in ("dev", "test", "sample"):
-        rows = [(name, data, record) for spec, name, data, record, _ in made if spec.split == split]
+        rows = [(name, data, record) for spec, name, data, record in made if spec.split == split]
+        apart = {record["id"] for spec, _, _, record in made if not is_one_invoice(spec)}
         folder = "samples" if split == "sample" else f"corpus/{split}"
         for name, data, _ in rows:
             files[f"{folder}/{name}"] = data
         if rows:
-            put_json(f"truth/{split}.json", [record for _, _, record in rows])
+            put_json(f"truth/{split}.json", [record for _, _, record in rows if record["id"] not in apart])
+            put_json(f"truth/{split}_other.json", [record for _, _, record in rows if record["id"] in apart])
     put_json("vendors.json", vendors(everything))
-    put_json("purchase_orders.json", purchase_orders(everything))
+    orders, receipts = books.orders(everything)
+    put_json("purchase_orders.json", orders)
+    put_json("goods_receipts.json", receipts)
+    put_json("accounts.json", [{"number": number, "name": name} for number, name in books.ACCOUNTS.items()])
+    put_json("booked.json", books.history())
+    put_json("company.json", books.RULES)
     if only is None:
         put_json("manifest.json", {path: hashlib.sha256(files[path]).hexdigest() for path in sorted(files) if path.split("/")[0] in ("corpus", "samples")})
     return files

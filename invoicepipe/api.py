@@ -17,10 +17,10 @@ from itsdangerous import BadSignature, URLSafeTimedSerializer
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
-from invoicepipe import audit
+from invoicepipe import audit, figures
 from invoicepipe.checks import label
 from invoicepipe.config import ROOT, Settings
-from invoicepipe.db import Audit, Edit, Export, Invoice, User, connect
+from invoicepipe.db import Account, Audit, Edit, Export, Invoice, User, connect
 from invoicepipe.export import Ledger, export_file, get_ledger, send_to_ledger
 from invoicepipe.extract import get_extractor
 from invoicepipe.ground import Extraction
@@ -182,7 +182,7 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
             return [summary(x, exported.get(x.id, [])) for x in session.scalars(select(Invoice).order_by(Invoice.id.desc()).limit(500))]
 
     @app.get("/api/invoices/{invoice_id}")
-    def invoice(invoice_id: int, _: Viewer) -> dict[str, Any]:
+    def invoice(invoice_id: int, user: Viewer) -> dict[str, Any]:
         with sessions() as session:
             x = session.get(Invoice, invoice_id)
             if x is None:
@@ -191,11 +191,17 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
             names = {u.email: u.name for u in session.scalars(select(User))}
             exports = session.scalars(select(Export).where(Export.invoice_id == invoice_id, Export.state == "done"))
             document = x.document or {"pages": [], "hidden": []}
+            family = session.scalars(select(Invoice).where(Invoice.parent_id == invoice_id).order_by(Invoice.id))
+            decidable = x.extraction is not None and "approve" in PERMISSIONS.get(user.role, ())
             return {
                 **summary(x, []), "version": x.version, "uploaded_by": names.get(x.uploaded_by, x.uploaded_by), "extractor": x.extractor, "usage": x.usage,
                 "decided_by": names.get(x.decided_by or "", x.decided_by), "decided_at": x.decided_at, "decision_note": x.decision_note,
                 "pages": document["pages"], "hidden": document["hidden"], "extraction": x.extraction, "checks": x.checks or [],
                 "labels": {path: label(path) for path, _ in Extraction.from_json(x.extraction).all()} if x.extraction else {},
+                "coding": x.coding or [], "accounts": [{"number": a.number, "name": a.name} for a in session.scalars(select(Account).order_by(Account.number))],
+                "matching": x.matching, "po_number": x.po_number,
+                "parent": {"id": x.parent_id, "ref": f"R-{x.parent_id:04d}"} if x.parent_id else None, "parts": [summary(p, []) for p in family],
+                "obstacle": service.obstacle(session, user, x) if decidable else None, "needs_reason": bool(service.needs_reason(x)),
                 "edits": [{"at": e.at, "user": names.get(e.user, e.user), "field": label(e.path), "old": e.old, "new": e.new} for e in edits],
                 "exports": [{"target": e.target, "at": e.at, "remote_id": e.remote_id} for e in exports],
             }
@@ -253,6 +259,11 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
         with sessions() as session:
             entries = session.scalars(select(Audit).order_by(Audit.id.desc()).limit(300))
             return {"problem": audit.verify(session), "entries": [{"id": e.id, "at": e.at, "user": e.user, "action": e.action, "invoice": e.invoice_ref, "detail": e.detail} for e in entries]}
+
+    @app.get("/api/figures")
+    def how_it_goes(_: Viewer) -> dict[str, Any]:
+        with sessions() as session:
+            return figures.collect(session)
 
     @app.get("/api/results")
     def results(_: Viewer) -> dict[str, Any] | None:

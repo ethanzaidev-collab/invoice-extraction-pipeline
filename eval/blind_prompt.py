@@ -14,7 +14,7 @@ import argparse
 import hashlib
 import json
 
-from common import load, load_readings
+from common import everything, load_readings
 
 from invoicepipe.config import Settings
 from invoicepipe.extract.prompt import MASKS, SCHEMA, render, system_prompt, words_to_mask
@@ -46,7 +46,7 @@ def request_name(key: str) -> str:
 
 
 def order(split: str) -> list[str]:
-    return sorted((r["id"] for r in load(f"truth/{split}.json")), key=request_name)
+    return sorted((r["id"] for r in everything(split)), key=request_name)
 
 
 def user_message(doc: Document) -> tuple[str, frozenset[int]]:

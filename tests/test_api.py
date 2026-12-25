@@ -24,6 +24,7 @@ ALLOWED = {
     ("POST", "/api/invoices/{invoice_id}/rows"): {"reviewer", "manager"},
     ("POST", "/api/invoices/{invoice_id}/retry"): {"clerk", "reviewer", "manager"},
     ("GET", "/api/results"): ALL,
+    ("GET", "/api/figures"): ALL,
     ("POST", "/api/invoices/{invoice_id}/approve"): {"reviewer", "manager"},
     ("POST", "/api/invoices/{invoice_id}/reject"): {"reviewer", "manager"},
     ("DELETE", "/api/invoices/{invoice_id}"): {"manager"},
@@ -90,7 +91,9 @@ def test_requests_from_other_sites_are_refused(app):
 def test_the_session_cookie_cannot_be_made_up(app):
     c = client(app, "clerk")
     cookie = c.cookies["invoicepipe_session"]
-    for forged in ("", "x", cookie[:-1] + ("A" if cookie[-1] != "A" else "B"), cookie.split(".")[0], ROLES["manager"]):
+    # Not the last character: some of its bits are padding, and changing only those leaves the signature as it was.
+    swapped = lambda place: cookie[:place] + ("A" if cookie[place] != "A" else "B") + cookie[place + 1 :]
+    for forged in ("", "x", swapped(2), swapped(-9), cookie.split(".")[0], ROLES["manager"]):
         other = TestClient(app, headers=HEADER, cookies={"invoicepipe_session": forged})
         assert other.get("/api/invoices").status_code == 401
     answer = c.post("/api/session", json={"email": ROLES["clerk"], "password": "demo"})

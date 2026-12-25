@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 from blind_prompt import request_name, user_message
-from common import ROOT, grade, load_readings, run_split, show
+from common import ROOT, grade, load_readings, run_others, run_split, show
 
 from invoicepipe.config import Settings
 from invoicepipe.words import Document
@@ -49,7 +49,7 @@ def main() -> None:
             parser.error("name a file with replies, or use --offline")
         answers, masked, asked = answers_from(args.file, args.split)
         about = json.loads(args.file.read_text(encoding="utf-8"))["about"]
-    report = {**about, "split": args.split, **grade(run_split(args.split, answers, masked, asked))}
+    report = {**about, "split": args.split, **grade(run_split(args.split, answers, masked, asked), run_others(args.split, answers, asked))}
     print(show(report))
     if args.details:
         for item in report["details"]:

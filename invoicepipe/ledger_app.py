@@ -13,6 +13,10 @@ from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse
 
 
+def accounts(bill: dict[str, Any]) -> str:
+    return ", ".join(sorted({str(line.get("account")) for line in bill.get("lines") or [] if isinstance(line, dict) and line.get("account")}))
+
+
 def create_app() -> FastAPI:
     app = FastAPI(title="Demo ledger", docs_url=None, redoc_url=None, openapi_url=None)
     bills: dict[str, dict[str, Any]] = {}
@@ -35,8 +39,8 @@ def create_app() -> FastAPI:
 
     @app.get("/", response_class=HTMLResponse)
     def page() -> str:
-        rows = "".join("<tr>" + "".join(f"<td>{escape(str(b.get(k) or ''))}</td>" for k in ("id", "vendor_name", "invoice_number", "issue_date", "currency", "total")) + "</tr>" for b in bills.values())
-        return f"<!doctype html><meta charset=utf-8><title>Demo ledger</title><style>body{{font:15px system-ui;margin:40px}}td,th{{padding:6px 14px;text-align:left;border-bottom:1px solid #ddd}}</style><h1>Demo ledger</h1><p>{len(bills)} bills. Stand-in for an accounting system, kept in memory.</p><table><tr><th>Bill<th>Vendor<th>Number<th>Date<th>Currency<th>Total</tr>{rows}</table>"
+        rows = "".join("<tr>" + "".join(f"<td>{escape(str(b.get(k) or ''))}</td>" for k in ("id", "vendor_name", "invoice_number", "issue_date", "currency", "total")) + f"<td>{escape(accounts(b))}</td></tr>" for b in bills.values())
+        return f"<!doctype html><meta charset=utf-8><title>Demo ledger</title><style>body{{font:15px system-ui;margin:40px}}td,th{{padding:6px 14px;text-align:left;border-bottom:1px solid #ddd}}</style><h1>Demo ledger</h1><p>{len(bills)} bills. Stand-in for an accounting system, kept in memory.</p><table><tr><th>Bill<th>Vendor<th>Number<th>Date<th>Currency<th>Total<th>Accounts</tr>{rows}</table>"
 
     return app
 

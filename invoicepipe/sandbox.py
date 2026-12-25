@@ -15,18 +15,22 @@ from invoicepipe.reader import Unreadable
 from invoicepipe.words import Document
 
 
+def _run(source: Path, folder: str, settings: Settings, *extra: str) -> int:
+    environment = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": folder, "TMPDIR": folder,
+                   "PYTHONPATH": str(ROOT), "LANG": "C.UTF-8", "OMP_NUM_THREADS": str(settings.ocr_threads)}
+    command = [sys.executable, "-m", "invoicepipe.worker", str(source.resolve()), folder, str(settings.max_pages), str(settings.ocr_threads), *extra]
+    try:
+        return subprocess.run(command, cwd=folder, env=environment, capture_output=True, timeout=settings.read_timeout, check=False).returncode
+    except subprocess.TimeoutExpired as error:
+        raise Unreadable(f"Reading the file took longer than {settings.read_timeout} seconds and was stopped.") from error
+
+
 def read_file(source: Path, pages_dir: Path, settings: Settings) -> Document:
     """Read an uploaded file and leave its page pictures in ``pages_dir``. Raises ``Unreadable``."""
     with tempfile.TemporaryDirectory(prefix="invoice-read-") as folder:
-        environment = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": folder, "TMPDIR": folder,
-                       "PYTHONPATH": str(ROOT), "LANG": "C.UTF-8", "OMP_NUM_THREADS": str(settings.ocr_threads)}
-        command = [sys.executable, "-m", "invoicepipe.worker", str(source.resolve()), folder, str(settings.max_pages), str(settings.ocr_threads)]
-        try:
-            done = subprocess.run(command, cwd=folder, env=environment, capture_output=True, timeout=settings.read_timeout, check=False)
-        except subprocess.TimeoutExpired as error:
-            raise Unreadable(f"Reading the file took longer than {settings.read_timeout} seconds and was stopped.") from error
+        code = _run(source, folder, settings)
         answer = Path(folder, "result.json")
-        if done.returncode != 0 or not answer.exists():
+        if code != 0 or not answer.exists():
             raise Unreadable("The file could not be read. It may be damaged.")
         result = json.loads(answer.read_text(encoding="utf-8"))
         if "error" in result:
@@ -35,3 +39,13 @@ def read_file(source: Path, pages_dir: Path, settings: Settings) -> Document:
         for picture in Path(folder).glob("page-*.jpg"):
             shutil.move(str(picture), pages_dir / picture.name)
         return Document.from_json(result["document"])
+
+
+def split_file(source: Path, ranges: list[tuple[int, int]], settings: Settings) -> list[bytes]:
+    """Take a PDF apart, one file per range of pages. Raises ``Unreadable``."""
+    with tempfile.TemporaryDirectory(prefix="invoice-split-") as folder:
+        code = _run(source, folder, settings, *(f"{a}-{b}" for a, b in ranges))
+        parts = [Path(folder, f"part-{i}.pdf") for i in range(1, len(ranges) + 1)]
+        if code != 0 or not all(p.is_file() for p in parts):
+            raise Unreadable("The file holds several documents and could not be taken apart.")
+        return [p.read_bytes() for p in parts]

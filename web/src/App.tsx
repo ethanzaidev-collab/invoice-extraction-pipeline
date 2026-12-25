@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { type Demo, type DemoUser, type Me, get, send } from "./api";
+import { Figures } from "./Figures";
 import { Inbox } from "./Inbox";
 import { Log } from "./Log";
 import { Results } from "./Results";
@@ -35,20 +36,21 @@ export function App() {
       <header className="bar">
         <a className="home" href="#/">Invoices</a>
         {me.can.includes("audit") && <a href="#/log" aria-current={route === "log" ? "page" : undefined}>Activity log</a>}
+        <a href="#/figures" aria-current={route === "figures" ? "page" : undefined}>Figures</a>
         <a href="#/accuracy" aria-current={route === "accuracy" ? "page" : undefined}>Accuracy</a>
         <span className="mode">{demo.offline ? "Offline mode: values are found by fixed rules for the sample layouts, not by a language model" : `Values are found by ${demo.extractor} and checked in code`}</span>
         <span className="who">{me.name}, {me.role}</span>
         <button className="plain" onClick={signOut}>Switch user</button>
       </header>
-      {opened ? <Review key={opened[1]} id={Number(opened[1])} me={me} /> : route === "log" && me.can.includes("audit") ? <Log /> : route === "accuracy" ? <Results /> : <Inbox me={me} />}
+      {opened ? <Review key={opened[1]} id={Number(opened[1])} me={me} /> : route === "log" && me.can.includes("audit") ? <Log /> : route === "accuracy" ? <Results /> : route === "figures" ? <Figures /> : <Inbox me={me} />}
     </div>
   );
 }
 
 const DOES: Record<string, string> = {
   clerk: "uploads invoices",
-  reviewer: "corrects and approves",
-  manager: "also decides high-risk cases, exports and deletes",
+  reviewer: "corrects, and approves up to a limit",
+  manager: "also decides large and high-risk cases, exports and deletes",
   auditor: "reads everything, changes nothing",
 };
 

@@ -42,7 +42,7 @@ class PageInfo:
     number: int
     width: float  # in points
     height: float
-    source: str  # "text" or "ocr"
+    source: str  # "text", "ocr" or "data" for a page drawn from an e-invoice
     rotation: int = 0  # quarter turns undone, in degrees
     skew: float = 0.0  # small tilt undone, in degrees
 
@@ -55,18 +55,20 @@ class Document:
     # extractor. Each has the reason it was set aside.
     hidden: list[dict[str, Any]] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    # The data of an electronic invoice, when the file is one or carries one. See einvoice.py.
+    einvoice: dict[str, Any] | None = None
 
     def by_id(self) -> dict[int, Word]:
         return {w.id: w for w in self.words}
 
     def to_json(self) -> dict[str, Any]:
         return {"pages": [asdict(p) for p in self.pages], "words": [_round(asdict(w)) for w in self.words],
-                "hidden": self.hidden, "warnings": self.warnings}
+                "hidden": self.hidden, "warnings": self.warnings, **({"einvoice": self.einvoice} if self.einvoice else {})}
 
     @classmethod
     def from_json(cls, data: dict[str, Any]) -> Document:
         return cls([PageInfo(**p) for p in data["pages"]], [Word(**w) for w in data["words"]],
-                   list(data["hidden"]), list(data["warnings"]))
+                   list(data["hidden"]), list(data["warnings"]), data.get("einvoice"))
 
 
 def _round(word: dict[str, Any]) -> dict[str, Any]:

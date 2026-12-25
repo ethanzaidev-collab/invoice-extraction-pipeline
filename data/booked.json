@@ -1,0 +1,692 @@
+[
+ {
+  "vendor_id": "V01",
+  "description": "White oak board, 8 ft",
+  "account": "5010",
+  "uses": 8
+ },
+ {
+  "vendor_id": "V01",
+  "description": "Walnut veneer sheet",
+  "account": "5010",
+  "uses": 9
+ },
+ {
+  "vendor_id": "V01",
+  "description": "Birch plywood 18 mm",
+  "account": "5010",
+  "uses": 8
+ },
+ {
+  "vendor_id": "V01",
+  "description": "Pine batten 2x1",
+  "account": "5010",
+  "uses": 10
+ },
+ {
+  "vendor_id": "V01",
+  "description": "Maple edge banding, 50 m",
+  "account": "5010",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V01",
+  "description": "MDF panel, moisture resistant",
+  "account": "5010",
+  "uses": 8
+ },
+ {
+  "vendor_id": "V01",
+  "description": "Ash handrail section",
+  "account": "5010",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V01",
+  "description": "Cedar cladding, per sq ft",
+  "account": "5010",
+  "uses": 9
+ },
+ {
+  "vendor_id": "V02",
+  "description": "Hex bolt M8 x 40, box of 100",
+  "account": "5020",
+  "uses": 10
+ },
+ {
+  "vendor_id": "V02",
+  "description": "Wood screw 5 x 60, box of 200",
+  "account": "5020",
+  "uses": 4
+ },
+ {
+  "vendor_id": "V02",
+  "description": "Threaded rod M10, 1 m",
+  "account": "5020",
+  "uses": 3
+ },
+ {
+  "vendor_id": "V02",
+  "description": "Wall anchor, nylon, bag of 50",
+  "account": "5020",
+  "uses": 8
+ },
+ {
+  "vendor_id": "V02",
+  "description": "Steel bracket 90 deg",
+  "account": "5020",
+  "uses": 8
+ },
+ {
+  "vendor_id": "V02",
+  "description": "Steel bracket 90 deg",
+  "account": "6200",
+  "uses": 1
+ },
+ {
+  "vendor_id": "V02",
+  "description": "Washer M8, bag of 250",
+  "account": "5020",
+  "uses": 8
+ },
+ {
+  "vendor_id": "V02",
+  "description": "Rivet gun, professional",
+  "account": "6400",
+  "uses": 3
+ },
+ {
+  "vendor_id": "V02",
+  "description": "Rivet gun, professional",
+  "account": "5020",
+  "uses": 3
+ },
+ {
+  "vendor_id": "V02",
+  "description": "Concealed hinge, soft close",
+  "account": "5020",
+  "uses": 6
+ },
+ {
+  "vendor_id": "V03",
+  "description": "Pendant lamp, brushed brass",
+  "account": "5030",
+  "uses": 8
+ },
+ {
+  "vendor_id": "V03",
+  "description": "LED strip 5 m, warm white",
+  "account": "5030",
+  "uses": 9
+ },
+ {
+  "vendor_id": "V03",
+  "description": "Track spotlight, black",
+  "account": "5030",
+  "uses": 7
+ },
+ {
+  "vendor_id": "V03",
+  "description": "Dimmer module, 2 channel",
+  "account": "5030",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V03",
+  "description": "Wall sconce, frosted glass",
+  "account": "5030",
+  "uses": 10
+ },
+ {
+  "vendor_id": "V03",
+  "description": "Driver 24 V 100 W",
+  "account": "5090",
+  "uses": 6
+ },
+ {
+  "vendor_id": "V03",
+  "description": "Floor lamp, tripod",
+  "account": "5030",
+  "uses": 9
+ },
+ {
+  "vendor_id": "V04",
+  "description": "Matt emulsion 10 L, chalk white",
+  "account": "5040",
+  "uses": 7
+ },
+ {
+  "vendor_id": "V04",
+  "description": "Satinwood 2.5 L, slate",
+  "account": "5040",
+  "uses": 10
+ },
+ {
+  "vendor_id": "V04",
+  "description": "Masonry paint 10 L",
+  "account": "5040",
+  "uses": 9
+ },
+ {
+  "vendor_id": "V04",
+  "description": "Primer, water based, 5 L",
+  "account": "5040",
+  "uses": 10
+ },
+ {
+  "vendor_id": "V04",
+  "description": "Insulating wall lining, roll",
+  "account": "5040",
+  "uses": 4
+ },
+ {
+  "vendor_id": "V04",
+  "description": "Roller set, 9 inch",
+  "account": "6400",
+  "uses": 9
+ },
+ {
+  "vendor_id": "V04",
+  "description": "Masking film, 20 m",
+  "account": "5040",
+  "uses": 4
+ },
+ {
+  "vendor_id": "V04",
+  "description": "Draught sealant, energy saving",
+  "account": "5040",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V05",
+  "description": "Stahlwinkel, verzinkt",
+  "account": "5050",
+  "uses": 3
+ },
+ {
+  "vendor_id": "V05",
+  "description": "Kantprofil 3 m, pulverbeschichtet",
+  "account": "5050",
+  "uses": 6
+ },
+ {
+  "vendor_id": "V05",
+  "description": "Kantprofil 3 m, pulverbeschichtet",
+  "account": "6200",
+  "uses": 1
+ },
+ {
+  "vendor_id": "V05",
+  "description": "Geländerpfosten Edelstahl",
+  "account": "5050",
+  "uses": 8
+ },
+ {
+  "vendor_id": "V05",
+  "description": "Schraubensatz groß",
+  "account": "5020",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V05",
+  "description": "Träger HEA 120, Zuschnitt",
+  "account": "5050",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V05",
+  "description": "Lochblech 2 mm",
+  "account": "5050",
+  "uses": 10
+ },
+ {
+  "vendor_id": "V05",
+  "description": "Montagearbeiten, Stunde",
+  "account": "5200",
+  "uses": 7
+ },
+ {
+  "vendor_id": "V05",
+  "description": "Türbeschlag, gebürstet",
+  "account": "5050",
+  "uses": 9
+ },
+ {
+  "vendor_id": "V06",
+  "description": "Linen drapery fabric, per m",
+  "account": "5060",
+  "uses": 4
+ },
+ {
+  "vendor_id": "V06",
+  "description": "Wool upholstery cloth, per m",
+  "account": "5060",
+  "uses": 11
+ },
+ {
+  "vendor_id": "V06",
+  "description": "Blackout lining, per m",
+  "account": "5060",
+  "uses": 3
+ },
+ {
+  "vendor_id": "V06",
+  "description": "Children's fire-safe curtain",
+  "account": "5060",
+  "uses": 10
+ },
+ {
+  "vendor_id": "V06",
+  "description": "Velvet, bottle green, per m",
+  "account": "5060",
+  "uses": 10
+ },
+ {
+  "vendor_id": "V06",
+  "description": "Curtain heading tape, roll",
+  "account": "5060",
+  "uses": 6
+ },
+ {
+  "vendor_id": "V06",
+  "description": "Trimming cord, 25 m",
+  "account": "5060",
+  "uses": 10
+ },
+ {
+  "vendor_id": "V06",
+  "description": "Trimming cord, 25 m",
+  "account": "6200",
+  "uses": 1
+ },
+ {
+  "vendor_id": "V06",
+  "description": "Fabric cutting service",
+  "account": "5200",
+  "uses": 3
+ },
+ {
+  "vendor_id": "V07",
+  "description": "Same-day delivery, zone A",
+  "account": "6100",
+  "uses": 11
+ },
+ {
+  "vendor_id": "V07",
+  "description": "Same-day delivery, zone B",
+  "account": "6100",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V07",
+  "description": "Pallet transfer to site",
+  "account": "6100",
+  "uses": 10
+ },
+ {
+  "vendor_id": "V07",
+  "description": "Fragile handling surcharge",
+  "account": "6100",
+  "uses": 7
+ },
+ {
+  "vendor_id": "V07",
+  "description": "After-hours collection",
+  "account": "6100",
+  "uses": 9
+ },
+ {
+  "vendor_id": "V07",
+  "description": "Document run, city",
+  "account": "6100",
+  "uses": 7
+ },
+ {
+  "vendor_id": "V07",
+  "description": "Waiting time, per 15 min",
+  "account": "6100",
+  "uses": 4
+ },
+ {
+  "vendor_id": "V07",
+  "description": "Two-person lift",
+  "account": "6100",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V08",
+  "description": "Tempered panel 10 mm, cut to size",
+  "account": "5070",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V08",
+  "description": "Mirror, bevelled edge",
+  "account": "5070",
+  "uses": 10
+ },
+ {
+  "vendor_id": "V08",
+  "description": "Shower screen hardware kit",
+  "account": "5080",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V08",
+  "description": "Glass shelf, 60 cm",
+  "account": "5070",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V08",
+  "description": "Acid-etched partition panel",
+  "account": "5070",
+  "uses": 7
+ },
+ {
+  "vendor_id": "V08",
+  "description": "Acid-etched partition panel",
+  "account": "6200",
+  "uses": 1
+ },
+ {
+  "vendor_id": "V08",
+  "description": "Silicone, clear, case of 12",
+  "account": "5020",
+  "uses": 4
+ },
+ {
+  "vendor_id": "V08",
+  "description": "Replacement pane, laminated",
+  "account": "5070",
+  "uses": 10
+ },
+ {
+  "vendor_id": "V09",
+  "description": "Copy paper, case of 10 reams",
+  "account": "6200",
+  "uses": 10
+ },
+ {
+  "vendor_id": "V09",
+  "description": "Task chair, mesh back",
+  "account": "6210",
+  "uses": 11
+ },
+ {
+  "vendor_id": "V09",
+  "description": "Whiteboard 120 x 90",
+  "account": "6210",
+  "uses": 4
+ },
+ {
+  "vendor_id": "V09",
+  "description": "Toner cartridge, black",
+  "account": "6200",
+  "uses": 9
+ },
+ {
+  "vendor_id": "V09",
+  "description": "Archive box, pack of 20",
+  "account": "6200",
+  "uses": 3
+ },
+ {
+  "vendor_id": "V09",
+  "description": "Desk organiser",
+  "account": "6200",
+  "uses": 6
+ },
+ {
+  "vendor_id": "V09",
+  "description": "Label printer tape",
+  "account": "6200",
+  "uses": 4
+ },
+ {
+  "vendor_id": "V09",
+  "description": "Standing desk frame",
+  "account": "6210",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V10",
+  "description": "Basin mixer, chrome",
+  "account": "5080",
+  "uses": 9
+ },
+ {
+  "vendor_id": "V10",
+  "description": "Copper pipe 15 mm, 3 m",
+  "account": "5080",
+  "uses": 6
+ },
+ {
+  "vendor_id": "V10",
+  "description": "PVC waste trap",
+  "account": "5080",
+  "uses": 4
+ },
+ {
+  "vendor_id": "V10",
+  "description": "Pressure valve, brass",
+  "account": "5080",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V10",
+  "description": "Pipe insulation, 2 m",
+  "account": "5080",
+  "uses": 3
+ },
+ {
+  "vendor_id": "V10",
+  "description": "Rain shower head, 250 mm",
+  "account": "5080",
+  "uses": 3
+ },
+ {
+  "vendor_id": "V10",
+  "description": "Flexible hose, braided",
+  "account": "5080",
+  "uses": 11
+ },
+ {
+  "vendor_id": "V10",
+  "description": "Sealant tape, box of 10",
+  "account": "5080",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V11",
+  "description": "Unterputzdose, Packung à 25",
+  "account": "5090",
+  "uses": 6
+ },
+ {
+  "vendor_id": "V11",
+  "description": "Leitungsschutzschalter B16",
+  "account": "5090",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V11",
+  "description": "Mantelleitung NYM-J 3x1,5, Ring",
+  "account": "5090",
+  "uses": 11
+ },
+ {
+  "vendor_id": "V11",
+  "description": "Fachbuch Elektroinstallation",
+  "account": "6310",
+  "uses": 8
+ },
+ {
+  "vendor_id": "V11",
+  "description": "Verteilerkasten, 24 Module",
+  "account": "5090",
+  "uses": 4
+ },
+ {
+  "vendor_id": "V11",
+  "description": "Montage vor Ort, Stunde",
+  "account": "5200",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V11",
+  "description": "Steckdose, weiß",
+  "account": "5090",
+  "uses": 7
+ },
+ {
+  "vendor_id": "V11",
+  "description": "Prüfprotokoll nach Vorlage",
+  "account": "5090",
+  "uses": 11
+ },
+ {
+  "vendor_id": "V12",
+  "description": "Floor-plan editor, team plan, seat",
+  "account": "6300",
+  "uses": 6
+ },
+ {
+  "vendor_id": "V12",
+  "description": "Rendering credits, block of 500",
+  "account": "6300",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V12",
+  "description": "Priority support, monthly",
+  "account": "6300",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V12",
+  "description": "Storage add-on, 1 TB",
+  "account": "6300",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V12",
+  "description": "API access, monthly",
+  "account": "6300",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V12",
+  "description": "Onboarding session, remote",
+  "account": "6310",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V12",
+  "description": "Client portal, per project",
+  "account": "6300",
+  "uses": 8
+ },
+ {
+  "vendor_id": "V12",
+  "description": "Audit log export add-on",
+  "account": "6300",
+  "uses": 10
+ },
+ {
+  "vendor_id": "V13",
+  "description": "Cordless drill 18 V, body only",
+  "account": "6400",
+  "uses": 3
+ },
+ {
+  "vendor_id": "V13",
+  "description": "Mitre saw blade 216 mm",
+  "account": "6400",
+  "uses": 8
+ },
+ {
+  "vendor_id": "V13",
+  "description": "Laser level, green beam",
+  "account": "6400",
+  "uses": 8
+ },
+ {
+  "vendor_id": "V13",
+  "description": "Dust extractor hose, 4 m",
+  "account": "6400",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V13",
+  "description": "Router bit set, 12 piece",
+  "account": "6400",
+  "uses": 9
+ },
+ {
+  "vendor_id": "V13",
+  "description": "Clamp, quick release, 600 mm",
+  "account": "6400",
+  "uses": 5
+ },
+ {
+  "vendor_id": "V13",
+  "description": "Tool hire, day rate",
+  "account": "6410",
+  "uses": 9
+ },
+ {
+  "vendor_id": "V13",
+  "description": "Battery 5.0 Ah",
+  "account": "6400",
+  "uses": 3
+ },
+ {
+  "vendor_id": "V14",
+  "description": "After-build clean, per room",
+  "account": "6500",
+  "uses": 3
+ },
+ {
+  "vendor_id": "V14",
+  "description": "Window cleaning, interior",
+  "account": "6500",
+  "uses": 9
+ },
+ {
+  "vendor_id": "V14",
+  "description": "Carpet shampoo, per sq m",
+  "account": "6500",
+  "uses": 4
+ },
+ {
+  "vendor_id": "V14",
+  "description": "Debris removal, per trip",
+  "account": "6500",
+  "uses": 11
+ },
+ {
+  "vendor_id": "V14",
+  "description": "Polishing, stone floor, per sq m",
+  "account": "6500",
+  "uses": 8
+ },
+ {
+  "vendor_id": "V14",
+  "description": "Weekly showroom clean",
+  "account": "6500",
+  "uses": 11
+ },
+ {
+  "vendor_id": "V14",
+  "description": "Consumables",
+  "account": "6500",
+  "uses": 10
+ },
+ {
+  "vendor_id": "V14",
+  "description": "High-level dusting",
+  "account": "6500",
+  "uses": 5
+ }
+]

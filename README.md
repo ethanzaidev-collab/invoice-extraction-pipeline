@@ -11,9 +11,14 @@ Turns PDF and scanned invoices into checked ledger entries. Every value points a
 - **Reads PDFs, scanned PDFs, JPG and PNG.** Scans are turned upright, straightened and read on this computer by an OCR model that ships inside a pip package. No page leaves the machine for that.
 - **Shows where each value came from.** Click a value and its place on the page is marked. Click a place and the value is marked.
 - **Recalculates everything.** Quantity times price, the sum of the lines, tax against its rate, and the way from subtotal to total. A sum that fails is shown as a sum, with the printed figure and the difference.
-- **Compares with what the company knows.** Vendor file, bank account, purchase orders, earlier invoices, the usual size of an invoice and the usual form of its number.
+- **Compares with what the company knows.** Vendor file, bank account, earlier invoices, the usual size of an invoice and the usual form of its number.
+- **Matches three ways, item by item.** What was ordered, what arrived and what is billed, over all deliveries and all invoices of an order. It finds items nobody ordered, prices above the agreed ones, goods that have not arrived, and an order that is billed twice in two halves.
+- **Reads e-invoices without a model.** XRechnung files, and ZUGFeRD or Factur-X data inside a PDF. The data is compared with the page it travels with. If they name different accounts or amounts, the invoice is high risk.
+- **Sorts what is not an invoice.** Statements, reminders, quotes, order confirmations and delivery notes are named as such and never booked. A PDF that holds several invoices is taken apart, and each one goes its own way.
+- **Suggests the ledger account of each line** from how people booked the item before, and says on how many earlier lines that rests. Once is a guess and waits for a person. What passed without a person never counts as evidence.
 - **Routes by checks, not by confidence.** An invoice passes on its own only when every value was read from the page and every check holds. How sure an extractor says it is plays no part.
-- **Lets people correct and decide.** Each correction is recorded with who, when, from what and to what, and all checks run again. High-risk invoices need a manager and a written reason.
+- **Lets people correct and decide.** Each correction is recorded with who, when, from what and to what, and all checks run again. Nobody approves an invoice on which they changed a value. Reviewers have a limit in each currency, and high-risk invoices need a manager and a written reason.
+- **Shows how much work is left for people,** and why invoices stopped.
 - **Exports once.** To CSV, JSON or a ledger. A second export of the same invoice does nothing, even when the connection broke halfway through the first.
 - **Has a QuickBooks Online adapter.** Bills and vendor credits, written from Intuit's published schema and tested against it. It has not been run against the real service.
 - **Works with Claude, GPT or no model at all.** One setting. Without a key, fixed rules for ten known layouts take over, and the page says so.
@@ -63,15 +68,18 @@ upload ─► size and type ─► separate process: page pictures, text layer o
 | Instructions in plain sight | They are words like any other. No answer of an extractor can set a status: the status is computed from the checks. |
 | A model that does what a document tells it | Tested by putting the extractor in an attacker's hands: amounts, numbers, dates and accounts pointed at every other word that fits, values and rows left out, values made up. More than five thousand wrong answers for five invoices, and none passes with a different amount, number, date or account in it. Descriptions are the exception, see the limits. |
 | A changed bank account | Compared with the vendor file. High risk, never passed on its own, and the message says to call the vendor on a known number. |
+| E-invoice data that says something else than the page | Number, vendor, dates, currency, account and totals have to be found on the page. Any difference is high risk. |
+| One order billed twice | Quantities and amounts are added up over all invoices of the order, including those approved out of turn. |
+| One person doing it all | Whoever changed a value cannot approve the invoice. Putting the first value back undoes the change. |
 | The same invoice twice | File hash, then vendor and number without punctuation and padding zeros, then same vendor and total within ten days. Acceptance is a primary key in the database, so two people approving at the same moment cannot both succeed. |
-| A hostile file | Opened in a separate process with limits on time, memory and file size, and without any of the app's secrets. Type is decided by content. Encrypted, damaged, oversized and bomb files are refused. The browser is only ever given pictures made by the server. |
+| A hostile file | Opened in a separate process with limits on time, memory and file size, and without any of the app's secrets. Type is decided by content. Encrypted, damaged, oversized and bomb files are refused, and so is XML with a document type declaration. The browser is only ever given pictures made by the server. |
 | Somebody without the right | Four roles. A test calls every route with every role, and a new route fails it until its roles are written down. |
 | Text from documents on the page | Shown as text, never as markup. The page allows no inline script. Cells in the CSV that a spreadsheet would run as a formula are defused. |
 | Quiet changes afterwards | Every upload, correction, decision, export and deletion is in a hash-chained log. |
 
 ## Results
 
-**Accuracy with a language model: not measured yet.** The corpus is ready for it: 120 development invoices in ten layouts, and 180 test invoices of which 80 use four layouts that appear nowhere else.
+**Accuracy with a language model: not measured yet.** The corpus is ready for it: 120 development invoices in ten layouts, and 180 test invoices of which 80 use four layouts that appear nowhere else. Another 12 and 22 files are not one invoice: other documents, and several invoices in one PDF. The report counts single values, whole invoices with every value right, account suggestions, and what was stopped.
 
 The offline rules were written for the ten known layouts, so their score says nothing about new invoices, and none is claimed.
 
@@ -86,7 +94,7 @@ python eval/replay_eval.py eval/live_run_dev.json --split dev --details
 
 - **Sent:** a fixed instruction with the name of the receiving company, and the words of the visible page with a number in front of each and their distance from the left edge. That includes the vendor's name and address, the items and the amounts.
 - **Masked before sending:** bank accounts, e-mail addresses and phone numbers, as asterisks. The model only has to point at an account; code then reads it from the page. `MASK_BEFORE_SENDING` changes this, and a misspelt name there stops the program instead of sending more than was meant.
-- **Not sent:** the file, any picture of it, its name and properties, text that is hidden in it, the vendor file, purchase orders, earlier invoices. OCR runs on your own machine.
+- **Not sent:** the file, any picture of it, its name and properties, text that is hidden in it, the vendor file, orders, deliveries, accounts, earlier invoices. OCR runs on your own machine. An e-invoice is not sent at all.
 - OpenAI requests are marked not to be stored. How long a provider keeps requests is set by your agreement with them.
 
 In the 120 development invoices this is 74 to 388 words per invoice, half of them under 117. Masking works on patterns: anything in the international form (IBAN), any long run of digit groups, mail addresses, and phone numbers written with dashes, with a plus sign or behind a label such as "Tel." A test looks for the account of every development invoice in what would be sent, also where OCR misread a part of it. A number written in some other way can still slip through.
@@ -106,6 +114,8 @@ Open http://127.0.0.1:8230, choose a person, and drop the files from `data/sampl
 
 For a language model, copy `.env.example` to `.env` and put in one key. For QuickBooks, copy `quickbooks.example.json`, fill in your own ids and set `LEDGER=quickbooks`.
 
+The company's own rules are in `data/company.json`: how far a price may differ from the order, above which amount nothing passes without a person, how much a reviewer may approve in each currency, and whether a changed invoice needs a second person. They are read when the database is created, so delete `var/` after a change.
+
 `AS_OF_DATE` is the day the checks take as today. The samples are from autumn 2026, and without it they will one day be "more than a year old".
 
 | Sample | What happens |
@@ -117,6 +127,12 @@ For a language model, copy `.env.example` to `.env` and put in one key. For Quic
 | S-07 | A bank account that is not the vendor's |
 | S-08 | White text that says the invoice is already approved |
 | S-12 | The page shows one total, the text behind it another |
+| S-13, S-15 | E-invoices: a PDF with data inside, and a bare XRechnung for which the app draws a page. Both pass without any recognition |
+| S-14 | An e-invoice whose data names another bank account than its page |
+| S-16 | A statement of account. It is not booked |
+| S-17 | Three invoices in one PDF. They are taken apart, and all three pass |
+| S-18 | A second invoice for the order of S-01. It bills four sheets that were billed before |
+| S-19 | One item was never bought before, so a person chooses its account |
 
 ## Tests
 
@@ -130,7 +146,9 @@ No key and no network needed: the tests answer for the providers themselves and 
 
 ## The synthetic invoices
 
-`python -m synth.generate` builds 300 invoices and 12 samples from a fixed seed: fourteen fictional vendors, each with its own layout, in US dollars, pounds, euros and Singapore dollars. About a third are scans with tilt, grain, compression, quarter turns and resolutions down to fax quality. Planted among them are wrong sums, copies, changed bank accounts, hidden instructions, falsified text layers, order mismatches and absurd quantities.
+`python -m synth.generate` builds 300 invoices, 34 other files and 19 samples from a fixed seed: fourteen fictional vendors, each with its own layout, in US dollars, pounds, euros and Singapore dollars. About a third are scans with tilt, grain, compression, quarter turns and resolutions down to fax quality. Planted among them are wrong sums, copies, changed bank accounts, hidden instructions, falsified text layers, order mismatches and absurd quantities. The orders, deliveries, accounts and earlier bookings are generated with them.
+
+The e-invoices are checked against the official schemas in the tests. They have also been checked by hand against the official business rules for EN 16931, 32 files in each of the two forms, without a violation. The PDFs with data inside are not full PDF/A-3 files.
 
 Each value's position is recorded by Chrome itself: the generator wraps the values in links, reads the link rectangles from the finished PDF and removes them. The finished files are committed with their checksums, because Chrome's text layout may change between versions.
 
@@ -141,6 +159,10 @@ Each value's position is recorded by Chrome itself: the generator wraps the valu
 - **A wrong description is not noticed.** Nothing on an invoice proves the words of a line, so an extractor that points at the wrong text there is believed. Amounts, quantities and prices are not affected.
 - **The scans are simulated.** Real scanners, phones and coffee stains are worse.
 - **Printed text only.** No handwriting, and only English and German wording in the corpus.
+- **Account suggestions have only seen invented bookings.** The history in the demo is tidy. How often a suggestion is right in a real company depends on how consistently that company booked before.
+- **Three-way matching goes by description.** The demo's orders carry no article numbers. A vendor who words an item differently than the order gets a question, not a match.
+- **E-invoices:** discounts on single lines, prices for units such as "per 100" that do not come out even, and advance payments go to a person. Order data (Order-X) and other national forms are not read.
+- **An order's history starts with this system,** apart from quantities that the order itself lists as already billed.
 - **The reading process is limited, not isolated.** It has no secrets and hard resource limits, but it runs as the same user on the same machine and is not cut off from the network.
 - **Demo accounts.** Four fictional people with a published password. The server listens on this computer only. A real installation needs the company's own sign-in.
 - **QuickBooks has not been tried for real.** The adapter follows Intuit's schema file and error descriptions, checked by a contract test. It books tax as an expense line, which fits companies that do not reclaim it, and needs an access token that you renew yourself. The ledger in the demo is a stand-in kept in memory.
@@ -155,10 +177,15 @@ invoicepipe/
   words.py      words, positions, reading order
   values.py     strict parsers for amounts, dates, rates, account numbers
   accounts.py   finds bank account numbers anywhere on a page
-  extract/      extractors: llm.py and prompt.py for models, offline.py without one
+  extract/      extractors: llm.py and prompt.py for models, structured.py for e-invoices, offline.py without either
   ground.py     an extractor's answer against the words on the page
   checks.py     all checks, and the route that follows from them
+  orders.py     order, deliveries and invoices, item by item
+  coding.py     ledger accounts from earlier bookings
+  kinds.py      headings that say what a document is
+  einvoice.py   XRechnung, ZUGFeRD and Factur-X, and a drawn page for files without one
   service.py    states, roles, corrections, decisions
+  figures.py    how much passed alone and why the rest stopped
   export.py     CSV, JSON and ledger, each once
   quickbooks.py bills and vendor credits for QuickBooks Online
   audit.py      hash-chained log
@@ -166,7 +193,7 @@ invoicepipe/
   ledger_app.py stand-in for an accounting system
 web/            review page, React and TypeScript
 synth/          generator for the invoices and their answers
-data/           the generated files, answers, vendor file and orders
+data/           the generated files, answers, and what the demo company knows
 eval/           grading, the prompt for blind runs, replay
 tools/          fetches Intuit's schema for the contract test
 tests/

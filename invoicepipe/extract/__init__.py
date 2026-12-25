@@ -15,6 +15,8 @@ class Extracted:
     answer: Any  # whatever came back; ground.py decides what of it is true
     masked: frozenset[int] = frozenset()  # words the extractor saw only as asterisks
     usage: dict[str, Any] = field(default_factory=dict)
+    parts: list[tuple[str, bytes]] | None = None  # a file with several documents, taken apart: the pages in words, and the new file
+    by: str | None = None  # who found the values, when it was not the extractor that is set up
 
 
 class ExtractorError(Exception):

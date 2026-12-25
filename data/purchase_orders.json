@@ -8,167 +8,200 @@
    {
     "description": "Matt emulsion 10 L, chalk white",
     "quantity": "12",
-    "unit_price": "73.78"
+    "unit_price": "73.78",
+    "service": false
    },
    {
     "description": "Draught sealant, energy saving",
     "quantity": "33",
-    "unit_price": "8.33"
+    "unit_price": "8.33",
+    "service": false
    },
    {
     "description": "Draught sealant, energy saving",
     "quantity": "19",
-    "unit_price": "10.00"
+    "unit_price": "10.00",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "2",
-    "unit_price": "40.02"
+    "unit_price": "40.02",
+    "service": false
    },
    {
     "description": "Masonry paint 10 L",
     "quantity": "12",
-    "unit_price": "67.75"
+    "unit_price": "67.75",
+    "service": false
    },
    {
     "description": "Draught sealant, energy saving",
     "quantity": "3",
-    "unit_price": "8.40"
+    "unit_price": "8.40",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "5",
-    "unit_price": "73.90"
+    "unit_price": "73.90",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "8",
-    "unit_price": "36.45"
+    "unit_price": "36.45",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "6",
-    "unit_price": "57.80"
+    "unit_price": "57.80",
+    "service": false
    },
    {
     "description": "Masonry paint 10 L",
     "quantity": "5",
-    "unit_price": "58.70"
+    "unit_price": "58.70",
+    "service": false
    },
    {
     "description": "Roller set, 9 inch",
     "quantity": "1",
-    "unit_price": "9.00"
+    "unit_price": "9.00",
+    "service": false
    },
    {
     "description": "Masonry paint 10 L",
     "quantity": "9",
-    "unit_price": "68.15"
+    "unit_price": "68.15",
+    "service": false
    },
    {
     "description": "Masking film, 20 m",
     "quantity": "4",
-    "unit_price": "8.85"
+    "unit_price": "8.85",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "4",
-    "unit_price": "30.05"
+    "unit_price": "30.05",
+    "service": false
    },
    {
     "description": "Draught sealant, energy saving",
     "quantity": "11",
-    "unit_price": "8.80"
+    "unit_price": "8.80",
+    "service": false
    },
    {
     "description": "Matt emulsion 10 L, chalk white",
     "quantity": "7",
-    "unit_price": "42.70"
+    "unit_price": "42.70",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "4",
-    "unit_price": "45.10"
+    "unit_price": "45.10",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "12",
-    "unit_price": "29.71"
+    "unit_price": "29.71",
+    "service": false
    },
    {
     "description": "Masonry paint 10 L",
     "quantity": "6",
-    "unit_price": "57.10"
+    "unit_price": "57.10",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "10",
-    "unit_price": "41.79"
+    "unit_price": "41.79",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "6",
-    "unit_price": "35.25"
+    "unit_price": "35.25",
+    "service": false
    },
    {
     "description": "Matt emulsion 10 L, chalk white",
     "quantity": "5",
-    "unit_price": "68.50"
+    "unit_price": "68.50",
+    "service": false
    },
    {
     "description": "Roller set, 9 inch",
     "quantity": "7",
-    "unit_price": "12.55"
+    "unit_price": "12.55",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "6",
-    "unit_price": "46.30"
+    "unit_price": "46.30",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "12",
-    "unit_price": "66.10"
+    "unit_price": "66.10",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "11",
-    "unit_price": "46.61"
+    "unit_price": "46.61",
+    "service": false
    },
    {
     "description": "Masking film, 20 m",
     "quantity": "3",
-    "unit_price": "5.00"
+    "unit_price": "5.00",
+    "service": false
    },
    {
     "description": "Roller set, 9 inch",
     "quantity": "14",
-    "unit_price": "12.30"
+    "unit_price": "12.30",
+    "service": false
    },
    {
     "description": "Draught sealant, energy saving",
     "quantity": "16",
-    "unit_price": "10.65"
+    "unit_price": "10.65",
+    "service": false
    },
    {
     "description": "Draught sealant, energy saving",
     "quantity": "33",
-    "unit_price": "11.50"
+    "unit_price": "11.50",
+    "service": false
    },
    {
     "description": "Masonry paint 10 L",
     "quantity": "1",
-    "unit_price": "64.30"
+    "unit_price": "64.30",
+    "service": false
    },
    {
     "description": "Masking film, 20 m",
     "quantity": "20",
-    "unit_price": "7.80"
+    "unit_price": "7.80",
+    "service": false
    },
    {
     "description": "Roller set, 9 inch",
     "quantity": "21",
-    "unit_price": "10.05"
+    "unit_price": "10.05",
+    "service": false
    }
   ]
  },
@@ -176,27 +209,31 @@
   "number": "PO-40436",
   "vendor_id": "V11",
   "currency": "EUR",
-  "net_total": "1808.20",
+  "net_total": "1758.16",
   "lines": [
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "4",
-    "unit_price": "125.15"
+    "unit_price": "112.64",
+    "service": false
    },
    {
     "description": "Mantelleitung NYM-J 3x1,5, Ring",
     "quantity": "11",
-    "unit_price": "66.45"
+    "unit_price": "66.45",
+    "service": false
    },
    {
     "description": "Fachbuch Elektroinstallation",
     "quantity": "12",
-    "unit_price": "38.05"
+    "unit_price": "38.05",
+    "service": false
    },
    {
     "description": "Unterputzdose, Packung à 25",
     "quantity": "5",
-    "unit_price": "24.01"
+    "unit_price": "24.01",
+    "service": false
    }
   ]
  },
@@ -209,37 +246,44 @@
    {
     "description": "Desk organiser",
     "quantity": "6",
-    "unit_price": "19.35"
+    "unit_price": "19.35",
+    "service": false
    },
    {
     "description": "Archive box, pack of 20",
     "quantity": "12",
-    "unit_price": "30.90"
+    "unit_price": "30.90",
+    "service": false
    },
    {
     "description": "Whiteboard 120 x 90",
     "quantity": "4",
-    "unit_price": "119.44"
+    "unit_price": "119.44",
+    "service": false
    },
    {
     "description": "Toner cartridge, black",
     "quantity": "8",
-    "unit_price": "75.38"
+    "unit_price": "75.38",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "3",
-    "unit_price": "172.50"
+    "unit_price": "172.50",
+    "service": false
    },
    {
     "description": "Desk organiser",
     "quantity": "10",
-    "unit_price": "17.75"
+    "unit_price": "17.75",
+    "service": false
    },
    {
     "description": "Desk organiser",
     "quantity": "26",
-    "unit_price": "14.45"
+    "unit_price": "14.45",
+    "service": false
    }
   ]
  },
@@ -252,42 +296,50 @@
    {
     "description": "Rivet gun, professional",
     "quantity": "2",
-    "unit_price": "89.48"
+    "unit_price": "89.48",
+    "service": false
    },
    {
     "description": "Steel bracket 90 deg",
     "quantity": "26",
-    "unit_price": "2.95"
+    "unit_price": "2.95",
+    "service": false
    },
    {
     "description": "Rivet gun, professional",
     "quantity": "2",
-    "unit_price": "108.25"
+    "unit_price": "108.25",
+    "service": false
    },
    {
     "description": "Wall anchor, nylon, bag of 50",
     "quantity": "21",
-    "unit_price": "7.45"
+    "unit_price": "7.45",
+    "service": false
    },
    {
     "description": "Rivet gun, professional",
     "quantity": "3",
-    "unit_price": "119.95"
+    "unit_price": "119.95",
+    "service": false
    },
    {
     "description": "Wood screw 5 x 60, box of 200",
     "quantity": "7",
-    "unit_price": "15.35"
+    "unit_price": "15.35",
+    "service": false
    },
    {
     "description": "Wall anchor, nylon, bag of 50",
     "quantity": "31",
-    "unit_price": "6.99"
+    "unit_price": "6.99",
+    "service": false
    },
    {
     "description": "Threaded rod M10, 1 m",
     "quantity": "19",
-    "unit_price": "3.70"
+    "unit_price": "3.70",
+    "service": false
    }
   ]
  },
@@ -300,22 +352,26 @@
    {
     "description": "Hex bolt M8 x 40, box of 100",
     "quantity": "24",
-    "unit_price": "14.20"
+    "unit_price": "14.20",
+    "service": false
    },
    {
     "description": "Threaded rod M10, 1 m",
     "quantity": "2",
-    "unit_price": "5.01"
+    "unit_price": "5.01",
+    "service": false
    },
    {
     "description": "Threaded rod M10, 1 m",
     "quantity": "37",
-    "unit_price": "2.70"
+    "unit_price": "2.70",
+    "service": false
    },
    {
     "description": "Threaded rod M10, 1 m",
     "quantity": "23",
-    "unit_price": "2.37"
+    "unit_price": "2.37",
+    "service": false
    }
   ]
  },
@@ -328,42 +384,50 @@
    {
     "description": "Schraubensatz groß",
     "quantity": "2",
-    "unit_price": "39.45"
+    "unit_price": "39.45",
+    "service": false
    },
    {
     "description": "Geländerpfosten Edelstahl",
     "quantity": "1",
-    "unit_price": "151.71"
+    "unit_price": "151.71",
+    "service": false
    },
    {
     "description": "Lochblech 2 mm",
     "quantity": "8",
-    "unit_price": "65.47"
+    "unit_price": "65.47",
+    "service": false
    },
    {
     "description": "Träger HEA 120, Zuschnitt",
     "quantity": "2",
-    "unit_price": "230.95"
+    "unit_price": "230.95",
+    "service": false
    },
    {
     "description": "Montagearbeiten, Stunde",
     "quantity": "6",
-    "unit_price": "72.55"
+    "unit_price": "72.55",
+    "service": true
    },
    {
     "description": "Träger HEA 120, Zuschnitt",
     "quantity": "2",
-    "unit_price": "241.88"
+    "unit_price": "241.88",
+    "service": false
    },
    {
     "description": "Träger HEA 120, Zuschnitt",
     "quantity": "3",
-    "unit_price": "208.71"
+    "unit_price": "208.71",
+    "service": false
    },
    {
     "description": "Kantprofil 3 m, pulverbeschichtet",
     "quantity": "6",
-    "unit_price": "47.35"
+    "unit_price": "47.35",
+    "service": false
    }
   ]
  },
@@ -376,37 +440,44 @@
    {
     "description": "Basin mixer, chrome",
     "quantity": "3",
-    "unit_price": "149.75"
+    "unit_price": "149.75",
+    "service": false
    },
    {
     "description": "Sealant tape, box of 10",
     "quantity": "5",
-    "unit_price": "13.05"
+    "unit_price": "13.05",
+    "service": false
    },
    {
     "description": "Pressure valve, brass",
     "quantity": "12",
-    "unit_price": "64.45"
+    "unit_price": "64.45",
+    "service": false
    },
    {
     "description": "Copper pipe 15 mm, 3 m",
     "quantity": "7",
-    "unit_price": "21.70"
+    "unit_price": "21.70",
+    "service": false
    },
    {
     "description": "Basin mixer, chrome",
     "quantity": "1",
-    "unit_price": "91.35"
+    "unit_price": "91.35",
+    "service": false
    },
    {
     "description": "Flexible hose, braided",
     "quantity": "7",
-    "unit_price": "8.60"
+    "unit_price": "8.60",
+    "service": false
    },
    {
     "description": "Pressure valve, brass",
     "quantity": "10",
-    "unit_price": "59.05"
+    "unit_price": "59.05",
+    "service": false
    }
   ]
  },
@@ -419,17 +490,20 @@
    {
     "description": "Pipe insulation, 2 m",
     "quantity": "20",
-    "unit_price": "5.90"
+    "unit_price": "5.90",
+    "service": false
    },
    {
     "description": "Pressure valve, brass",
     "quantity": "11",
-    "unit_price": "38.45"
+    "unit_price": "38.45",
+    "service": false
    },
    {
     "description": "Basin mixer, chrome",
     "quantity": "1",
-    "unit_price": "120.50"
+    "unit_price": "120.50",
+    "service": false
    }
   ]
  },
@@ -442,32 +516,38 @@
    {
     "description": "Draught sealant, energy saving",
     "quantity": "1",
-    "unit_price": "12.35"
+    "unit_price": "12.35",
+    "service": false
    },
    {
     "description": "Roller set, 9 inch",
     "quantity": "40",
-    "unit_price": "8.76"
+    "unit_price": "8.76",
+    "service": false
    },
    {
     "description": "Draught sealant, energy saving",
     "quantity": "13",
-    "unit_price": "6.80"
+    "unit_price": "6.80",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "9",
-    "unit_price": "47.25"
+    "unit_price": "47.25",
+    "service": false
    },
    {
     "description": "Matt emulsion 10 L, chalk white",
     "quantity": "6",
-    "unit_price": "62.05"
+    "unit_price": "62.05",
+    "service": false
    },
    {
     "description": "Roller set, 9 inch",
     "quantity": "21",
-    "unit_price": "12.35"
+    "unit_price": "12.35",
+    "service": false
    }
   ]
  },
@@ -480,27 +560,32 @@
    {
     "description": "Copy paper, case of 10 reams",
     "quantity": "6",
-    "unit_price": "54.00"
+    "unit_price": "54.00",
+    "service": false
    },
    {
     "description": "Copy paper, case of 10 reams",
     "quantity": "9",
-    "unit_price": "49.60"
+    "unit_price": "49.60",
+    "service": false
    },
    {
     "description": "Whiteboard 120 x 90",
     "quantity": "4",
-    "unit_price": "124.00"
+    "unit_price": "124.00",
+    "service": false
    },
    {
     "description": "Copy paper, case of 10 reams",
     "quantity": "12",
-    "unit_price": "42.80"
+    "unit_price": "42.80",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "1",
-    "unit_price": "288.10"
+    "unit_price": "288.10",
+    "service": false
    }
   ]
  },
@@ -513,32 +598,39 @@
    {
     "description": "Threaded rod M10, 1 m",
     "quantity": "20",
-    "unit_price": "3.30"
+    "unit_price": "3.30",
+    "service": false,
+    "billed": "10"
    },
    {
     "description": "Concealed hinge, soft close",
     "quantity": "32",
-    "unit_price": "5.50"
+    "unit_price": "5.50",
+    "service": false
    },
    {
     "description": "Wood screw 5 x 60, box of 200",
     "quantity": "40",
-    "unit_price": "9.70"
+    "unit_price": "9.70",
+    "service": false
    },
    {
     "description": "Steel bracket 90 deg",
     "quantity": "23",
-    "unit_price": "2.55"
+    "unit_price": "2.55",
+    "service": false
    },
    {
     "description": "Wall anchor, nylon, bag of 50",
     "quantity": "11",
-    "unit_price": "8.75"
+    "unit_price": "8.75",
+    "service": false
    },
    {
     "description": "Washer M8, bag of 250",
     "quantity": "40",
-    "unit_price": "7.97"
+    "unit_price": "7.97",
+    "service": false
    }
   ]
  },
@@ -551,47 +643,56 @@
    {
     "description": "Fachbuch Elektroinstallation",
     "quantity": "12",
-    "unit_price": "51.49"
+    "unit_price": "51.49",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "1",
-    "unit_price": "65.06"
+    "unit_price": "65.06",
+    "service": false
    },
    {
     "description": "Steckdose, weiß",
     "quantity": "24",
-    "unit_price": "5.45"
+    "unit_price": "5.45",
+    "service": false
    },
    {
     "description": "Unterputzdose, Packung à 25",
     "quantity": "2",
-    "unit_price": "22.70"
+    "unit_price": "22.70",
+    "service": false
    },
    {
     "description": "Steckdose, weiß",
     "quantity": "31",
-    "unit_price": "7.76"
+    "unit_price": "7.76",
+    "service": false
    },
    {
     "description": "Steckdose, weiß",
     "quantity": "14",
-    "unit_price": "8.60"
+    "unit_price": "8.60",
+    "service": false
    },
    {
     "description": "Prüfprotokoll nach Vorlage",
     "quantity": "3",
-    "unit_price": "54.90"
+    "unit_price": "54.90",
+    "service": true
    },
    {
     "description": "Unterputzdose, Packung à 25",
     "quantity": "11",
-    "unit_price": "24.31"
+    "unit_price": "24.31",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "10",
-    "unit_price": "66.10"
+    "unit_price": "66.10",
+    "service": false
    }
   ]
  },
@@ -604,42 +705,50 @@
    {
     "description": "Flexible hose, braided",
     "quantity": "30",
-    "unit_price": "12.15"
+    "unit_price": "12.15",
+    "service": false
    },
    {
     "description": "Pressure valve, brass",
     "quantity": "1",
-    "unit_price": "52.30"
+    "unit_price": "52.30",
+    "service": false
    },
    {
     "description": "Basin mixer, chrome",
     "quantity": "1",
-    "unit_price": "129.75"
+    "unit_price": "129.75",
+    "service": false
    },
    {
     "description": "Basin mixer, chrome",
     "quantity": "2",
-    "unit_price": "138.66"
+    "unit_price": "138.66",
+    "service": false
    },
    {
     "description": "Pressure valve, brass",
     "quantity": "2",
-    "unit_price": "40.97"
+    "unit_price": "40.97",
+    "service": false
    },
    {
     "description": "Rain shower head, 250 mm",
     "quantity": "2",
-    "unit_price": "121.07"
+    "unit_price": "121.07",
+    "service": false
    },
    {
     "description": "Copper pipe 15 mm, 3 m",
     "quantity": "11",
-    "unit_price": "25.45"
+    "unit_price": "25.45",
+    "service": false
    },
    {
     "description": "Basin mixer, chrome",
     "quantity": "3",
-    "unit_price": "107.44"
+    "unit_price": "107.44",
+    "service": false
    }
   ]
  },
@@ -647,52 +756,61 @@
   "number": "PO-41488",
   "vendor_id": "V06",
   "currency": "GBP",
-  "net_total": "8133.63",
+  "net_total": "7707.14",
   "lines": [
    {
     "description": "Wool upholstery cloth, per m",
     "quantity": "8",
-    "unit_price": "85.20"
+    "unit_price": "76.68",
+    "service": false
    },
    {
     "description": "Velvet, bottle green, per m",
     "quantity": "17",
-    "unit_price": "57.60"
+    "unit_price": "57.60",
+    "service": false
    },
    {
     "description": "Linen drapery fabric, per m",
     "quantity": "6.5",
-    "unit_price": "32.45"
+    "unit_price": "32.45",
+    "service": false
    },
    {
     "description": "Wool upholstery cloth, per m",
     "quantity": "55",
-    "unit_price": "38.61"
+    "unit_price": "34.75",
+    "service": false
    },
    {
     "description": "Wool upholstery cloth, per m",
     "quantity": "17",
-    "unit_price": "85.90"
+    "unit_price": "77.31",
+    "service": false
    },
    {
     "description": "Curtain heading tape, roll",
     "quantity": "10",
-    "unit_price": "17.55"
+    "unit_price": "17.55",
+    "service": false
    },
    {
     "description": "Blackout lining, per m",
     "quantity": "29",
-    "unit_price": "11.80"
+    "unit_price": "11.80",
+    "service": false
    },
    {
     "description": "Fabric cutting service",
     "quantity": "40",
-    "unit_price": "13.40"
+    "unit_price": "13.40",
+    "service": true
    },
    {
     "description": "Linen drapery fabric, per m",
     "quantity": "39",
-    "unit_price": "41.65"
+    "unit_price": "41.65",
+    "service": false
    }
   ]
  },
@@ -705,12 +823,14 @@
    {
     "description": "Washer M8, bag of 250",
     "quantity": "18",
-    "unit_price": "6.36"
+    "unit_price": "6.36",
+    "service": false
    },
    {
     "description": "Concealed hinge, soft close",
     "quantity": "8",
-    "unit_price": "4.75"
+    "unit_price": "4.75",
+    "service": false
    }
   ]
  },
@@ -723,12 +843,14 @@
    {
     "description": "Storage add-on, 1 TB",
     "quantity": "5",
-    "unit_price": "33.45"
+    "unit_price": "33.45",
+    "service": true
    },
    {
     "description": "Onboarding session, remote",
     "quantity": "2",
-    "unit_price": "203.85"
+    "unit_price": "203.85",
+    "service": true
    }
   ]
  },
@@ -741,32 +863,38 @@
    {
     "description": "Label printer tape",
     "quantity": "24",
-    "unit_price": "12.78"
+    "unit_price": "12.78",
+    "service": false
    },
    {
     "description": "Desk organiser",
     "quantity": "4",
-    "unit_price": "24.48"
+    "unit_price": "24.48",
+    "service": false
    },
    {
     "description": "Whiteboard 120 x 90",
     "quantity": "4",
-    "unit_price": "113.80"
+    "unit_price": "113.80",
+    "service": false
    },
    {
     "description": "Toner cartridge, black",
     "quantity": "6",
-    "unit_price": "79.20"
+    "unit_price": "79.20",
+    "service": false
    },
    {
     "description": "Desk organiser",
     "quantity": "5",
-    "unit_price": "23.70"
+    "unit_price": "23.70",
+    "service": false
    },
    {
     "description": "Archive box, pack of 20",
     "quantity": "1",
-    "unit_price": "32.26"
+    "unit_price": "32.26",
+    "service": false
    }
   ]
  },
@@ -779,37 +907,44 @@
    {
     "description": "Türbeschlag, gebürstet",
     "quantity": "10",
-    "unit_price": "82.30"
+    "unit_price": "82.30",
+    "service": false
    },
    {
     "description": "Montagearbeiten, Stunde",
     "quantity": "22",
-    "unit_price": "67.59"
+    "unit_price": "67.59",
+    "service": true
    },
    {
     "description": "Geländerpfosten Edelstahl",
     "quantity": "1",
-    "unit_price": "101.85"
+    "unit_price": "101.85",
+    "service": false
    },
    {
     "description": "Stahlwinkel, verzinkt",
     "quantity": "36",
-    "unit_price": "14.90"
+    "unit_price": "14.90",
+    "service": false
    },
    {
     "description": "Montagearbeiten, Stunde",
     "quantity": "3.5",
-    "unit_price": "65.30"
+    "unit_price": "65.30",
+    "service": true
    },
    {
     "description": "Stahlwinkel, verzinkt",
     "quantity": "12",
-    "unit_price": "19.25"
+    "unit_price": "19.25",
+    "service": false
    },
    {
     "description": "Stahlwinkel, verzinkt",
     "quantity": "6",
-    "unit_price": "17.20"
+    "unit_price": "17.20",
+    "service": false
    }
   ]
  },
@@ -822,12 +957,14 @@
    {
     "description": "Shower screen hardware kit",
     "quantity": "2",
-    "unit_price": "109.45"
+    "unit_price": "109.45",
+    "service": false
    },
    {
     "description": "Tempered panel 10 mm, cut to size",
     "quantity": "3",
-    "unit_price": "349.75"
+    "unit_price": "349.75",
+    "service": false
    }
   ]
  },
@@ -840,187 +977,224 @@
    {
     "description": "Task chair, mesh back",
     "quantity": "2",
-    "unit_price": "249.40"
+    "unit_price": "249.40",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "2",
-    "unit_price": "202.46"
+    "unit_price": "202.46",
+    "service": false
    },
    {
     "description": "Whiteboard 120 x 90",
     "quantity": "4",
-    "unit_price": "131.08"
+    "unit_price": "131.08",
+    "service": false
    },
    {
     "description": "Archive box, pack of 20",
     "quantity": "9",
-    "unit_price": "30.80"
+    "unit_price": "30.80",
+    "service": false
    },
    {
     "description": "Copy paper, case of 10 reams",
     "quantity": "3",
-    "unit_price": "47.95"
+    "unit_price": "47.95",
+    "service": false
    },
    {
     "description": "Standing desk frame",
     "quantity": "1",
-    "unit_price": "355.25"
+    "unit_price": "355.25",
+    "service": false
    },
    {
     "description": "Toner cartridge, black",
     "quantity": "1",
-    "unit_price": "99.50"
+    "unit_price": "99.50",
+    "service": false
    },
    {
     "description": "Toner cartridge, black",
     "quantity": "8",
-    "unit_price": "64.42"
+    "unit_price": "64.42",
+    "service": false
    },
    {
     "description": "Copy paper, case of 10 reams",
     "quantity": "9",
-    "unit_price": "46.18"
+    "unit_price": "46.18",
+    "service": false
    },
    {
     "description": "Archive box, pack of 20",
     "quantity": "3",
-    "unit_price": "34.30"
+    "unit_price": "34.30",
+    "service": false
    },
    {
     "description": "Label printer tape",
     "quantity": "33",
-    "unit_price": "9.14"
+    "unit_price": "9.14",
+    "service": false
    },
    {
     "description": "Toner cartridge, black",
     "quantity": "1",
-    "unit_price": "103.35"
+    "unit_price": "103.35",
+    "service": false
    },
    {
     "description": "Desk organiser",
     "quantity": "39",
-    "unit_price": "14.51"
+    "unit_price": "14.51",
+    "service": false
    },
    {
     "description": "Archive box, pack of 20",
     "quantity": "10",
-    "unit_price": "28.20"
+    "unit_price": "28.20",
+    "service": false
    },
    {
     "description": "Standing desk frame",
     "quantity": "3",
-    "unit_price": "379.39"
+    "unit_price": "379.39",
+    "service": false
    },
    {
     "description": "Archive box, pack of 20",
     "quantity": "7",
-    "unit_price": "30.57"
+    "unit_price": "30.57",
+    "service": false
    },
    {
     "description": "Copy paper, case of 10 reams",
     "quantity": "11",
-    "unit_price": "57.20"
+    "unit_price": "57.20",
+    "service": false
    },
    {
     "description": "Desk organiser",
     "quantity": "6",
-    "unit_price": "17.80"
+    "unit_price": "17.80",
+    "service": false
    },
    {
     "description": "Toner cartridge, black",
     "quantity": "3",
-    "unit_price": "101.38"
+    "unit_price": "101.38",
+    "service": false
    },
    {
     "description": "Label printer tape",
     "quantity": "9",
-    "unit_price": "14.80"
+    "unit_price": "14.80",
+    "service": false
    },
    {
     "description": "Copy paper, case of 10 reams",
     "quantity": "1",
-    "unit_price": "41.35"
+    "unit_price": "41.35",
+    "service": false
    },
    {
     "description": "Archive box, pack of 20",
     "quantity": "6",
-    "unit_price": "27.47"
+    "unit_price": "27.47",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "3",
-    "unit_price": "200.60"
+    "unit_price": "200.60",
+    "service": false
    },
    {
     "description": "Desk organiser",
     "quantity": "32",
-    "unit_price": "13.43"
+    "unit_price": "13.43",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "1",
-    "unit_price": "277.24"
+    "unit_price": "277.24",
+    "service": false
    },
    {
     "description": "Label printer tape",
     "quantity": "10",
-    "unit_price": "9.10"
+    "unit_price": "9.10",
+    "service": false
    },
    {
     "description": "Archive box, pack of 20",
     "quantity": "4",
-    "unit_price": "37.30"
+    "unit_price": "37.30",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "4",
-    "unit_price": "219.79"
+    "unit_price": "219.79",
+    "service": false
    },
    {
     "description": "Desk organiser",
     "quantity": "9",
-    "unit_price": "19.56"
+    "unit_price": "19.56",
+    "service": false
    },
    {
     "description": "Whiteboard 120 x 90",
     "quantity": "3",
-    "unit_price": "94.37"
+    "unit_price": "94.37",
+    "service": false
    },
    {
     "description": "Archive box, pack of 20",
     "quantity": "3",
-    "unit_price": "36.20"
+    "unit_price": "36.20",
+    "service": false
    },
    {
     "description": "Copy paper, case of 10 reams",
     "quantity": "1",
-    "unit_price": "42.65"
+    "unit_price": "42.65",
+    "service": false
    },
    {
     "description": "Archive box, pack of 20",
     "quantity": "7",
-    "unit_price": "41.40"
+    "unit_price": "41.40",
+    "service": false
    },
    {
     "description": "Standing desk frame",
     "quantity": "1",
-    "unit_price": "308.45"
+    "unit_price": "308.45",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "3",
-    "unit_price": "138.02"
+    "unit_price": "138.02",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "3",
-    "unit_price": "260.65"
+    "unit_price": "260.65",
+    "service": false
    },
    {
     "description": "Copy paper, case of 10 reams",
     "quantity": "11",
-    "unit_price": "56.20"
+    "unit_price": "56.20",
+    "service": false
    }
   ]
  },
@@ -1033,22 +1207,26 @@
    {
     "description": "MDF panel, moisture resistant",
     "quantity": "3",
-    "unit_price": "44.38"
+    "unit_price": "44.38",
+    "service": false
    },
    {
     "description": "Cedar cladding, per sq ft",
     "quantity": "19.5",
-    "unit_price": "10.12"
+    "unit_price": "10.12",
+    "service": false
    },
    {
     "description": "Walnut veneer sheet",
     "quantity": "8",
-    "unit_price": "65.85"
+    "unit_price": "65.85",
+    "service": false
    },
    {
     "description": "Ash handrail section",
     "quantity": "2",
-    "unit_price": "72.90"
+    "unit_price": "72.90",
+    "service": false
    }
   ]
  },
@@ -1061,32 +1239,38 @@
    {
     "description": "Toner cartridge, black",
     "quantity": "4",
-    "unit_price": "71.80"
+    "unit_price": "71.80",
+    "service": false
    },
    {
     "description": "Whiteboard 120 x 90",
     "quantity": "1",
-    "unit_price": "123.65"
+    "unit_price": "123.65",
+    "service": false
    },
    {
     "description": "Standing desk frame",
     "quantity": "1",
-    "unit_price": "379.10"
+    "unit_price": "379.10",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "2",
-    "unit_price": "176.85"
+    "unit_price": "176.85",
+    "service": false
    },
    {
     "description": "Desk organiser",
     "quantity": "10",
-    "unit_price": "23.65"
+    "unit_price": "23.65",
+    "service": false
    },
    {
     "description": "Whiteboard 120 x 90",
     "quantity": "2",
-    "unit_price": "108.25"
+    "unit_price": "108.25",
+    "service": false
    }
   ]
  },
@@ -1099,22 +1283,27 @@
    {
     "description": "Steckdose, weiß",
     "quantity": "40",
-    "unit_price": "5.42"
+    "unit_price": "5.42",
+    "service": false,
+    "billed": "20"
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "1",
-    "unit_price": "91.73"
+    "unit_price": "91.73",
+    "service": false
    },
    {
     "description": "Mantelleitung NYM-J 3x1,5, Ring",
     "quantity": "7",
-    "unit_price": "52.31"
+    "unit_price": "52.31",
+    "service": false
    },
    {
     "description": "Montage vor Ort, Stunde",
     "quantity": "42",
-    "unit_price": "67.82"
+    "unit_price": "67.82",
+    "service": true
    }
   ]
  },
@@ -1127,32 +1316,38 @@
    {
     "description": "Roller set, 9 inch",
     "quantity": "38",
-    "unit_price": "12.43"
+    "unit_price": "12.43",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "5",
-    "unit_price": "73.20"
+    "unit_price": "73.20",
+    "service": false
    },
    {
     "description": "Roller set, 9 inch",
     "quantity": "3",
-    "unit_price": "11.50"
+    "unit_price": "11.50",
+    "service": false
    },
    {
     "description": "Matt emulsion 10 L, chalk white",
     "quantity": "12",
-    "unit_price": "66.87"
+    "unit_price": "66.87",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "9",
-    "unit_price": "53.20"
+    "unit_price": "53.20",
+    "service": false
    },
    {
     "description": "Masking film, 20 m",
     "quantity": "22",
-    "unit_price": "6.80"
+    "unit_price": "6.80",
+    "service": false
    }
   ]
  },
@@ -1165,167 +1360,200 @@
    {
     "description": "Birch plywood 18 mm",
     "quantity": "3",
-    "unit_price": "84.85"
+    "unit_price": "84.85",
+    "service": false
    },
    {
     "description": "Ash handrail section",
     "quantity": "1",
-    "unit_price": "152.20"
+    "unit_price": "152.20",
+    "service": false
    },
    {
     "description": "MDF panel, moisture resistant",
     "quantity": "4",
-    "unit_price": "45.16"
+    "unit_price": "45.16",
+    "service": false
    },
    {
     "description": "White oak board, 8 ft",
     "quantity": "12",
-    "unit_price": "78.71"
+    "unit_price": "78.71",
+    "service": false
    },
    {
     "description": "Ash handrail section",
     "quantity": "1",
-    "unit_price": "103.60"
+    "unit_price": "103.60",
+    "service": false
    },
    {
     "description": "Ash handrail section",
     "quantity": "12",
-    "unit_price": "62.67"
+    "unit_price": "62.67",
+    "service": false
    },
    {
     "description": "Walnut veneer sheet",
     "quantity": "4",
-    "unit_price": "101.56"
+    "unit_price": "101.56",
+    "service": false
    },
    {
     "description": "Walnut veneer sheet",
     "quantity": "4",
-    "unit_price": "131.30"
+    "unit_price": "131.30",
+    "service": false
    },
    {
     "description": "Birch plywood 18 mm",
     "quantity": "9",
-    "unit_price": "48.61"
+    "unit_price": "48.61",
+    "service": false
    },
    {
     "description": "Cedar cladding, per sq ft",
     "quantity": "33",
-    "unit_price": "8.86"
+    "unit_price": "8.86",
+    "service": false
    },
    {
     "description": "Walnut veneer sheet",
     "quantity": "2",
-    "unit_price": "72.09"
+    "unit_price": "72.09",
+    "service": false
    },
    {
     "description": "Maple edge banding, 50 m",
     "quantity": "4",
-    "unit_price": "20.51"
+    "unit_price": "20.51",
+    "service": false
    },
    {
     "description": "White oak board, 8 ft",
     "quantity": "2",
-    "unit_price": "79.98"
+    "unit_price": "79.98",
+    "service": false
    },
    {
     "description": "Maple edge banding, 50 m",
     "quantity": "12",
-    "unit_price": "29.00"
+    "unit_price": "29.00",
+    "service": false
    },
    {
     "description": "Pine batten 2x1",
     "quantity": "37",
-    "unit_price": "8.40"
+    "unit_price": "8.40",
+    "service": false
    },
    {
     "description": "White oak board, 8 ft",
     "quantity": "8",
-    "unit_price": "57.80"
+    "unit_price": "57.80",
+    "service": false
    },
    {
     "description": "Pine batten 2x1",
     "quantity": "31",
-    "unit_price": "7.20"
+    "unit_price": "7.20",
+    "service": false
    },
    {
     "description": "Ash handrail section",
     "quantity": "3",
-    "unit_price": "82.45"
+    "unit_price": "82.45",
+    "service": false
    },
    {
     "description": "Pine batten 2x1",
     "quantity": "23",
-    "unit_price": "7.66"
+    "unit_price": "7.66",
+    "service": false
    },
    {
     "description": "Birch plywood 18 mm",
     "quantity": "12",
-    "unit_price": "48.05"
+    "unit_price": "48.05",
+    "service": false
    },
    {
     "description": "Cedar cladding, per sq ft",
     "quantity": "11",
-    "unit_price": "6.10"
+    "unit_price": "6.10",
+    "service": false
    },
    {
     "description": "Ash handrail section",
     "quantity": "2",
-    "unit_price": "76.03"
+    "unit_price": "76.03",
+    "service": false
    },
    {
     "description": "Pine batten 2x1",
     "quantity": "7",
-    "unit_price": "7.95"
+    "unit_price": "7.95",
+    "service": false
    },
    {
     "description": "White oak board, 8 ft",
     "quantity": "4",
-    "unit_price": "68.43"
+    "unit_price": "68.43",
+    "service": false
    },
    {
     "description": "Walnut veneer sheet",
     "quantity": "2",
-    "unit_price": "120.20"
+    "unit_price": "120.20",
+    "service": false
    },
    {
     "description": "Pine batten 2x1",
     "quantity": "32",
-    "unit_price": "7.68"
+    "unit_price": "7.68",
+    "service": false
    },
    {
     "description": "MDF panel, moisture resistant",
     "quantity": "2",
-    "unit_price": "55.61"
+    "unit_price": "55.61",
+    "service": false
    },
    {
     "description": "Walnut veneer sheet",
     "quantity": "7",
-    "unit_price": "57.28"
+    "unit_price": "57.28",
+    "service": false
    },
    {
     "description": "Birch plywood 18 mm",
     "quantity": "5",
-    "unit_price": "60.03"
+    "unit_price": "60.03",
+    "service": false
    },
    {
     "description": "Walnut veneer sheet",
     "quantity": "4",
-    "unit_price": "120.30"
+    "unit_price": "120.30",
+    "service": false
    },
    {
     "description": "Cedar cladding, per sq ft",
     "quantity": "28.5",
-    "unit_price": "5.70"
+    "unit_price": "5.70",
+    "service": false
    },
    {
     "description": "Ash handrail section",
     "quantity": "3",
-    "unit_price": "107.80"
+    "unit_price": "107.80",
+    "service": false
    },
    {
     "description": "MDF panel, moisture resistant",
     "quantity": "8",
-    "unit_price": "59.75"
+    "unit_price": "59.75",
+    "service": false
    }
   ]
  },
@@ -1338,37 +1566,44 @@
    {
     "description": "MDF panel, moisture resistant",
     "quantity": "1",
-    "unit_price": "46.15"
+    "unit_price": "46.15",
+    "service": false
    },
    {
     "description": "MDF panel, moisture resistant",
     "quantity": "11",
-    "unit_price": "53.05"
+    "unit_price": "53.05",
+    "service": false
    },
    {
     "description": "Cedar cladding, per sq ft",
     "quantity": "41",
-    "unit_price": "9.60"
+    "unit_price": "9.60",
+    "service": false
    },
    {
     "description": "MDF panel, moisture resistant",
     "quantity": "6",
-    "unit_price": "47.76"
+    "unit_price": "47.76",
+    "service": false
    },
    {
     "description": "White oak board, 8 ft",
     "quantity": "2",
-    "unit_price": "90.50"
+    "unit_price": "90.50",
+    "service": false
    },
    {
     "description": "Walnut veneer sheet",
     "quantity": "3",
-    "unit_price": "139.10"
+    "unit_price": "139.10",
+    "service": false
    },
    {
     "description": "White oak board, 8 ft",
     "quantity": "1",
-    "unit_price": "38.45"
+    "unit_price": "38.45",
+    "service": false
    }
   ]
  },
@@ -1381,22 +1616,26 @@
    {
     "description": "Rendering credits, block of 500",
     "quantity": "5",
-    "unit_price": "89.75"
+    "unit_price": "89.75",
+    "service": true
    },
    {
     "description": "Storage add-on, 1 TB",
     "quantity": "7",
-    "unit_price": "27.37"
+    "unit_price": "27.37",
+    "service": true
    },
    {
     "description": "Rendering credits, block of 500",
     "quantity": "1",
-    "unit_price": "95.80"
+    "unit_price": "95.80",
+    "service": true
    },
    {
     "description": "Storage add-on, 1 TB",
     "quantity": "2",
-    "unit_price": "28.68"
+    "unit_price": "28.68",
+    "service": true
    }
   ]
  },
@@ -1409,32 +1648,38 @@
    {
     "description": "Fabric cutting service",
     "quantity": "10",
-    "unit_price": "16.45"
+    "unit_price": "16.45",
+    "service": true
    },
    {
     "description": "Wool upholstery cloth, per m",
     "quantity": "15.5",
-    "unit_price": "59.40"
+    "unit_price": "59.40",
+    "service": false
    },
    {
     "description": "Velvet, bottle green, per m",
     "quantity": "2",
-    "unit_price": "40.35"
+    "unit_price": "40.35",
+    "service": false
    },
    {
     "description": "Wool upholstery cloth, per m",
     "quantity": "23",
-    "unit_price": "77.80"
+    "unit_price": "77.80",
+    "service": false
    },
    {
     "description": "Children's fire-safe curtain",
     "quantity": "6",
-    "unit_price": "68.29"
+    "unit_price": "68.29",
+    "service": false
    },
    {
     "description": "Wool upholstery cloth, per m",
     "quantity": "32",
-    "unit_price": "60.61"
+    "unit_price": "60.61",
+    "service": false
    }
   ]
  },
@@ -1447,27 +1692,32 @@
    {
     "description": "Two-person lift",
     "quantity": "9",
-    "unit_price": "71.50"
+    "unit_price": "71.50",
+    "service": true
    },
    {
     "description": "After-hours collection",
     "quantity": "10",
-    "unit_price": "48.11"
+    "unit_price": "48.11",
+    "service": true
    },
    {
     "description": "Pallet transfer to site",
     "quantity": "1",
-    "unit_price": "136.05"
+    "unit_price": "136.05",
+    "service": true
    },
    {
     "description": "Two-person lift",
     "quantity": "11",
-    "unit_price": "87.16"
+    "unit_price": "87.16",
+    "service": true
    },
    {
     "description": "Same-day delivery, zone A",
     "quantity": "5",
-    "unit_price": "33.95"
+    "unit_price": "33.95",
+    "service": true
    }
   ]
  },
@@ -1480,12 +1730,14 @@
    {
     "description": "Toner cartridge, black",
     "quantity": "4",
-    "unit_price": "107.30"
+    "unit_price": "107.30",
+    "service": false
    },
    {
     "description": "Whiteboard 120 x 90",
     "quantity": "4",
-    "unit_price": "116.99"
+    "unit_price": "116.99",
+    "service": false
    }
   ]
  },
@@ -1498,22 +1750,26 @@
    {
     "description": "Schraubensatz groß",
     "quantity": "1",
-    "unit_price": "34.15"
+    "unit_price": "34.15",
+    "service": false
    },
    {
     "description": "Stahlwinkel, verzinkt",
     "quantity": "15",
-    "unit_price": "9.01"
+    "unit_price": "9.01",
+    "service": false
    },
    {
     "description": "Kantprofil 3 m, pulverbeschichtet",
     "quantity": "4",
-    "unit_price": "96.71"
+    "unit_price": "96.71",
+    "service": false
    },
    {
     "description": "Türbeschlag, gebürstet",
     "quantity": "7",
-    "unit_price": "46.90"
+    "unit_price": "46.90",
+    "service": false
    }
   ]
  },
@@ -1526,37 +1782,44 @@
    {
     "description": "Rain shower head, 250 mm",
     "quantity": "2",
-    "unit_price": "164.37"
+    "unit_price": "164.37",
+    "service": false
    },
    {
     "description": "Flexible hose, braided",
     "quantity": "1",
-    "unit_price": "7.80"
+    "unit_price": "7.80",
+    "service": false
    },
    {
     "description": "Flexible hose, braided",
     "quantity": "36",
-    "unit_price": "14.00"
+    "unit_price": "14.00",
+    "service": false
    },
    {
     "description": "Basin mixer, chrome",
     "quantity": "4",
-    "unit_price": "171.20"
+    "unit_price": "171.20",
+    "service": false
    },
    {
     "description": "Copper pipe 15 mm, 3 m",
     "quantity": "5",
-    "unit_price": "26.75"
+    "unit_price": "26.75",
+    "service": false
    },
    {
     "description": "Flexible hose, braided",
     "quantity": "32",
-    "unit_price": "12.15"
+    "unit_price": "12.15",
+    "service": false
    },
    {
     "description": "Pipe insulation, 2 m",
     "quantity": "37",
-    "unit_price": "6.25"
+    "unit_price": "6.25",
+    "service": false
    }
   ]
  },
@@ -1569,42 +1832,50 @@
    {
     "description": "Desk organiser",
     "quantity": "11",
-    "unit_price": "26.05"
+    "unit_price": "26.05",
+    "service": false
    },
    {
     "description": "Archive box, pack of 20",
     "quantity": "2",
-    "unit_price": "38.66"
+    "unit_price": "38.66",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "2",
-    "unit_price": "158.60"
+    "unit_price": "158.60",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "1",
-    "unit_price": "182.45"
+    "unit_price": "182.45",
+    "service": false
    },
    {
     "description": "Label printer tape",
     "quantity": "32",
-    "unit_price": "10.78"
+    "unit_price": "10.78",
+    "service": false
    },
    {
     "description": "Desk organiser",
     "quantity": "9",
-    "unit_price": "22.67"
+    "unit_price": "22.67",
+    "service": false
    },
    {
     "description": "Archive box, pack of 20",
     "quantity": "6",
-    "unit_price": "35.20"
+    "unit_price": "35.20",
+    "service": false
    },
    {
     "description": "Copy paper, case of 10 reams",
     "quantity": "8",
-    "unit_price": "52.05"
+    "unit_price": "52.05",
+    "service": false
    }
   ]
  },
@@ -1617,177 +1888,212 @@
    {
     "description": "Task chair, mesh back",
     "quantity": "3",
-    "unit_price": "204.88"
+    "unit_price": "204.88",
+    "service": false
    },
    {
     "description": "Copy paper, case of 10 reams",
     "quantity": "6",
-    "unit_price": "54.70"
+    "unit_price": "54.70",
+    "service": false
    },
    {
     "description": "Toner cartridge, black",
     "quantity": "3",
-    "unit_price": "97.96"
+    "unit_price": "97.96",
+    "service": false
    },
    {
     "description": "Desk organiser",
     "quantity": "10",
-    "unit_price": "18.15"
+    "unit_price": "18.15",
+    "service": false
    },
    {
     "description": "Whiteboard 120 x 90",
     "quantity": "4",
-    "unit_price": "114.93"
+    "unit_price": "114.93",
+    "service": false
    },
    {
     "description": "Copy paper, case of 10 reams",
     "quantity": "8",
-    "unit_price": "56.30"
+    "unit_price": "56.30",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "1",
-    "unit_price": "184.79"
+    "unit_price": "184.79",
+    "service": false
    },
    {
     "description": "Label printer tape",
     "quantity": "1",
-    "unit_price": "15.61"
+    "unit_price": "15.61",
+    "service": false
    },
    {
     "description": "Standing desk frame",
     "quantity": "4",
-    "unit_price": "252.71"
+    "unit_price": "252.71",
+    "service": false
    },
    {
     "description": "Archive box, pack of 20",
     "quantity": "8",
-    "unit_price": "31.24"
+    "unit_price": "31.24",
+    "service": false
    },
    {
     "description": "Desk organiser",
     "quantity": "10",
-    "unit_price": "20.90"
+    "unit_price": "20.90",
+    "service": false
    },
    {
     "description": "Copy paper, case of 10 reams",
     "quantity": "2",
-    "unit_price": "42.23"
+    "unit_price": "42.23",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "1",
-    "unit_price": "160.00"
+    "unit_price": "160.00",
+    "service": false
    },
    {
     "description": "Whiteboard 120 x 90",
     "quantity": "4",
-    "unit_price": "132.00"
+    "unit_price": "132.00",
+    "service": false
    },
    {
     "description": "Toner cartridge, black",
     "quantity": "3",
-    "unit_price": "65.84"
+    "unit_price": "65.84",
+    "service": false
    },
    {
     "description": "Label printer tape",
     "quantity": "10",
-    "unit_price": "15.67"
+    "unit_price": "15.67",
+    "service": false
    },
    {
     "description": "Whiteboard 120 x 90",
     "quantity": "5",
-    "unit_price": "77.27"
+    "unit_price": "77.27",
+    "service": false
    },
    {
     "description": "Whiteboard 120 x 90",
     "quantity": "4",
-    "unit_price": "112.75"
+    "unit_price": "112.75",
+    "service": false
    },
    {
     "description": "Label printer tape",
     "quantity": "34",
-    "unit_price": "11.95"
+    "unit_price": "11.95",
+    "service": false
    },
    {
     "description": "Copy paper, case of 10 reams",
     "quantity": "12",
-    "unit_price": "56.03"
+    "unit_price": "56.03",
+    "service": false
    },
    {
     "description": "Desk organiser",
     "quantity": "4",
-    "unit_price": "23.05"
+    "unit_price": "23.05",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "4",
-    "unit_price": "149.60"
+    "unit_price": "149.60",
+    "service": false
    },
    {
     "description": "Standing desk frame",
     "quantity": "3",
-    "unit_price": "229.50"
+    "unit_price": "229.50",
+    "service": false
    },
    {
     "description": "Archive box, pack of 20",
     "quantity": "2",
-    "unit_price": "39.00"
+    "unit_price": "39.00",
+    "service": false
    },
    {
     "description": "Standing desk frame",
     "quantity": "3",
-    "unit_price": "364.10"
+    "unit_price": "364.10",
+    "service": false
    },
    {
     "description": "Label printer tape",
     "quantity": "27",
-    "unit_price": "8.91"
+    "unit_price": "8.91",
+    "service": false
    },
    {
     "description": "Toner cartridge, black",
     "quantity": "2",
-    "unit_price": "116.80"
+    "unit_price": "116.80",
+    "service": false
    },
    {
     "description": "Archive box, pack of 20",
     "quantity": "11",
-    "unit_price": "27.50"
+    "unit_price": "27.50",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "1",
-    "unit_price": "266.35"
+    "unit_price": "266.35",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "2",
-    "unit_price": "270.55"
+    "unit_price": "270.55",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "1",
-    "unit_price": "170.50"
+    "unit_price": "170.50",
+    "service": false
    },
    {
     "description": "Desk organiser",
     "quantity": "9",
-    "unit_price": "15.50"
+    "unit_price": "15.50",
+    "service": false
    },
    {
     "description": "Task chair, mesh back",
     "quantity": "3",
-    "unit_price": "175.45"
+    "unit_price": "175.45",
+    "service": false
    },
    {
     "description": "Archive box, pack of 20",
     "quantity": "8",
-    "unit_price": "32.48"
+    "unit_price": "32.48",
+    "service": false
    },
    {
     "description": "Whiteboard 120 x 90",
     "quantity": "4",
-    "unit_price": "95.31"
+    "unit_price": "95.31",
+    "service": false
    }
   ]
  },
@@ -1800,22 +2106,26 @@
    {
     "description": "Floor lamp, tripod",
     "quantity": "4",
-    "unit_price": "165.13"
+    "unit_price": "165.13",
+    "service": false
    },
    {
     "description": "Emergency exit luminaire",
     "quantity": "12",
-    "unit_price": "79.36"
+    "unit_price": "79.36",
+    "service": false
    },
    {
     "description": "Track spotlight, black",
     "quantity": "6",
-    "unit_price": "55.90"
+    "unit_price": "55.90",
+    "service": false
    },
    {
     "description": "Track spotlight, black",
     "quantity": "12",
-    "unit_price": "55.50"
+    "unit_price": "55.50",
+    "service": false
    }
   ]
  },
@@ -1828,42 +2138,50 @@
    {
     "description": "Audit log export add-on",
     "quantity": "5",
-    "unit_price": "32.06"
+    "unit_price": "32.06",
+    "service": true
    },
    {
     "description": "Floor-plan editor, team plan, seat",
     "quantity": "6",
-    "unit_price": "43.55"
+    "unit_price": "43.55",
+    "service": true
    },
    {
     "description": "API access, monthly",
     "quantity": "3",
-    "unit_price": "77.05"
+    "unit_price": "77.05",
+    "service": true
    },
    {
     "description": "Floor-plan editor, team plan, seat",
     "quantity": "11",
-    "unit_price": "48.25"
+    "unit_price": "48.25",
+    "service": true
    },
    {
     "description": "Onboarding session, remote",
     "quantity": "2",
-    "unit_price": "313.18"
+    "unit_price": "313.18",
+    "service": true
    },
    {
     "description": "Storage add-on, 1 TB",
     "quantity": "5",
-    "unit_price": "32.23"
+    "unit_price": "32.23",
+    "service": true
    },
    {
     "description": "Rendering credits, block of 500",
     "quantity": "4",
-    "unit_price": "125.20"
+    "unit_price": "125.20",
+    "service": true
    },
    {
     "description": "Floor-plan editor, team plan, seat",
     "quantity": "10",
-    "unit_price": "48.50"
+    "unit_price": "48.50",
+    "service": true
    }
   ]
  },
@@ -1876,12 +2194,14 @@
    {
     "description": "PVC waste trap",
     "quantity": "35",
-    "unit_price": "12.75"
+    "unit_price": "12.75",
+    "service": false
    },
    {
     "description": "Copper pipe 15 mm, 3 m",
     "quantity": "1",
-    "unit_price": "34.15"
+    "unit_price": "34.15",
+    "service": false
    }
   ]
  },
@@ -1894,47 +2214,56 @@
    {
     "description": "Battery 5.0 Ah",
     "quantity": "2",
-    "unit_price": "97.60"
+    "unit_price": "97.60",
+    "service": false
    },
    {
     "description": "Battery 5.0 Ah",
     "quantity": "7",
-    "unit_price": "84.85"
+    "unit_price": "84.85",
+    "service": false
    },
    {
     "description": "Cordless drill 18 V, body only",
     "quantity": "3",
-    "unit_price": "156.90"
+    "unit_price": "156.90",
+    "service": false
    },
    {
     "description": "Router bit set, 12 piece",
     "quantity": "3",
-    "unit_price": "77.65"
+    "unit_price": "77.65",
+    "service": false
    },
    {
     "description": "Mitre saw blade 216 mm",
     "quantity": "6",
-    "unit_price": "26.03"
+    "unit_price": "26.03",
+    "service": false
    },
    {
     "description": "Clamp, quick release, 600 mm",
     "quantity": "6",
-    "unit_price": "15.97"
+    "unit_price": "15.97",
+    "service": false
    },
    {
     "description": "Battery 5.0 Ah",
     "quantity": "1",
-    "unit_price": "62.65"
+    "unit_price": "62.65",
+    "service": false
    },
    {
     "description": "Cordless drill 18 V, body only",
     "quantity": "3",
-    "unit_price": "108.60"
+    "unit_price": "108.60",
+    "service": false
    },
    {
     "description": "Dust extractor hose, 4 m",
     "quantity": "10",
-    "unit_price": "33.90"
+    "unit_price": "33.90",
+    "service": false
    }
   ]
  },
@@ -1947,22 +2276,26 @@
    {
     "description": "Fachbuch Elektroinstallation",
     "quantity": "12",
-    "unit_price": "40.10"
+    "unit_price": "40.10",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "4",
-    "unit_price": "111.05"
+    "unit_price": "111.05",
+    "service": false
    },
    {
     "description": "Prüfprotokoll nach Vorlage",
     "quantity": "2",
-    "unit_price": "83.11"
+    "unit_price": "83.11",
+    "service": true
    },
    {
     "description": "Prüfprotokoll nach Vorlage",
     "quantity": "9",
-    "unit_price": "47.09"
+    "unit_price": "47.09",
+    "service": true
    }
   ]
  },
@@ -1975,47 +2308,44 @@
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "4",
-    "unit_price": "67.35"
+    "unit_price": "67.35",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "4",
-    "unit_price": "108.70"
-   },
-   {
-    "description": "Unterputzdose, Packung à 25",
-    "quantity": "23",
-    "unit_price": "14.40"
+    "unit_price": "108.70",
+    "service": false
    },
    {
     "description": "Montage vor Ort, Stunde",
     "quantity": "17",
-    "unit_price": "63.49"
+    "unit_price": "63.49",
+    "service": true
    },
    {
     "description": "Montage vor Ort, Stunde",
     "quantity": "37",
-    "unit_price": "66.85"
+    "unit_price": "66.85",
+    "service": true
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "2",
-    "unit_price": "68.55"
+    "unit_price": "68.55",
+    "service": false
    },
    {
     "description": "Steckdose, weiß",
     "quantity": "30",
-    "unit_price": "9.78"
+    "unit_price": "9.78",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "1",
-    "unit_price": "80.15"
-   },
-   {
-    "description": "Unterputzdose, Packung à 25",
-    "quantity": "12",
-    "unit_price": "15.33"
+    "unit_price": "80.15",
+    "service": false
    }
   ]
  },
@@ -2026,24 +2356,16 @@
   "net_total": "1234.47",
   "lines": [
    {
-    "description": "Unterputzdose, Packung à 25",
-    "quantity": "35",
-    "unit_price": "14.70"
-   },
-   {
     "description": "Fachbuch Elektroinstallation",
     "quantity": "1",
-    "unit_price": "50.35"
+    "unit_price": "50.35",
+    "service": false
    },
    {
     "description": "Leitungsschutzschalter B16",
     "quantity": "32",
-    "unit_price": "13.86"
-   },
-   {
-    "description": "Unterputzdose, Packung à 25",
-    "quantity": "19",
-    "unit_price": "11.90"
+    "unit_price": "13.86",
+    "service": false
    }
   ]
  },
@@ -2056,47 +2378,56 @@
    {
     "description": "Maple edge banding, 50 m",
     "quantity": "6",
-    "unit_price": "25.65"
+    "unit_price": "25.65",
+    "service": false
    },
    {
     "description": "Maple edge banding, 50 m",
     "quantity": "2",
-    "unit_price": "23.07"
+    "unit_price": "23.07",
+    "service": false
    },
    {
     "description": "Walnut veneer sheet",
     "quantity": "4",
-    "unit_price": "119.63"
+    "unit_price": "119.63",
+    "service": false
    },
    {
     "description": "Birch plywood 18 mm",
     "quantity": "11",
-    "unit_price": "82.47"
+    "unit_price": "82.47",
+    "service": false
    },
    {
     "description": "Maple edge banding, 50 m",
     "quantity": "8",
-    "unit_price": "25.45"
+    "unit_price": "25.45",
+    "service": false
    },
    {
     "description": "MDF panel, moisture resistant",
     "quantity": "7",
-    "unit_price": "38.58"
+    "unit_price": "38.58",
+    "service": false
    },
    {
     "description": "MDF panel, moisture resistant",
     "quantity": "7",
-    "unit_price": "53.28"
+    "unit_price": "53.28",
+    "service": false
    },
    {
     "description": "Pine batten 2x1",
     "quantity": "16",
-    "unit_price": "5.32"
+    "unit_price": "5.32",
+    "service": false
    },
    {
     "description": "Maple edge banding, 50 m",
     "quantity": "1",
-    "unit_price": "19.95"
+    "unit_price": "19.95",
+    "service": false
    }
   ]
  },
@@ -2109,32 +2440,38 @@
    {
     "description": "Storage add-on, 1 TB",
     "quantity": "4",
-    "unit_price": "23.60"
+    "unit_price": "23.60",
+    "service": true
    },
    {
     "description": "Rendering credits, block of 500",
     "quantity": "1",
-    "unit_price": "143.30"
+    "unit_price": "143.30",
+    "service": true
    },
    {
     "description": "Audit log export add-on",
     "quantity": "8",
-    "unit_price": "37.54"
+    "unit_price": "37.54",
+    "service": true
    },
    {
     "description": "Floor-plan editor, team plan, seat",
     "quantity": "7",
-    "unit_price": "46.05"
+    "unit_price": "46.05",
+    "service": true
    },
    {
     "description": "Audit log export add-on",
     "quantity": "2",
-    "unit_price": "39.35"
+    "unit_price": "39.35",
+    "service": true
    },
    {
     "description": "Rendering credits, block of 500",
     "quantity": "4",
-    "unit_price": "116.45"
+    "unit_price": "116.45",
+    "service": true
    }
   ]
  },
@@ -2147,37 +2484,44 @@
    {
     "description": "Wool upholstery cloth, per m",
     "quantity": "9.5",
-    "unit_price": "49.70"
+    "unit_price": "49.70",
+    "service": false
    },
    {
     "description": "Velvet, bottle green, per m",
     "quantity": "59",
-    "unit_price": "57.62"
+    "unit_price": "57.62",
+    "service": false
    },
    {
     "description": "Velvet, bottle green, per m",
     "quantity": "4.5",
-    "unit_price": "56.89"
+    "unit_price": "56.89",
+    "service": false
    },
    {
     "description": "Velvet, bottle green, per m",
     "quantity": "4.5",
-    "unit_price": "62.85"
+    "unit_price": "62.85",
+    "service": false
    },
    {
     "description": "Wool upholstery cloth, per m",
     "quantity": "10.5",
-    "unit_price": "81.90"
+    "unit_price": "81.90",
+    "service": false
    },
    {
     "description": "Wool upholstery cloth, per m",
     "quantity": "18.5",
-    "unit_price": "55.47"
+    "unit_price": "55.47",
+    "service": false
    },
    {
     "description": "Trimming cord, 25 m",
     "quantity": "10",
-    "unit_price": "16.54"
+    "unit_price": "16.54",
+    "service": false
    }
   ]
  },
@@ -2190,47 +2534,56 @@
    {
     "description": "Same-day delivery, zone B",
     "quantity": "3",
-    "unit_price": "28.70"
+    "unit_price": "28.70",
+    "service": true
    },
    {
     "description": "Fragile handling surcharge",
     "quantity": "11",
-    "unit_price": "19.40"
+    "unit_price": "19.40",
+    "service": true
    },
    {
     "description": "Same-day delivery, zone A",
     "quantity": "5",
-    "unit_price": "20.75"
+    "unit_price": "20.75",
+    "service": true
    },
    {
     "description": "Same-day delivery, zone A",
     "quantity": "3",
-    "unit_price": "32.59"
+    "unit_price": "32.59",
+    "service": true
    },
    {
     "description": "Document run, city",
     "quantity": "24",
-    "unit_price": "12.55"
+    "unit_price": "12.55",
+    "service": true
    },
    {
     "description": "Waiting time, per 15 min",
     "quantity": "4",
-    "unit_price": "9.35"
+    "unit_price": "9.35",
+    "service": true
    },
    {
     "description": "After-hours collection",
     "quantity": "1",
-    "unit_price": "49.35"
+    "unit_price": "49.35",
+    "service": true
    },
    {
     "description": "Two-person lift",
     "quantity": "2",
-    "unit_price": "108.45"
+    "unit_price": "108.45",
+    "service": true
    },
    {
     "description": "Same-day delivery, zone B",
     "quantity": "6",
-    "unit_price": "27.23"
+    "unit_price": "27.23",
+    "service": true
    }
   ]
  },
@@ -2243,12 +2596,14 @@
    {
     "description": "Wool upholstery cloth, per m",
     "quantity": "19",
-    "unit_price": "47.35"
+    "unit_price": "47.35",
+    "service": false
    },
    {
     "description": "Velvet, bottle green, per m",
     "quantity": "53",
-    "unit_price": "49.15"
+    "unit_price": "49.15",
+    "service": false
    }
   ]
  },
@@ -2261,42 +2616,50 @@
    {
     "description": "Dust extractor hose, 4 m",
     "quantity": "10",
-    "unit_price": "49.60"
+    "unit_price": "49.60",
+    "service": false
    },
    {
     "description": "Tool hire, day rate",
     "quantity": "11",
-    "unit_price": "36.90"
+    "unit_price": "36.90",
+    "service": true
    },
    {
     "description": "Dust extractor hose, 4 m",
     "quantity": "6",
-    "unit_price": "34.00"
+    "unit_price": "34.00",
+    "service": false
    },
    {
     "description": "Cordless drill 18 V, body only",
     "quantity": "4",
-    "unit_price": "154.65"
+    "unit_price": "154.65",
+    "service": false
    },
    {
     "description": "Cordless drill 18 V, body only",
     "quantity": "4",
-    "unit_price": "120.90"
+    "unit_price": "120.90",
+    "service": false
    },
    {
     "description": "Laser level, green beam",
     "quantity": "4",
-    "unit_price": "264.45"
+    "unit_price": "264.45",
+    "service": false
    },
    {
     "description": "Cordless drill 18 V, body only",
     "quantity": "3",
-    "unit_price": "141.60"
+    "unit_price": "141.60",
+    "service": false
    },
    {
     "description": "Clamp, quick release, 600 mm",
     "quantity": "6",
-    "unit_price": "16.10"
+    "unit_price": "16.10",
+    "service": false
    }
   ]
  },
@@ -2309,47 +2672,56 @@
    {
     "description": "Masonry paint 10 L",
     "quantity": "9",
-    "unit_price": "66.69"
+    "unit_price": "66.69",
+    "service": false
    },
    {
     "description": "Roller set, 9 inch",
     "quantity": "15",
-    "unit_price": "14.20"
+    "unit_price": "14.20",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "7",
-    "unit_price": "41.55"
+    "unit_price": "41.55",
+    "service": false
    },
    {
     "description": "Matt emulsion 10 L, chalk white",
     "quantity": "12",
-    "unit_price": "52.25"
+    "unit_price": "52.25",
+    "service": false
    },
    {
     "description": "Matt emulsion 10 L, chalk white",
     "quantity": "5",
-    "unit_price": "48.70"
+    "unit_price": "48.70",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "3",
-    "unit_price": "46.85"
+    "unit_price": "46.85",
+    "service": false
    },
    {
     "description": "Draught sealant, energy saving",
     "quantity": "28",
-    "unit_price": "7.40"
+    "unit_price": "7.40",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "6",
-    "unit_price": "59.11"
+    "unit_price": "59.11",
+    "service": false
    },
    {
     "description": "Masonry paint 10 L",
     "quantity": "10",
-    "unit_price": "51.40"
+    "unit_price": "51.40",
+    "service": false
    }
   ]
  },
@@ -2362,32 +2734,38 @@
    {
     "description": "Copper pipe 15 mm, 3 m",
     "quantity": "7",
-    "unit_price": "27.06"
+    "unit_price": "27.06",
+    "service": false
    },
    {
     "description": "PVC waste trap",
     "quantity": "9",
-    "unit_price": "7.70"
+    "unit_price": "7.70",
+    "service": false
    },
    {
     "description": "Basin mixer, chrome",
     "quantity": "1",
-    "unit_price": "128.70"
+    "unit_price": "128.70",
+    "service": false
    },
    {
     "description": "Copper pipe 15 mm, 3 m",
     "quantity": "8",
-    "unit_price": "28.75"
+    "unit_price": "28.75",
+    "service": false
    },
    {
     "description": "Basin mixer, chrome",
     "quantity": "4",
-    "unit_price": "129.18"
+    "unit_price": "129.18",
+    "service": false
    },
    {
     "description": "Flexible hose, braided",
     "quantity": "3",
-    "unit_price": "15.55"
+    "unit_price": "15.55",
+    "service": false
    }
   ]
  },
@@ -2400,37 +2778,44 @@
    {
     "description": "Maple edge banding, 50 m",
     "quantity": "2",
-    "unit_price": "21.85"
+    "unit_price": "21.85",
+    "service": false
    },
    {
     "description": "Pine batten 2x1",
     "quantity": "16",
-    "unit_price": "3.15"
+    "unit_price": "3.15",
+    "service": false
    },
    {
     "description": "Ash handrail section",
     "quantity": "1",
-    "unit_price": "94.05"
+    "unit_price": "94.05",
+    "service": false
    },
    {
     "description": "White oak board, 8 ft",
     "quantity": "10",
-    "unit_price": "84.74"
+    "unit_price": "84.74",
+    "service": false
    },
    {
     "description": "Birch plywood 18 mm",
     "quantity": "3",
-    "unit_price": "79.25"
+    "unit_price": "79.25",
+    "service": false
    },
    {
     "description": "White oak board, 8 ft",
     "quantity": "8",
-    "unit_price": "47.00"
+    "unit_price": "47.00",
+    "service": false
    },
    {
     "description": "White oak board, 8 ft",
     "quantity": "1",
-    "unit_price": "90.30"
+    "unit_price": "90.30",
+    "service": false
    }
   ]
  },
@@ -2443,22 +2828,26 @@
    {
     "description": "Cordless drill 18 V, body only",
     "quantity": "3",
-    "unit_price": "132.50"
+    "unit_price": "132.50",
+    "service": false
    },
    {
     "description": "Dust extractor hose, 4 m",
     "quantity": "7",
-    "unit_price": "48.70"
+    "unit_price": "48.70",
+    "service": false
    },
    {
     "description": "Clamp, quick release, 600 mm",
     "quantity": "10",
-    "unit_price": "26.45"
+    "unit_price": "26.45",
+    "service": false
    },
    {
     "description": "Clamp, quick release, 600 mm",
     "quantity": "10",
-    "unit_price": "26.77"
+    "unit_price": "26.77",
+    "service": false
    }
   ]
  },
@@ -2471,17 +2860,20 @@
    {
     "description": "Hex bolt M8 x 40, box of 100",
     "quantity": "1",
-    "unit_price": "12.15"
+    "unit_price": "12.15",
+    "service": false
    },
    {
     "description": "Washer M8, bag of 250",
     "quantity": "13",
-    "unit_price": "9.45"
+    "unit_price": "9.45",
+    "service": false
    },
    {
     "description": "Wood screw 5 x 60, box of 200",
     "quantity": "6",
-    "unit_price": "15.00"
+    "unit_price": "15.00",
+    "service": false
    }
   ]
  },
@@ -2494,17 +2886,20 @@
    {
     "description": "Battery 5.0 Ah",
     "quantity": "2",
-    "unit_price": "101.35"
+    "unit_price": "101.35",
+    "service": false
    },
    {
     "description": "Clamp, quick release, 600 mm",
     "quantity": "15",
-    "unit_price": "14.11"
+    "unit_price": "14.11",
+    "service": false
    },
    {
     "description": "Clamp, quick release, 600 mm",
     "quantity": "7",
-    "unit_price": "17.55"
+    "unit_price": "17.55",
+    "service": false
    }
   ]
  },
@@ -2512,32 +2907,37 @@
   "number": "PO-46626",
   "vendor_id": "V11",
   "currency": "EUR",
-  "net_total": "1965.35",
+  "net_total": "1928.75",
   "lines": [
    {
     "description": "Mantelleitung NYM-J 3x1,5, Ring",
     "quantity": "6",
-    "unit_price": "61.04"
+    "unit_price": "54.94",
+    "service": false
    },
    {
     "description": "Unterputzdose, Packung à 25",
     "quantity": "7",
-    "unit_price": "24.85"
+    "unit_price": "24.85",
+    "service": false
    },
    {
     "description": "Montage vor Ort, Stunde",
     "quantity": "15.5",
-    "unit_price": "74.65"
+    "unit_price": "74.65",
+    "service": true
    },
    {
     "description": "Fachbuch Elektroinstallation",
     "quantity": "2",
-    "unit_price": "30.01"
+    "unit_price": "30.01",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "2",
-    "unit_price": "104.03"
+    "unit_price": "104.03",
+    "service": false
    }
   ]
  },
@@ -2550,42 +2950,50 @@
    {
     "description": "Polishing, stone floor, per sq m",
     "quantity": "15",
-    "unit_price": "10.45"
+    "unit_price": "10.45",
+    "service": true
    },
    {
     "description": "Window cleaning, interior",
     "quantity": "3",
-    "unit_price": "60.05"
+    "unit_price": "60.05",
+    "service": true
    },
    {
     "description": "High-level dusting",
     "quantity": "3",
-    "unit_price": "138.15"
+    "unit_price": "138.15",
+    "service": true
    },
    {
     "description": "Debris removal, per trip",
     "quantity": "2",
-    "unit_price": "136.79"
+    "unit_price": "136.79",
+    "service": true
    },
    {
     "description": "Consumables",
     "quantity": "4",
-    "unit_price": "40.89"
+    "unit_price": "40.89",
+    "service": false
    },
    {
     "description": "High-level dusting",
     "quantity": "2",
-    "unit_price": "156.60"
+    "unit_price": "156.60",
+    "service": true
    },
    {
     "description": "Window cleaning, interior",
     "quantity": "4",
-    "unit_price": "107.25"
+    "unit_price": "107.25",
+    "service": true
    },
    {
     "description": "Consumables",
     "quantity": "6",
-    "unit_price": "42.49"
+    "unit_price": "42.49",
+    "service": false
    }
   ]
  },
@@ -2598,47 +3006,56 @@
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "8",
-    "unit_price": "40.20"
+    "unit_price": "40.20",
+    "service": false
    },
    {
     "description": "Draught sealant, energy saving",
     "quantity": "9",
-    "unit_price": "10.85"
+    "unit_price": "10.85",
+    "service": false
    },
    {
     "description": "Masonry paint 10 L",
     "quantity": "4",
-    "unit_price": "61.25"
+    "unit_price": "61.25",
+    "service": false
    },
    {
     "description": "Primer, water based, 5 L",
     "quantity": "11",
-    "unit_price": "43.62"
+    "unit_price": "43.62",
+    "service": false
    },
    {
     "description": "Masking film, 20 m",
     "quantity": "34",
-    "unit_price": "8.20"
+    "unit_price": "8.20",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "6",
-    "unit_price": "60.60"
+    "unit_price": "60.60",
+    "service": false
    },
    {
     "description": "Primer, water based, 5 L",
     "quantity": "11",
-    "unit_price": "40.80"
+    "unit_price": "40.80",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "4",
-    "unit_price": "47.69"
+    "unit_price": "47.69",
+    "service": false
    },
    {
     "description": "Primer, water based, 5 L",
     "quantity": "10",
-    "unit_price": "35.30"
+    "unit_price": "35.30",
+    "service": false
    }
   ]
  },
@@ -2651,167 +3068,200 @@
    {
     "description": "Mantelleitung NYM-J 3x1,5, Ring",
     "quantity": "10",
-    "unit_price": "69.10"
+    "unit_price": "69.10",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "3",
-    "unit_price": "96.47"
+    "unit_price": "96.47",
+    "service": false
    },
    {
     "description": "Mantelleitung NYM-J 3x1,5, Ring",
     "quantity": "11",
-    "unit_price": "78.62"
+    "unit_price": "78.62",
+    "service": false
    },
    {
     "description": "Fachbuch Elektroinstallation",
     "quantity": "5",
-    "unit_price": "48.00"
+    "unit_price": "48.00",
+    "service": false
    },
    {
     "description": "Unterputzdose, Packung à 25",
     "quantity": "1",
-    "unit_price": "23.80"
+    "unit_price": "23.80",
+    "service": false
    },
    {
     "description": "Leitungsschutzschalter B16",
     "quantity": "23",
-    "unit_price": "13.80"
+    "unit_price": "13.80",
+    "service": false
    },
    {
     "description": "Steckdose, weiß",
     "quantity": "34",
-    "unit_price": "6.86"
+    "unit_price": "6.86",
+    "service": false
    },
    {
     "description": "Prüfprotokoll nach Vorlage",
     "quantity": "10",
-    "unit_price": "74.81"
+    "unit_price": "74.81",
+    "service": true
    },
    {
     "description": "Unterputzdose, Packung à 25",
     "quantity": "1",
-    "unit_price": "15.80"
+    "unit_price": "15.80",
+    "service": false
    },
    {
     "description": "Mantelleitung NYM-J 3x1,5, Ring",
     "quantity": "12",
-    "unit_price": "73.85"
+    "unit_price": "73.85",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "3",
-    "unit_price": "88.90"
+    "unit_price": "88.90",
+    "service": false
    },
    {
     "description": "Mantelleitung NYM-J 3x1,5, Ring",
     "quantity": "10",
-    "unit_price": "82.40"
+    "unit_price": "82.40",
+    "service": false
    },
    {
     "description": "Leitungsschutzschalter B16",
     "quantity": "31",
-    "unit_price": "10.19"
+    "unit_price": "10.19",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "12",
-    "unit_price": "67.64"
+    "unit_price": "67.64",
+    "service": false
    },
    {
     "description": "Mantelleitung NYM-J 3x1,5, Ring",
     "quantity": "8",
-    "unit_price": "52.75"
+    "unit_price": "52.75",
+    "service": false
    },
    {
     "description": "Mantelleitung NYM-J 3x1,5, Ring",
     "quantity": "2",
-    "unit_price": "59.49"
+    "unit_price": "59.49",
+    "service": false
    },
    {
     "description": "Leitungsschutzschalter B16",
     "quantity": "39",
-    "unit_price": "9.28"
+    "unit_price": "9.28",
+    "service": false
    },
    {
     "description": "Prüfprotokoll nach Vorlage",
     "quantity": "2",
-    "unit_price": "52.20"
+    "unit_price": "52.20",
+    "service": true
    },
    {
     "description": "Leitungsschutzschalter B16",
     "quantity": "21",
-    "unit_price": "9.18"
+    "unit_price": "9.18",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "2",
-    "unit_price": "118.60"
+    "unit_price": "118.60",
+    "service": false
    },
    {
     "description": "Steckdose, weiß",
     "quantity": "30",
-    "unit_price": "10.50"
+    "unit_price": "10.50",
+    "service": false
    },
    {
     "description": "Fachbuch Elektroinstallation",
     "quantity": "10",
-    "unit_price": "52.25"
+    "unit_price": "52.25",
+    "service": false
    },
    {
     "description": "Prüfprotokoll nach Vorlage",
     "quantity": "9",
-    "unit_price": "87.50"
+    "unit_price": "87.50",
+    "service": true
    },
    {
     "description": "Fachbuch Elektroinstallation",
     "quantity": "7",
-    "unit_price": "31.60"
+    "unit_price": "31.60",
+    "service": false
    },
    {
     "description": "Mantelleitung NYM-J 3x1,5, Ring",
     "quantity": "7",
-    "unit_price": "55.41"
+    "unit_price": "55.41",
+    "service": false
    },
    {
     "description": "Leitungsschutzschalter B16",
     "quantity": "17",
-    "unit_price": "10.90"
+    "unit_price": "10.90",
+    "service": false
    },
    {
     "description": "Mantelleitung NYM-J 3x1,5, Ring",
     "quantity": "6",
-    "unit_price": "77.73"
+    "unit_price": "77.73",
+    "service": false
    },
    {
     "description": "Leitungsschutzschalter B16",
     "quantity": "23",
-    "unit_price": "6.95"
+    "unit_price": "6.95",
+    "service": false
    },
    {
     "description": "Unterputzdose, Packung à 25",
     "quantity": "11",
-    "unit_price": "19.20"
+    "unit_price": "19.20",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "4",
-    "unit_price": "92.28"
+    "unit_price": "92.28",
+    "service": false
    },
    {
     "description": "Steckdose, weiß",
     "quantity": "6",
-    "unit_price": "5.50"
+    "unit_price": "5.50",
+    "service": false
    },
    {
     "description": "Prüfprotokoll nach Vorlage",
     "quantity": "9",
-    "unit_price": "50.20"
+    "unit_price": "50.20",
+    "service": true
    },
    {
     "description": "Steckdose, weiß",
     "quantity": "20",
-    "unit_price": "6.33"
+    "unit_price": "6.33",
+    "service": false
    }
   ]
  },
@@ -2824,27 +3274,32 @@
    {
     "description": "White oak board, 8 ft",
     "quantity": "4",
-    "unit_price": "71.48"
+    "unit_price": "71.48",
+    "service": false
    },
    {
     "description": "Cedar cladding, per sq ft",
     "quantity": "22.5",
-    "unit_price": "5.80"
+    "unit_price": "5.80",
+    "service": false
    },
    {
     "description": "Walnut veneer sheet",
     "quantity": "2",
-    "unit_price": "60.22"
+    "unit_price": "60.22",
+    "service": false
    },
    {
     "description": "Cedar cladding, per sq ft",
     "quantity": "22",
-    "unit_price": "4.86"
+    "unit_price": "4.86",
+    "service": false
    },
    {
     "description": "Walnut veneer sheet",
     "quantity": "3",
-    "unit_price": "105.20"
+    "unit_price": "105.20",
+    "service": false
    }
   ]
  },
@@ -2857,17 +3312,8 @@
    {
     "description": "Insulating wall lining, roll",
     "quantity": "5",
-    "unit_price": "64.04"
-   },
-   {
-    "description": "Roller set, 9 inch",
-    "quantity": "4",
-    "unit_price": "15.70"
-   },
-   {
-    "description": "Roller set, 9 inch",
-    "quantity": "4",
-    "unit_price": "15.90"
+    "unit_price": "64.04",
+    "service": false
    }
   ]
  },
@@ -2880,182 +3326,218 @@
    {
     "description": "Matt emulsion 10 L, chalk white",
     "quantity": "2",
-    "unit_price": "53.70"
+    "unit_price": "53.70",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "12",
-    "unit_price": "65.44"
+    "unit_price": "65.44",
+    "service": false
    },
    {
     "description": "Masking film, 20 m",
     "quantity": "31",
-    "unit_price": "7.84"
+    "unit_price": "7.84",
+    "service": false
    },
    {
     "description": "Masonry paint 10 L",
     "quantity": "10",
-    "unit_price": "72.70"
+    "unit_price": "72.70",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "3",
-    "unit_price": "56.95"
+    "unit_price": "56.95",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "1",
-    "unit_price": "33.05"
+    "unit_price": "33.05",
+    "service": false
    },
    {
     "description": "Masking film, 20 m",
     "quantity": "35",
-    "unit_price": "4.76"
+    "unit_price": "4.76",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "7",
-    "unit_price": "64.10"
+    "unit_price": "64.10",
+    "service": false
    },
    {
     "description": "Matt emulsion 10 L, chalk white",
     "quantity": "8",
-    "unit_price": "46.40"
+    "unit_price": "46.40",
+    "service": false
    },
    {
     "description": "Primer, water based, 5 L",
     "quantity": "7",
-    "unit_price": "47.80"
+    "unit_price": "47.80",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "2",
-    "unit_price": "38.75"
+    "unit_price": "38.75",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "3",
-    "unit_price": "50.06"
+    "unit_price": "50.06",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "5",
-    "unit_price": "29.25"
+    "unit_price": "29.25",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "6",
-    "unit_price": "40.25"
+    "unit_price": "40.25",
+    "service": false
    },
    {
     "description": "Draught sealant, energy saving",
     "quantity": "29",
-    "unit_price": "8.40"
+    "unit_price": "8.40",
+    "service": false
    },
    {
     "description": "Matt emulsion 10 L, chalk white",
     "quantity": "3",
-    "unit_price": "47.74"
+    "unit_price": "47.74",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "3",
-    "unit_price": "71.52"
+    "unit_price": "71.52",
+    "service": false
    },
    {
     "description": "Masking film, 20 m",
     "quantity": "16",
-    "unit_price": "4.33"
+    "unit_price": "4.33",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "6",
-    "unit_price": "43.31"
+    "unit_price": "43.31",
+    "service": false
    },
    {
     "description": "Masking film, 20 m",
     "quantity": "17",
-    "unit_price": "4.40"
+    "unit_price": "4.40",
+    "service": false
    },
    {
     "description": "Masking film, 20 m",
     "quantity": "30",
-    "unit_price": "6.19"
+    "unit_price": "6.19",
+    "service": false
    },
    {
     "description": "Masking film, 20 m",
     "quantity": "26",
-    "unit_price": "9.55"
+    "unit_price": "9.55",
+    "service": false
    },
    {
     "description": "Draught sealant, energy saving",
     "quantity": "40",
-    "unit_price": "8.80"
+    "unit_price": "8.80",
+    "service": false
    },
    {
     "description": "Roller set, 9 inch",
     "quantity": "10",
-    "unit_price": "13.40"
+    "unit_price": "13.40",
+    "service": false
    },
    {
     "description": "Draught sealant, energy saving",
     "quantity": "8",
-    "unit_price": "7.30"
+    "unit_price": "7.30",
+    "service": false
    },
    {
     "description": "Primer, water based, 5 L",
     "quantity": "8",
-    "unit_price": "52.21"
+    "unit_price": "52.21",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "5",
-    "unit_price": "45.30"
+    "unit_price": "45.30",
+    "service": false
    },
    {
     "description": "Masonry paint 10 L",
     "quantity": "8",
-    "unit_price": "56.65"
+    "unit_price": "56.65",
+    "service": false
    },
    {
     "description": "Primer, water based, 5 L",
     "quantity": "6",
-    "unit_price": "54.15"
+    "unit_price": "54.15",
+    "service": false
    },
    {
     "description": "Roller set, 9 inch",
     "quantity": "4",
-    "unit_price": "12.75"
+    "unit_price": "12.75",
+    "service": false
    },
    {
     "description": "Matt emulsion 10 L, chalk white",
     "quantity": "8",
-    "unit_price": "55.45"
+    "unit_price": "55.45",
+    "service": false
    },
    {
     "description": "Primer, water based, 5 L",
     "quantity": "8",
-    "unit_price": "44.51"
+    "unit_price": "44.51",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "4",
-    "unit_price": "28.45"
+    "unit_price": "28.45",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "3",
-    "unit_price": "51.05"
+    "unit_price": "51.05",
+    "service": false
    },
    {
     "description": "Roller set, 9 inch",
     "quantity": "10",
-    "unit_price": "16.86"
+    "unit_price": "16.86",
+    "service": false
    },
    {
     "description": "Masonry paint 10 L",
     "quantity": "10",
-    "unit_price": "81.97"
+    "unit_price": "81.97",
+    "service": false
    }
   ]
  },
@@ -3068,37 +3550,44 @@
    {
     "description": "Basin mixer, chrome",
     "quantity": "1",
-    "unit_price": "137.32"
+    "unit_price": "137.32",
+    "service": false
    },
    {
     "description": "Basin mixer, chrome",
     "quantity": "4",
-    "unit_price": "172.97"
+    "unit_price": "172.97",
+    "service": false
    },
    {
     "description": "Rain shower head, 250 mm",
     "quantity": "3",
-    "unit_price": "142.95"
+    "unit_price": "142.95",
+    "service": false
    },
    {
     "description": "Basin mixer, chrome",
     "quantity": "3",
-    "unit_price": "163.05"
+    "unit_price": "163.05",
+    "service": false
    },
    {
     "description": "Copper pipe 15 mm, 3 m",
     "quantity": "1",
-    "unit_price": "25.65"
+    "unit_price": "25.65",
+    "service": false
    },
    {
     "description": "Flexible hose, braided",
     "quantity": "33",
-    "unit_price": "13.40"
+    "unit_price": "13.40",
+    "service": false
    },
    {
     "description": "Rain shower head, 250 mm",
     "quantity": "3",
-    "unit_price": "184.84"
+    "unit_price": "184.84",
+    "service": false
    }
   ]
  },
@@ -3111,187 +3600,224 @@
    {
     "description": "Waiting time, per 15 min",
     "quantity": "14",
-    "unit_price": "13.10"
+    "unit_price": "13.10",
+    "service": true
    },
    {
     "description": "Pallet transfer to site",
     "quantity": "2",
-    "unit_price": "95.69"
+    "unit_price": "95.69",
+    "service": true
    },
    {
     "description": "Same-day delivery, zone A",
     "quantity": "3",
-    "unit_price": "29.45"
+    "unit_price": "29.45",
+    "service": true
    },
    {
     "description": "Two-person lift",
     "quantity": "10",
-    "unit_price": "87.70"
+    "unit_price": "87.70",
+    "service": true
    },
    {
     "description": "Waiting time, per 15 min",
     "quantity": "39",
-    "unit_price": "11.52"
+    "unit_price": "11.52",
+    "service": true
    },
    {
     "description": "Same-day delivery, zone A",
     "quantity": "8",
-    "unit_price": "27.69"
+    "unit_price": "27.69",
+    "service": true
    },
    {
     "description": "Same-day delivery, zone A",
     "quantity": "9",
-    "unit_price": "20.75"
+    "unit_price": "20.75",
+    "service": true
    },
    {
     "description": "Same-day delivery, zone B",
     "quantity": "4",
-    "unit_price": "30.10"
+    "unit_price": "30.10",
+    "service": true
    },
    {
     "description": "Two-person lift",
     "quantity": "8",
-    "unit_price": "76.23"
+    "unit_price": "76.23",
+    "service": true
    },
    {
     "description": "Document run, city",
     "quantity": "4",
-    "unit_price": "17.03"
+    "unit_price": "17.03",
+    "service": true
    },
    {
     "description": "Same-day delivery, zone A",
     "quantity": "8",
-    "unit_price": "30.20"
+    "unit_price": "30.20",
+    "service": true
    },
    {
     "description": "Pallet transfer to site",
     "quantity": "4",
-    "unit_price": "171.95"
+    "unit_price": "171.95",
+    "service": true
    },
    {
     "description": "Fragile handling surcharge",
     "quantity": "17",
-    "unit_price": "12.60"
+    "unit_price": "12.60",
+    "service": true
    },
    {
     "description": "Pallet transfer to site",
     "quantity": "3",
-    "unit_price": "135.07"
+    "unit_price": "135.07",
+    "service": true
    },
    {
     "description": "Same-day delivery, zone A",
     "quantity": "3",
-    "unit_price": "19.47"
+    "unit_price": "19.47",
+    "service": true
    },
    {
     "description": "Waiting time, per 15 min",
     "quantity": "16",
-    "unit_price": "10.45"
+    "unit_price": "10.45",
+    "service": true
    },
    {
     "description": "Same-day delivery, zone B",
     "quantity": "10",
-    "unit_price": "26.30"
+    "unit_price": "26.30",
+    "service": true
    },
    {
     "description": "Document run, city",
     "quantity": "3",
-    "unit_price": "17.45"
+    "unit_price": "17.45",
+    "service": true
    },
    {
     "description": "After-hours collection",
     "quantity": "4",
-    "unit_price": "44.80"
+    "unit_price": "44.80",
+    "service": true
    },
    {
     "description": "Fragile handling surcharge",
     "quantity": "10",
-    "unit_price": "12.30"
+    "unit_price": "12.30",
+    "service": true
    },
    {
     "description": "Pallet transfer to site",
     "quantity": "3",
-    "unit_price": "165.45"
+    "unit_price": "165.45",
+    "service": true
    },
    {
     "description": "Two-person lift",
     "quantity": "2",
-    "unit_price": "59.95"
+    "unit_price": "59.95",
+    "service": true
    },
    {
     "description": "Two-person lift",
     "quantity": "2",
-    "unit_price": "64.70"
+    "unit_price": "64.70",
+    "service": true
    },
    {
     "description": "Waiting time, per 15 min",
     "quantity": "9",
-    "unit_price": "12.49"
+    "unit_price": "12.49",
+    "service": true
    },
    {
     "description": "Document run, city",
     "quantity": "8",
-    "unit_price": "18.12"
+    "unit_price": "18.12",
+    "service": true
    },
    {
     "description": "Fragile handling surcharge",
     "quantity": "25",
-    "unit_price": "13.58"
+    "unit_price": "13.58",
+    "service": true
    },
    {
     "description": "After-hours collection",
     "quantity": "5",
-    "unit_price": "56.55"
+    "unit_price": "56.55",
+    "service": true
    },
    {
     "description": "Two-person lift",
     "quantity": "3",
-    "unit_price": "67.10"
+    "unit_price": "67.10",
+    "service": true
    },
    {
     "description": "Two-person lift",
     "quantity": "2",
-    "unit_price": "107.51"
+    "unit_price": "107.51",
+    "service": true
    },
    {
     "description": "Document run, city",
     "quantity": "25",
-    "unit_price": "14.96"
+    "unit_price": "14.96",
+    "service": true
    },
    {
     "description": "After-hours collection",
     "quantity": "5",
-    "unit_price": "47.95"
+    "unit_price": "47.95",
+    "service": true
    },
    {
     "description": "Fragile handling surcharge",
     "quantity": "2",
-    "unit_price": "11.35"
+    "unit_price": "11.35",
+    "service": true
    },
    {
     "description": "Document run, city",
     "quantity": "1",
-    "unit_price": "18.40"
+    "unit_price": "18.40",
+    "service": true
    },
    {
     "description": "Pallet transfer to site",
     "quantity": "1",
-    "unit_price": "97.43"
+    "unit_price": "97.43",
+    "service": true
    },
    {
     "description": "Waiting time, per 15 min",
     "quantity": "1",
-    "unit_price": "14.06"
+    "unit_price": "14.06",
+    "service": true
    },
    {
     "description": "Two-person lift",
     "quantity": "2",
-    "unit_price": "92.69"
+    "unit_price": "92.69",
+    "service": true
    },
    {
     "description": "Pallet transfer to site",
     "quantity": "1",
-    "unit_price": "108.95"
+    "unit_price": "108.95",
+    "service": true
    }
   ]
  },
@@ -3304,137 +3830,164 @@
    {
     "description": "Track spotlight, black",
     "quantity": "3",
-    "unit_price": "62.27"
+    "unit_price": "62.27",
+    "service": false
    },
    {
     "description": "Track spotlight, black",
     "quantity": "11",
-    "unit_price": "74.90"
+    "unit_price": "74.90",
+    "service": false
    },
    {
     "description": "Driver 24 V 100 W",
     "quantity": "8",
-    "unit_price": "33.79"
+    "unit_price": "33.79",
+    "service": false
    },
    {
     "description": "Pendant lamp, brushed brass",
     "quantity": "2",
-    "unit_price": "174.24"
+    "unit_price": "174.24",
+    "service": false
    },
    {
     "description": "Floor lamp, tripod",
     "quantity": "3",
-    "unit_price": "282.26"
+    "unit_price": "282.26",
+    "service": false
    },
    {
     "description": "Floor lamp, tripod",
     "quantity": "2",
-    "unit_price": "262.00"
+    "unit_price": "262.00",
+    "service": false
    },
    {
     "description": "Emergency exit luminaire",
     "quantity": "2",
-    "unit_price": "120.65"
+    "unit_price": "120.65",
+    "service": false
    },
    {
     "description": "LED strip 5 m, warm white",
     "quantity": "11",
-    "unit_price": "45.51"
+    "unit_price": "45.51",
+    "service": false
    },
    {
     "description": "Emergency exit luminaire",
     "quantity": "6",
-    "unit_price": "84.30"
+    "unit_price": "84.30",
+    "service": false
    },
    {
     "description": "Pendant lamp, brushed brass",
     "quantity": "2",
-    "unit_price": "121.89"
+    "unit_price": "121.89",
+    "service": false
    },
    {
     "description": "Emergency exit luminaire",
     "quantity": "2",
-    "unit_price": "73.70"
+    "unit_price": "73.70",
+    "service": false
    },
    {
     "description": "Driver 24 V 100 W",
     "quantity": "5",
-    "unit_price": "41.60"
+    "unit_price": "41.60",
+    "service": false
    },
    {
     "description": "Track spotlight, black",
     "quantity": "4",
-    "unit_price": "59.05"
+    "unit_price": "59.05",
+    "service": false
    },
    {
     "description": "Pendant lamp, brushed brass",
     "quantity": "3",
-    "unit_price": "181.10"
+    "unit_price": "181.10",
+    "service": false
    },
    {
     "description": "Pendant lamp, brushed brass",
     "quantity": "2",
-    "unit_price": "247.90"
+    "unit_price": "247.90",
+    "service": false
    },
    {
     "description": "Wall sconce, frosted glass",
     "quantity": "11",
-    "unit_price": "84.95"
+    "unit_price": "84.95",
+    "service": false
    },
    {
     "description": "Driver 24 V 100 W",
     "quantity": "5",
-    "unit_price": "41.13"
+    "unit_price": "41.13",
+    "service": false
    },
    {
     "description": "Emergency exit luminaire",
     "quantity": "11",
-    "unit_price": "78.31"
+    "unit_price": "78.31",
+    "service": false
    },
    {
     "description": "Driver 24 V 100 W",
     "quantity": "1",
-    "unit_price": "48.05"
+    "unit_price": "48.05",
+    "service": false
    },
    {
     "description": "Pendant lamp, brushed brass",
     "quantity": "1",
-    "unit_price": "217.68"
+    "unit_price": "217.68",
+    "service": false
    },
    {
     "description": "Wall sconce, frosted glass",
     "quantity": "2",
-    "unit_price": "128.30"
+    "unit_price": "128.30",
+    "service": false
    },
    {
     "description": "Driver 24 V 100 W",
     "quantity": "1",
-    "unit_price": "37.26"
+    "unit_price": "37.26",
+    "service": false
    },
    {
     "description": "LED strip 5 m, warm white",
     "quantity": "7",
-    "unit_price": "40.63"
+    "unit_price": "40.63",
+    "service": false
    },
    {
     "description": "Wall sconce, frosted glass",
     "quantity": "1",
-    "unit_price": "105.45"
+    "unit_price": "105.45",
+    "service": false
    },
    {
     "description": "Emergency exit luminaire",
     "quantity": "1",
-    "unit_price": "97.70"
+    "unit_price": "97.70",
+    "service": false
    },
    {
     "description": "Dimmer module, 2 channel",
     "quantity": "2",
-    "unit_price": "79.70"
+    "unit_price": "79.70",
+    "service": false
    },
    {
     "description": "Floor lamp, tripod",
     "quantity": "1",
-    "unit_price": "199.51"
+    "unit_price": "199.51",
+    "service": false
    }
   ]
  },
@@ -3447,47 +4000,56 @@
    {
     "description": "Primer, water based, 5 L",
     "quantity": "1",
-    "unit_price": "38.85"
+    "unit_price": "38.85",
+    "service": false
    },
    {
     "description": "Insulating wall lining, roll",
     "quantity": "1",
-    "unit_price": "69.14"
+    "unit_price": "69.14",
+    "service": false
    },
    {
     "description": "Primer, water based, 5 L",
     "quantity": "9",
-    "unit_price": "33.73"
+    "unit_price": "33.73",
+    "service": false
    },
    {
     "description": "Draught sealant, energy saving",
     "quantity": "12",
-    "unit_price": "7.65"
+    "unit_price": "7.65",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "5",
-    "unit_price": "42.76"
+    "unit_price": "42.76",
+    "service": false
    },
    {
     "description": "Draught sealant, energy saving",
     "quantity": "32",
-    "unit_price": "12.30"
+    "unit_price": "12.30",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "12",
-    "unit_price": "28.24"
+    "unit_price": "28.24",
+    "service": false
    },
    {
     "description": "Masking film, 20 m",
     "quantity": "3",
-    "unit_price": "8.65"
+    "unit_price": "8.65",
+    "service": false
    },
    {
     "description": "Primer, water based, 5 L",
     "quantity": "4",
-    "unit_price": "43.30"
+    "unit_price": "43.30",
+    "service": false
    }
   ]
  },
@@ -3500,37 +4062,44 @@
    {
     "description": "Dimmer module, 2 channel",
     "quantity": "7",
-    "unit_price": "74.28"
+    "unit_price": "74.28",
+    "service": false
    },
    {
     "description": "Pendant lamp, brushed brass",
     "quantity": "3",
-    "unit_price": "121.05"
+    "unit_price": "121.05",
+    "service": false
    },
    {
     "description": "Floor lamp, tripod",
     "quantity": "2",
-    "unit_price": "154.59"
+    "unit_price": "154.59",
+    "service": false
    },
    {
     "description": "Floor lamp, tripod",
     "quantity": "1",
-    "unit_price": "311.70"
+    "unit_price": "311.70",
+    "service": false
    },
    {
     "description": "Pendant lamp, brushed brass",
     "quantity": "3",
-    "unit_price": "178.90"
+    "unit_price": "178.90",
+    "service": false
    },
    {
     "description": "Pendant lamp, brushed brass",
     "quantity": "4",
-    "unit_price": "187.80"
+    "unit_price": "187.80",
+    "service": false
    },
    {
     "description": "Floor lamp, tripod",
     "quantity": "3",
-    "unit_price": "275.35"
+    "unit_price": "275.35",
+    "service": false
    }
   ]
  },
@@ -3543,187 +4112,224 @@
    {
     "description": "Glass shelf, 60 cm",
     "quantity": "6",
-    "unit_price": "45.55"
+    "unit_price": "45.55",
+    "service": false
    },
    {
     "description": "On-site measuring visit",
     "quantity": "1",
-    "unit_price": "118.30"
+    "unit_price": "118.30",
+    "service": true
    },
    {
     "description": "Silicone, clear, case of 12",
     "quantity": "9",
-    "unit_price": "54.77"
+    "unit_price": "54.77",
+    "service": false
    },
    {
     "description": "On-site measuring visit",
     "quantity": "4",
-    "unit_price": "120.15"
+    "unit_price": "120.15",
+    "service": true
    },
    {
     "description": "Mirror, bevelled edge",
     "quantity": "2",
-    "unit_price": "114.40"
+    "unit_price": "114.40",
+    "service": false
    },
    {
     "description": "Silicone, clear, case of 12",
     "quantity": "11",
-    "unit_price": "75.00"
+    "unit_price": "75.00",
+    "service": false
    },
    {
     "description": "On-site measuring visit",
     "quantity": "3",
-    "unit_price": "112.75"
+    "unit_price": "112.75",
+    "service": true
    },
    {
     "description": "Replacement pane, laminated",
     "quantity": "2",
-    "unit_price": "263.89"
+    "unit_price": "263.89",
+    "service": false
    },
    {
     "description": "Shower screen hardware kit",
     "quantity": "4",
-    "unit_price": "96.50"
+    "unit_price": "96.50",
+    "service": false
    },
    {
     "description": "Shower screen hardware kit",
     "quantity": "4",
-    "unit_price": "99.60"
+    "unit_price": "99.60",
+    "service": false
    },
    {
     "description": "Tempered panel 10 mm, cut to size",
     "quantity": "4",
-    "unit_price": "278.83"
+    "unit_price": "278.83",
+    "service": false
    },
    {
     "description": "Silicone, clear, case of 12",
     "quantity": "1",
-    "unit_price": "69.10"
+    "unit_price": "69.10",
+    "service": false
    },
    {
     "description": "Shower screen hardware kit",
     "quantity": "8",
-    "unit_price": "70.60"
+    "unit_price": "70.60",
+    "service": false
    },
    {
     "description": "On-site measuring visit",
     "quantity": "1",
-    "unit_price": "152.10"
+    "unit_price": "152.10",
+    "service": true
    },
    {
     "description": "Silicone, clear, case of 12",
     "quantity": "10",
-    "unit_price": "66.25"
+    "unit_price": "66.25",
+    "service": false
    },
    {
     "description": "Glass shelf, 60 cm",
     "quantity": "4",
-    "unit_price": "44.93"
+    "unit_price": "44.93",
+    "service": false
    },
    {
     "description": "Acid-etched partition panel",
     "quantity": "2",
-    "unit_price": "292.25"
+    "unit_price": "292.25",
+    "service": false
    },
    {
     "description": "Acid-etched partition panel",
     "quantity": "2",
-    "unit_price": "359.60"
+    "unit_price": "359.60",
+    "service": false
    },
    {
     "description": "Replacement pane, laminated",
     "quantity": "1",
-    "unit_price": "129.85"
+    "unit_price": "129.85",
+    "service": false
    },
    {
     "description": "Acid-etched partition panel",
     "quantity": "1",
-    "unit_price": "300.10"
+    "unit_price": "300.10",
+    "service": false
    },
    {
     "description": "Replacement pane, laminated",
     "quantity": "2",
-    "unit_price": "226.25"
+    "unit_price": "226.25",
+    "service": false
    },
    {
     "description": "Tempered panel 10 mm, cut to size",
     "quantity": "1",
-    "unit_price": "149.16"
+    "unit_price": "149.16",
+    "service": false
    },
    {
     "description": "Tempered panel 10 mm, cut to size",
     "quantity": "4",
-    "unit_price": "332.10"
+    "unit_price": "332.10",
+    "service": false
    },
    {
     "description": "Mirror, bevelled edge",
     "quantity": "2",
-    "unit_price": "104.40"
+    "unit_price": "104.40",
+    "service": false
    },
    {
     "description": "On-site measuring visit",
     "quantity": "4",
-    "unit_price": "135.19"
+    "unit_price": "135.19",
+    "service": true
    },
    {
     "description": "Glass shelf, 60 cm",
     "quantity": "2",
-    "unit_price": "31.30"
+    "unit_price": "31.30",
+    "service": false
    },
    {
     "description": "Shower screen hardware kit",
     "quantity": "2",
-    "unit_price": "117.58"
+    "unit_price": "117.58",
+    "service": false
    },
    {
     "description": "Replacement pane, laminated",
     "quantity": "4",
-    "unit_price": "219.98"
+    "unit_price": "219.98",
+    "service": false
    },
    {
     "description": "Acid-etched partition panel",
     "quantity": "1",
-    "unit_price": "343.65"
+    "unit_price": "343.65",
+    "service": false
    },
    {
     "description": "Shower screen hardware kit",
     "quantity": "6",
-    "unit_price": "89.40"
+    "unit_price": "89.40",
+    "service": false
    },
    {
     "description": "Replacement pane, laminated",
     "quantity": "1",
-    "unit_price": "166.10"
+    "unit_price": "166.10",
+    "service": false
    },
    {
     "description": "Replacement pane, laminated",
     "quantity": "3",
-    "unit_price": "129.47"
+    "unit_price": "129.47",
+    "service": false
    },
    {
     "description": "Glass shelf, 60 cm",
     "quantity": "8",
-    "unit_price": "35.95"
+    "unit_price": "35.95",
+    "service": false
    },
    {
     "description": "Silicone, clear, case of 12",
     "quantity": "12",
-    "unit_price": "74.57"
+    "unit_price": "74.57",
+    "service": false
    },
    {
     "description": "Tempered panel 10 mm, cut to size",
     "quantity": "1",
-    "unit_price": "322.65"
+    "unit_price": "322.65",
+    "service": false
    },
    {
     "description": "Replacement pane, laminated",
     "quantity": "2",
-    "unit_price": "138.05"
+    "unit_price": "138.05",
+    "service": false
    },
    {
     "description": "Shower screen hardware kit",
     "quantity": "1",
-    "unit_price": "126.36"
+    "unit_price": "126.36",
+    "service": false
    }
   ]
  },
@@ -3736,32 +4342,38 @@
    {
     "description": "Copy paper, case of 10 reams",
     "quantity": "12",
-    "unit_price": "51.74"
+    "unit_price": "51.74",
+    "service": false
    },
    {
     "description": "Desk organiser",
     "quantity": "2",
-    "unit_price": "20.75"
+    "unit_price": "20.75",
+    "service": false
    },
    {
     "description": "Toner cartridge, black",
     "quantity": "3",
-    "unit_price": "115.44"
+    "unit_price": "115.44",
+    "service": false
    },
    {
     "description": "Label printer tape",
     "quantity": "30",
-    "unit_price": "14.40"
+    "unit_price": "14.40",
+    "service": false
    },
    {
     "description": "Desk organiser",
     "quantity": "12",
-    "unit_price": "24.67"
+    "unit_price": "24.67",
+    "service": false
    },
    {
     "description": "Whiteboard 120 x 90",
     "quantity": "1",
-    "unit_price": "127.52"
+    "unit_price": "127.52",
+    "service": false
    }
   ]
  },
@@ -3774,27 +4386,32 @@
    {
     "description": "Glass shelf, 60 cm",
     "quantity": "8",
-    "unit_price": "30.35"
+    "unit_price": "30.35",
+    "service": false
    },
    {
     "description": "Silicone, clear, case of 12",
     "quantity": "5",
-    "unit_price": "67.69"
+    "unit_price": "67.69",
+    "service": false
    },
    {
     "description": "Tempered panel 10 mm, cut to size",
     "quantity": "1",
-    "unit_price": "288.08"
+    "unit_price": "288.08",
+    "service": false
    },
    {
     "description": "On-site measuring visit",
     "quantity": "4",
-    "unit_price": "153.41"
+    "unit_price": "153.41",
+    "service": true
    },
    {
     "description": "Glass shelf, 60 cm",
     "quantity": "3",
-    "unit_price": "39.15"
+    "unit_price": "39.15",
+    "service": false
    }
   ]
  },
@@ -3807,22 +4424,26 @@
    {
     "description": "Copy paper, case of 10 reams",
     "quantity": "2",
-    "unit_price": "56.05"
+    "unit_price": "56.05",
+    "service": false
    },
    {
     "description": "Archive box, pack of 20",
     "quantity": "4",
-    "unit_price": "27.40"
+    "unit_price": "27.40",
+    "service": false
    },
    {
     "description": "Label printer tape",
     "quantity": "37",
-    "unit_price": "9.04"
+    "unit_price": "9.04",
+    "service": false
    },
    {
     "description": "Desk organiser",
     "quantity": "5",
-    "unit_price": "16.35"
+    "unit_price": "16.35",
+    "service": false
    }
   ]
  },
@@ -3835,17 +4456,20 @@
    {
     "description": "Emergency exit luminaire",
     "quantity": "1",
-    "unit_price": "127.77"
+    "unit_price": "127.77",
+    "service": false
    },
    {
     "description": "Driver 24 V 100 W",
     "quantity": "8",
-    "unit_price": "31.70"
+    "unit_price": "31.70",
+    "service": false
    },
    {
     "description": "Pendant lamp, brushed brass",
     "quantity": "2",
-    "unit_price": "212.60"
+    "unit_price": "212.60",
+    "service": false
    }
   ]
  },
@@ -3858,17 +4482,20 @@
    {
     "description": "Pipe insulation, 2 m",
     "quantity": "13",
-    "unit_price": "4.63"
+    "unit_price": "4.63",
+    "service": false
    },
    {
     "description": "Pressure valve, brass",
     "quantity": "3",
-    "unit_price": "57.94"
+    "unit_price": "57.94",
+    "service": false
    },
    {
     "description": "Flexible hose, braided",
     "quantity": "29",
-    "unit_price": "8.82"
+    "unit_price": "8.82",
+    "service": false
    }
   ]
  },
@@ -3881,12 +4508,14 @@
    {
     "description": "Two-person lift",
     "quantity": "11",
-    "unit_price": "77.55"
+    "unit_price": "77.55",
+    "service": true
    },
    {
     "description": "Pallet transfer to site",
     "quantity": "2",
-    "unit_price": "148.95"
+    "unit_price": "148.95",
+    "service": true
    }
   ]
  },
@@ -3899,32 +4528,38 @@
    {
     "description": "Velvet, bottle green, per m",
     "quantity": "18",
-    "unit_price": "45.70"
+    "unit_price": "45.70",
+    "service": false
    },
    {
     "description": "Linen drapery fabric, per m",
     "quantity": "3",
-    "unit_price": "32.00"
+    "unit_price": "32.00",
+    "service": false
    },
    {
     "description": "Velvet, bottle green, per m",
     "quantity": "11",
-    "unit_price": "62.41"
+    "unit_price": "62.41",
+    "service": false
    },
    {
     "description": "Velvet, bottle green, per m",
     "quantity": "16",
-    "unit_price": "59.60"
+    "unit_price": "59.60",
+    "service": false
    },
    {
     "description": "Fabric cutting service",
     "quantity": "4",
-    "unit_price": "26.00"
+    "unit_price": "26.00",
+    "service": true
    },
    {
     "description": "Velvet, bottle green, per m",
     "quantity": "12",
-    "unit_price": "57.00"
+    "unit_price": "57.00",
+    "service": false
    }
   ]
  },
@@ -3937,22 +4572,26 @@
    {
     "description": "White oak board, 8 ft",
     "quantity": "12",
-    "unit_price": "44.85"
+    "unit_price": "44.85",
+    "service": false
    },
    {
     "description": "Pine batten 2x1",
     "quantity": "23",
-    "unit_price": "3.10"
+    "unit_price": "3.10",
+    "service": false
    },
    {
     "description": "Ash handrail section",
     "quantity": "3",
-    "unit_price": "130.20"
+    "unit_price": "130.20",
+    "service": false
    },
    {
     "description": "Walnut veneer sheet",
     "quantity": "2",
-    "unit_price": "112.35"
+    "unit_price": "112.35",
+    "service": false
    }
   ]
  },
@@ -3965,137 +4604,164 @@
    {
     "description": "Prüfprotokoll nach Vorlage",
     "quantity": "9",
-    "unit_price": "46.05"
+    "unit_price": "46.05",
+    "service": true
    },
    {
     "description": "Fachbuch Elektroinstallation",
     "quantity": "8",
-    "unit_price": "47.90"
+    "unit_price": "47.90",
+    "service": false
    },
    {
     "description": "Mantelleitung NYM-J 3x1,5, Ring",
     "quantity": "12",
-    "unit_price": "71.35"
+    "unit_price": "71.35",
+    "service": false
    },
    {
     "description": "Steckdose, weiß",
     "quantity": "9",
-    "unit_price": "9.62"
+    "unit_price": "9.62",
+    "service": false
    },
    {
     "description": "Montage vor Ort, Stunde",
     "quantity": "59",
-    "unit_price": "80.25"
+    "unit_price": "80.25",
+    "service": true
    },
    {
     "description": "Unterputzdose, Packung à 25",
     "quantity": "10",
-    "unit_price": "12.10"
+    "unit_price": "12.10",
+    "service": false
    },
    {
     "description": "Steckdose, weiß",
     "quantity": "15",
-    "unit_price": "10.04"
+    "unit_price": "10.04",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "3",
-    "unit_price": "96.21"
+    "unit_price": "96.21",
+    "service": false
    },
    {
     "description": "Unterputzdose, Packung à 25",
     "quantity": "39",
-    "unit_price": "14.10"
+    "unit_price": "14.10",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "2",
-    "unit_price": "68.32"
+    "unit_price": "68.32",
+    "service": false
    },
    {
     "description": "Prüfprotokoll nach Vorlage",
     "quantity": "2",
-    "unit_price": "78.54"
+    "unit_price": "78.54",
+    "service": true
    },
    {
     "description": "Leitungsschutzschalter B16",
     "quantity": "26",
-    "unit_price": "8.55"
+    "unit_price": "8.55",
+    "service": false
    },
    {
     "description": "Fachbuch Elektroinstallation",
     "quantity": "9",
-    "unit_price": "48.50"
+    "unit_price": "48.50",
+    "service": false
    },
    {
     "description": "Montage vor Ort, Stunde",
     "quantity": "51",
-    "unit_price": "64.95"
+    "unit_price": "64.95",
+    "service": true
    },
    {
     "description": "Unterputzdose, Packung à 25",
     "quantity": "7",
-    "unit_price": "20.20"
+    "unit_price": "20.20",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "3",
-    "unit_price": "108.99"
+    "unit_price": "108.99",
+    "service": false
    },
    {
     "description": "Leitungsschutzschalter B16",
     "quantity": "13",
-    "unit_price": "9.57"
+    "unit_price": "9.57",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "1",
-    "unit_price": "98.50"
+    "unit_price": "98.50",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "3",
-    "unit_price": "90.70"
+    "unit_price": "90.70",
+    "service": false
    },
    {
     "description": "Unterputzdose, Packung à 25",
     "quantity": "22",
-    "unit_price": "13.35"
+    "unit_price": "13.35",
+    "service": false
    },
    {
     "description": "Montage vor Ort, Stunde",
     "quantity": "13.5",
-    "unit_price": "64.83"
+    "unit_price": "64.83",
+    "service": true
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "11",
-    "unit_price": "77.30"
+    "unit_price": "77.30",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "1",
-    "unit_price": "86.25"
+    "unit_price": "86.25",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "2",
-    "unit_price": "69.90"
+    "unit_price": "69.90",
+    "service": false
    },
    {
     "description": "Mantelleitung NYM-J 3x1,5, Ring",
     "quantity": "9",
-    "unit_price": "75.70"
+    "unit_price": "75.70",
+    "service": false
    },
    {
     "description": "Fachbuch Elektroinstallation",
     "quantity": "1",
-    "unit_price": "42.95"
+    "unit_price": "42.95",
+    "service": false
    },
    {
     "description": "Verteilerkasten, 24 Module",
     "quantity": "4",
-    "unit_price": "67.30"
+    "unit_price": "67.30",
+    "service": false
    }
   ]
  },
@@ -4108,32 +4774,38 @@
    {
     "description": "Replacement pane, laminated",
     "quantity": "2",
-    "unit_price": "169.00"
+    "unit_price": "169.00",
+    "service": false
    },
    {
     "description": "Glass shelf, 60 cm",
     "quantity": "10",
-    "unit_price": "28.96"
+    "unit_price": "28.96",
+    "service": false
    },
    {
     "description": "On-site measuring visit",
     "quantity": "4",
-    "unit_price": "98.71"
+    "unit_price": "98.71",
+    "service": true
    },
    {
     "description": "Tempered panel 10 mm, cut to size",
     "quantity": "4",
-    "unit_price": "199.16"
+    "unit_price": "199.16",
+    "service": false
    },
    {
     "description": "Glass shelf, 60 cm",
     "quantity": "2",
-    "unit_price": "27.50"
+    "unit_price": "27.50",
+    "service": false
    },
    {
     "description": "Acid-etched partition panel",
     "quantity": "4",
-    "unit_price": "297.91"
+    "unit_price": "297.91",
+    "service": false
    }
   ]
  },
@@ -4146,47 +4818,56 @@
    {
     "description": "Pine batten 2x1",
     "quantity": "18",
-    "unit_price": "6.15"
+    "unit_price": "6.15",
+    "service": false
    },
    {
     "description": "Cedar cladding, per sq ft",
     "quantity": "42",
-    "unit_price": "8.58"
+    "unit_price": "8.58",
+    "service": false
    },
    {
     "description": "MDF panel, moisture resistant",
     "quantity": "2",
-    "unit_price": "32.50"
+    "unit_price": "32.50",
+    "service": false
    },
    {
     "description": "Cedar cladding, per sq ft",
     "quantity": "17",
-    "unit_price": "5.60"
+    "unit_price": "5.60",
+    "service": false
    },
    {
     "description": "Cedar cladding, per sq ft",
     "quantity": "29",
-    "unit_price": "8.85"
+    "unit_price": "8.85",
+    "service": false
    },
    {
     "description": "Birch plywood 18 mm",
     "quantity": "12",
-    "unit_price": "86.60"
+    "unit_price": "86.60",
+    "service": false
    },
    {
     "description": "White oak board, 8 ft",
     "quantity": "1",
-    "unit_price": "46.85"
+    "unit_price": "46.85",
+    "service": false
    },
    {
     "description": "Cedar cladding, per sq ft",
     "quantity": "12",
-    "unit_price": "8.25"
+    "unit_price": "8.25",
+    "service": false
    },
    {
     "description": "Birch plywood 18 mm",
     "quantity": "1",
-    "unit_price": "86.60"
+    "unit_price": "86.60",
+    "service": false
    }
   ]
  },
@@ -4199,22 +4880,26 @@
    {
     "description": "Insulating wall lining, roll",
     "quantity": "8",
-    "unit_price": "72.63"
+    "unit_price": "72.63",
+    "service": false
    },
    {
     "description": "Satinwood 2.5 L, slate",
     "quantity": "9",
-    "unit_price": "39.15"
+    "unit_price": "39.15",
+    "service": false
    },
    {
     "description": "Roller set, 9 inch",
     "quantity": "3",
-    "unit_price": "15.77"
+    "unit_price": "15.77",
+    "service": false
    },
    {
     "description": "Draught sealant, energy saving",
     "quantity": "8",
-    "unit_price": "9.80"
+    "unit_price": "9.80",
+    "service": false
    }
   ]
  },
@@ -4227,27 +4912,32 @@
    {
     "description": "Floor-plan editor, team plan, seat",
     "quantity": "4",
-    "unit_price": "29.02"
+    "unit_price": "29.02",
+    "service": true
    },
    {
     "description": "Onboarding session, remote",
     "quantity": "3",
-    "unit_price": "181.65"
+    "unit_price": "181.65",
+    "service": true
    },
    {
     "description": "Audit log export add-on",
     "quantity": "2",
-    "unit_price": "42.15"
+    "unit_price": "42.15",
+    "service": true
    },
    {
     "description": "Priority support, monthly",
     "quantity": "4",
-    "unit_price": "175.51"
+    "unit_price": "175.51",
+    "service": true
    },
    {
     "description": "Audit log export add-on",
     "quantity": "6",
-    "unit_price": "22.72"
+    "unit_price": "22.72",
+    "service": true
    }
   ]
  },
@@ -4260,17 +4950,20 @@
    {
     "description": "Mirror, bevelled edge",
     "quantity": "3",
-    "unit_price": "150.85"
+    "unit_price": "150.85",
+    "service": false
    },
    {
     "description": "Glass shelf, 60 cm",
     "quantity": "9",
-    "unit_price": "38.95"
+    "unit_price": "38.95",
+    "service": false
    },
    {
     "description": "Silicone, clear, case of 12",
     "quantity": "7",
-    "unit_price": "64.35"
+    "unit_price": "64.35",
+    "service": false
    }
   ]
  },
@@ -4283,32 +4976,38 @@
    {
     "description": "Children's fire-safe curtain",
     "quantity": "10",
-    "unit_price": "65.30"
+    "unit_price": "65.30",
+    "service": false
    },
    {
     "description": "Wool upholstery cloth, per m",
     "quantity": "14",
-    "unit_price": "46.65"
+    "unit_price": "46.65",
+    "service": false
    },
    {
     "description": "Blackout lining, per m",
     "quantity": "5.5",
-    "unit_price": "7.90"
+    "unit_price": "7.90",
+    "service": false
    },
    {
     "description": "Wool upholstery cloth, per m",
     "quantity": "47",
-    "unit_price": "46.55"
+    "unit_price": "46.55",
+    "service": false
    },
    {
     "description": "Fabric cutting service",
     "quantity": "1",
-    "unit_price": "18.73"
+    "unit_price": "18.73",
+    "service": true
    },
    {
     "description": "Linen drapery fabric, per m",
     "quantity": "14.5",
-    "unit_price": "26.05"
+    "unit_price": "26.05",
+    "service": false
    }
   ]
  },
@@ -4321,152 +5020,182 @@
    {
     "description": "Track spotlight, black",
     "quantity": "6",
-    "unit_price": "54.10"
+    "unit_price": "54.10",
+    "service": false
    },
    {
     "description": "Driver 24 V 100 W",
     "quantity": "8",
-    "unit_price": "42.57"
+    "unit_price": "42.57",
+    "service": false
    },
    {
     "description": "Dimmer module, 2 channel",
     "quantity": "7",
-    "unit_price": "75.45"
+    "unit_price": "75.45",
+    "service": false
    },
    {
     "description": "LED strip 5 m, warm white",
     "quantity": "4",
-    "unit_price": "46.84"
+    "unit_price": "46.84",
+    "service": false
    },
    {
     "description": "Track spotlight, black",
     "quantity": "10",
-    "unit_price": "52.65"
+    "unit_price": "52.65",
+    "service": false
    },
    {
     "description": "Floor lamp, tripod",
     "quantity": "1",
-    "unit_price": "242.28"
+    "unit_price": "242.28",
+    "service": false
    },
    {
     "description": "LED strip 5 m, warm white",
     "quantity": "11",
-    "unit_price": "31.70"
+    "unit_price": "31.70",
+    "service": false
    },
    {
     "description": "Driver 24 V 100 W",
     "quantity": "7",
-    "unit_price": "28.80"
+    "unit_price": "28.80",
+    "service": false
    },
    {
     "description": "Pendant lamp, brushed brass",
     "quantity": "3",
-    "unit_price": "154.45"
+    "unit_price": "154.45",
+    "service": false
    },
    {
     "description": "Track spotlight, black",
     "quantity": "12",
-    "unit_price": "46.27"
+    "unit_price": "46.27",
+    "service": false
    },
    {
     "description": "Emergency exit luminaire",
     "quantity": "3",
-    "unit_price": "90.22"
+    "unit_price": "90.22",
+    "service": false
    },
    {
     "description": "Dimmer module, 2 channel",
     "quantity": "3",
-    "unit_price": "91.53"
+    "unit_price": "91.53",
+    "service": false
    },
    {
     "description": "Track spotlight, black",
     "quantity": "1",
-    "unit_price": "42.58"
+    "unit_price": "42.58",
+    "service": false
    },
    {
     "description": "Dimmer module, 2 channel",
     "quantity": "8",
-    "unit_price": "75.49"
+    "unit_price": "75.49",
+    "service": false
    },
    {
     "description": "Emergency exit luminaire",
     "quantity": "2",
-    "unit_price": "111.45"
+    "unit_price": "111.45",
+    "service": false
    },
    {
     "description": "Dimmer module, 2 channel",
     "quantity": "3",
-    "unit_price": "46.65"
+    "unit_price": "46.65",
+    "service": false
    },
    {
     "description": "Dimmer module, 2 channel",
     "quantity": "8",
-    "unit_price": "89.98"
+    "unit_price": "89.98",
+    "service": false
    },
    {
     "description": "Driver 24 V 100 W",
     "quantity": "5",
-    "unit_price": "28.71"
+    "unit_price": "28.71",
+    "service": false
    },
    {
     "description": "Floor lamp, tripod",
     "quantity": "4",
-    "unit_price": "221.80"
+    "unit_price": "221.80",
+    "service": false
    },
    {
     "description": "LED strip 5 m, warm white",
     "quantity": "9",
-    "unit_price": "55.66"
+    "unit_price": "55.66",
+    "service": false
    },
    {
     "description": "Emergency exit luminaire",
     "quantity": "1",
-    "unit_price": "109.01"
+    "unit_price": "109.01",
+    "service": false
    },
    {
     "description": "Floor lamp, tripod",
     "quantity": "2",
-    "unit_price": "222.45"
+    "unit_price": "222.45",
+    "service": false
    },
    {
     "description": "Wall sconce, frosted glass",
     "quantity": "10",
-    "unit_price": "81.05"
+    "unit_price": "81.05",
+    "service": false
    },
    {
     "description": "Track spotlight, black",
     "quantity": "6",
-    "unit_price": "50.65"
+    "unit_price": "50.65",
+    "service": false
    },
    {
     "description": "Pendant lamp, brushed brass",
     "quantity": "2",
-    "unit_price": "256.00"
+    "unit_price": "256.00",
+    "service": false
    },
    {
     "description": "Emergency exit luminaire",
     "quantity": "1",
-    "unit_price": "117.95"
+    "unit_price": "117.95",
+    "service": false
    },
    {
     "description": "Pendant lamp, brushed brass",
     "quantity": "1",
-    "unit_price": "220.80"
+    "unit_price": "220.80",
+    "service": false
    },
    {
     "description": "Emergency exit luminaire",
     "quantity": "2",
-    "unit_price": "113.30"
+    "unit_price": "113.30",
+    "service": false
    },
    {
     "description": "Wall sconce, frosted glass",
     "quantity": "3",
-    "unit_price": "114.51"
+    "unit_price": "114.51",
+    "service": false
    },
    {
     "description": "Emergency exit luminaire",
     "quantity": "1",
-    "unit_price": "109.28"
+    "unit_price": "109.28",
+    "service": false
    }
   ]
  },
@@ -4479,22 +5208,26 @@
    {
     "description": "Glass shelf, 60 cm",
     "quantity": "8",
-    "unit_price": "51.72"
+    "unit_price": "51.72",
+    "service": false
    },
    {
     "description": "Silicone, clear, case of 12",
     "quantity": "6",
-    "unit_price": "56.30"
+    "unit_price": "56.30",
+    "service": false
    },
    {
     "description": "Replacement pane, laminated",
     "quantity": "4",
-    "unit_price": "224.14"
+    "unit_price": "224.14",
+    "service": false
    },
    {
     "description": "Acid-etched partition panel",
     "quantity": "2",
-    "unit_price": "361.55"
+    "unit_price": "361.55",
+    "service": false
    }
   ]
  },
@@ -4507,177 +5240,212 @@
    {
     "description": "Silicone, clear, case of 12",
     "quantity": "5",
-    "unit_price": "65.50"
+    "unit_price": "65.50",
+    "service": false
    },
    {
     "description": "Shower screen hardware kit",
     "quantity": "1",
-    "unit_price": "127.50"
+    "unit_price": "127.50",
+    "service": false
    },
    {
     "description": "On-site measuring visit",
     "quantity": "3",
-    "unit_price": "100.20"
+    "unit_price": "100.20",
+    "service": true
    },
    {
     "description": "On-site measuring visit",
     "quantity": "3",
-    "unit_price": "147.65"
+    "unit_price": "147.65",
+    "service": true
    },
    {
     "description": "Glass shelf, 60 cm",
     "quantity": "6",
-    "unit_price": "34.90"
+    "unit_price": "34.90",
+    "service": false
    },
    {
     "description": "Replacement pane, laminated",
     "quantity": "3",
-    "unit_price": "232.60"
+    "unit_price": "232.60",
+    "service": false
    },
    {
     "description": "Shower screen hardware kit",
     "quantity": "11",
-    "unit_price": "69.34"
+    "unit_price": "69.34",
+    "service": false
    },
    {
     "description": "Shower screen hardware kit",
     "quantity": "1",
-    "unit_price": "93.61"
+    "unit_price": "93.61",
+    "service": false
    },
    {
     "description": "Acid-etched partition panel",
     "quantity": "1",
-    "unit_price": "192.50"
+    "unit_price": "192.50",
+    "service": false
    },
    {
     "description": "Shower screen hardware kit",
     "quantity": "7",
-    "unit_price": "70.75"
+    "unit_price": "70.75",
+    "service": false
    },
    {
     "description": "On-site measuring visit",
     "quantity": "1",
-    "unit_price": "109.82"
+    "unit_price": "109.82",
+    "service": true
    },
    {
     "description": "Glass shelf, 60 cm",
     "quantity": "12",
-    "unit_price": "46.95"
+    "unit_price": "46.95",
+    "service": false
    },
    {
     "description": "On-site measuring visit",
     "quantity": "3",
-    "unit_price": "137.60"
+    "unit_price": "137.60",
+    "service": true
    },
    {
     "description": "Glass shelf, 60 cm",
     "quantity": "11",
-    "unit_price": "45.60"
+    "unit_price": "45.60",
+    "service": false
    },
    {
     "description": "Silicone, clear, case of 12",
     "quantity": "7",
-    "unit_price": "60.95"
+    "unit_price": "60.95",
+    "service": false
    },
    {
     "description": "Shower screen hardware kit",
     "quantity": "5",
-    "unit_price": "82.52"
+    "unit_price": "82.52",
+    "service": false
    },
    {
     "description": "Tempered panel 10 mm, cut to size",
     "quantity": "1",
-    "unit_price": "190.69"
+    "unit_price": "190.69",
+    "service": false
    },
    {
     "description": "Replacement pane, laminated",
     "quantity": "2",
-    "unit_price": "194.25"
+    "unit_price": "194.25",
+    "service": false
    },
    {
     "description": "Silicone, clear, case of 12",
     "quantity": "7",
-    "unit_price": "49.45"
+    "unit_price": "49.45",
+    "service": false
    },
    {
     "description": "Glass shelf, 60 cm",
     "quantity": "8",
-    "unit_price": "29.37"
+    "unit_price": "29.37",
+    "service": false
    },
    {
     "description": "Silicone, clear, case of 12",
     "quantity": "12",
-    "unit_price": "66.01"
+    "unit_price": "66.01",
+    "service": false
    },
    {
     "description": "Acid-etched partition panel",
     "quantity": "3",
-    "unit_price": "257.88"
+    "unit_price": "257.88",
+    "service": false
    },
    {
     "description": "Glass shelf, 60 cm",
     "quantity": "4",
-    "unit_price": "24.97"
+    "unit_price": "24.97",
+    "service": false
    },
    {
     "description": "On-site measuring visit",
     "quantity": "2",
-    "unit_price": "119.50"
+    "unit_price": "119.50",
+    "service": true
    },
    {
     "description": "Shower screen hardware kit",
     "quantity": "7",
-    "unit_price": "78.87"
+    "unit_price": "78.87",
+    "service": false
    },
    {
     "description": "Acid-etched partition panel",
     "quantity": "1",
-    "unit_price": "297.50"
+    "unit_price": "297.50",
+    "service": false
    },
    {
     "description": "Acid-etched partition panel",
     "quantity": "3",
-    "unit_price": "242.95"
+    "unit_price": "242.95",
+    "service": false
    },
    {
     "description": "Tempered panel 10 mm, cut to size",
     "quantity": "3",
-    "unit_price": "309.15"
+    "unit_price": "309.15",
+    "service": false
    },
    {
     "description": "Silicone, clear, case of 12",
     "quantity": "12",
-    "unit_price": "52.05"
+    "unit_price": "52.05",
+    "service": false
    },
    {
     "description": "Shower screen hardware kit",
     "quantity": "2",
-    "unit_price": "87.00"
+    "unit_price": "87.00",
+    "service": false
    },
    {
     "description": "Glass shelf, 60 cm",
     "quantity": "12",
-    "unit_price": "45.60"
+    "unit_price": "45.60",
+    "service": false
    },
    {
     "description": "Shower screen hardware kit",
     "quantity": "3",
-    "unit_price": "115.37"
+    "unit_price": "115.37",
+    "service": false
    },
    {
     "description": "Silicone, clear, case of 12",
     "quantity": "6",
-    "unit_price": "53.05"
+    "unit_price": "53.05",
+    "service": false
    },
    {
     "description": "Replacement pane, laminated",
     "quantity": "1",
-    "unit_price": "213.80"
+    "unit_price": "213.80",
+    "service": false
    },
    {
     "description": "Mirror, bevelled edge",
     "quantity": "2",
-    "unit_price": "128.40"
+    "unit_price": "128.40",
+    "service": false
    }
   ]
  },
@@ -4685,22 +5453,25 @@
   "number": "PO-49838",
   "vendor_id": "V04",
   "currency": "GBP",
-  "net_total": "609760.00",
+  "net_total": "609.76",
   "lines": [
    {
     "description": "Satinwood 2.5 L, slate",
-    "quantity": "9000",
-    "unit_price": "46.66"
+    "quantity": "9",
+    "unit_price": "46.66",
+    "service": false
    },
    {
     "description": "Draught sealant, energy saving",
-    "quantity": "16000",
-    "unit_price": "8.95"
+    "quantity": "16",
+    "unit_price": "8.95",
+    "service": false
    },
    {
     "description": "Masking film, 20 m",
-    "quantity": "6000",
-    "unit_price": "7.77"
+    "quantity": "6",
+    "unit_price": "7.77",
+    "service": false
    }
   ]
  },
@@ -4713,47 +5484,56 @@
    {
     "description": "Lochblech 2 mm",
     "quantity": "4",
-    "unit_price": "34.85"
+    "unit_price": "34.85",
+    "service": false
    },
    {
     "description": "Geländerpfosten Edelstahl",
     "quantity": "2",
-    "unit_price": "116.99"
+    "unit_price": "116.99",
+    "service": false
    },
    {
     "description": "Montagearbeiten, Stunde",
     "quantity": "1.5",
-    "unit_price": "72.27"
+    "unit_price": "72.27",
+    "service": true
    },
    {
     "description": "Schraubensatz groß",
     "quantity": "10",
-    "unit_price": "37.09"
+    "unit_price": "37.09",
+    "service": false
    },
    {
     "description": "Schraubensatz groß",
     "quantity": "4",
-    "unit_price": "18.40"
+    "unit_price": "18.40",
+    "service": false
    },
    {
     "description": "Träger HEA 120, Zuschnitt",
     "quantity": "1",
-    "unit_price": "186.05"
+    "unit_price": "186.05",
+    "service": false
    },
    {
     "description": "Geländerpfosten Edelstahl",
     "quantity": "1",
-    "unit_price": "116.65"
+    "unit_price": "116.65",
+    "service": false
    },
    {
     "description": "Schraubensatz groß",
     "quantity": "1",
-    "unit_price": "27.05"
+    "unit_price": "27.05",
+    "service": false
    },
    {
     "description": "Schraubensatz groß",
     "quantity": "9",
-    "unit_price": "30.48"
+    "unit_price": "30.48",
+    "service": false
    }
   ]
  },
@@ -4766,22 +5546,27 @@
    {
     "description": "Fachbuch Elektroinstallation",
     "quantity": "5",
-    "unit_price": "41.80"
+    "unit_price": "41.80",
+    "service": false,
+    "billed": "3"
    },
    {
     "description": "Prüfprotokoll nach Vorlage",
     "quantity": "3",
-    "unit_price": "58.75"
+    "unit_price": "58.75",
+    "service": true
    },
    {
     "description": "Fachbuch Elektroinstallation",
     "quantity": "1",
-    "unit_price": "31.17"
+    "unit_price": "31.17",
+    "service": false
    },
    {
     "description": "Fachbuch Elektroinstallation",
     "quantity": "11",
-    "unit_price": "31.40"
+    "unit_price": "31.40",
+    "service": false
    }
   ]
  },
@@ -4794,47 +5579,56 @@
    {
     "description": "Same-day delivery, zone B",
     "quantity": "10",
-    "unit_price": "33.55"
+    "unit_price": "33.55",
+    "service": true
    },
    {
     "description": "Fragile handling surcharge",
     "quantity": "40",
-    "unit_price": "13.95"
+    "unit_price": "13.95",
+    "service": true
    },
    {
     "description": "Pallet transfer to site",
     "quantity": "2",
-    "unit_price": "127.60"
+    "unit_price": "127.60",
+    "service": true
    },
    {
     "description": "Same-day delivery, zone B",
     "quantity": "11",
-    "unit_price": "36.43"
+    "unit_price": "36.43",
+    "service": true
    },
    {
     "description": "Waiting time, per 15 min",
     "quantity": "16",
-    "unit_price": "10.31"
+    "unit_price": "10.31",
+    "service": true
    },
    {
     "description": "Pallet transfer to site",
     "quantity": "3",
-    "unit_price": "102.83"
+    "unit_price": "102.83",
+    "service": true
    },
    {
     "description": "Same-day delivery, zone A",
     "quantity": "8",
-    "unit_price": "21.40"
+    "unit_price": "21.40",
+    "service": true
    },
    {
     "description": "Same-day delivery, zone B",
     "quantity": "1",
-    "unit_price": "26.65"
+    "unit_price": "26.65",
+    "service": true
    },
    {
     "description": "Same-day delivery, zone B",
     "quantity": "6",
-    "unit_price": "31.15"
+    "unit_price": "31.15",
+    "service": true
    }
   ]
  },
@@ -4847,17 +5641,20 @@
    {
     "description": "Mitre saw blade 216 mm",
     "quantity": "9",
-    "unit_price": "27.25"
+    "unit_price": "27.25",
+    "service": false
    },
    {
     "description": "Router bit set, 12 piece",
     "quantity": "6",
-    "unit_price": "70.40"
+    "unit_price": "70.40",
+    "service": false
    },
    {
     "description": "Cordless drill 18 V, body only",
     "quantity": "4",
-    "unit_price": "126.00"
+    "unit_price": "126.00",
+    "service": false
    }
   ]
  }

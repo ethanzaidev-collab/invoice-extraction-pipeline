@@ -1,5 +1,6 @@
 -r requirements.txt
 pikepdf~=10.19            # generator and tests
+factur-x~=7.10          # the official e-invoice schemas, to check the generated files
 pytest~=9.2
 hypothesis~=6.178
 ruff~=0.17.8

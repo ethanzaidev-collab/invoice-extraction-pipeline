@@ -8,7 +8,7 @@ import json
 import multiprocessing
 from concurrent.futures import ProcessPoolExecutor
 
-from common import DATA, load, readings_path
+from common import DATA, everything, readings_path
 
 
 def one(path: str) -> dict:
@@ -22,7 +22,7 @@ def main() -> None:
     parser.add_argument("split", choices=("dev", "test"))
     parser.add_argument("--workers", type=int, default=6)
     args = parser.parse_args()
-    records = load(f"truth/{args.split}.json")
+    records = everything(args.split)
     with ProcessPoolExecutor(args.workers, mp_context=multiprocessing.get_context("spawn")) as pool:
         documents = list(pool.map(one, [f"corpus/{args.split}/{r['file']}" for r in records]))
     target = readings_path(args.split)

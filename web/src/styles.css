@@ -131,7 +131,19 @@ input, textarea { background: var(--paper); border: 1px solid var(--soft); borde
 .num .correct input, .totals .correct input { width: 7.5em; text-align: right; }
 .correct button { padding: 2px 10px; }
 
+.pick, .booked select { font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: 2px 4px 2px 8px; max-width: 100%; cursor: pointer; }
+.booked { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; padding: 0 8px 6px; font-size: 0.9375rem; color: var(--soft); }
+.booked select { padding: 0; border-bottom-color: transparent; }
+.booked select:hover,.booked select:focus { border-bottom-color: var(--soft); }
+.booked.guess,.booked.gap { color: var(--amber); }
+.booked.guess select,.booked.gap select { border-bottom-color: var(--amber); }
+.booked button { font-size: inherit; }
 .lines { width: 100%; }
+.lines.order { margin-top: 6px; }
+.lines.order td { padding: 5px 8px; }
+.lines.order td.num { font-family: var(--figures); }
+.parts li { padding: 4px 0; }
+.obstacle { grid-column: 1 / -1; font-weight: 700; }
 .lines th { border-bottom: 1px solid var(--rule); padding: 4px 8px; }
 .lines td { padding: 1px 0; border-bottom: 1px solid var(--faint); vertical-align: baseline; }
 .lines td:first-child .cell { font-family: var(--text); text-align: left; }
@@ -150,6 +162,7 @@ input, textarea { background: var(--paper); border: 1px solid var(--soft); borde
 
 .scores { background: var(--paper); margin-top: 20px; }
 .scores + .scores { margin-top: 28px; }
+.scores + .after { margin-top: 20px; }
 .scores th, .scores td { padding: 7px 18px 7px 14px; border-bottom: 1px solid var(--faint); }
 .scores td { font-family: var(--figures); text-align: right; white-space: nowrap; word-spacing: -0.35ch; }
 .scores thead th + th { text-align: right; }
@@ -157,6 +170,25 @@ input, textarea { background: var(--paper); border: 1px solid var(--soft); borde
 .scores td.short { font-weight: 700; }
 .scores td.missed { color: var(--red); font-weight: 700; }
 .scores tbody th { color: var(--ink); }
+
+/* Figures */
+.figures section { margin-top: 26px; display: grid; gap: 10px; }
+.strip { display: flex; height: 26px; gap: 2px; margin-top: 6px; }
+.strip i { min-width: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.legend i { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 8px; }
+.passed:is(i) { background: var(--blue); }
+.approved:is(i) { background: #7f9bd4; }
+.waiting:is(i) { background: #d99a2b; }
+.duplicates:is(i) { background: var(--soft); }
+.rejected:is(i) { background: #93a3a6; }
+.failed:is(i) { background: var(--ink); }
+.reasons { background: var(--paper); width: min(100%, 880px); }
+.reasons th, .reasons td { padding: 7px 14px; border-bottom: 1px solid var(--faint); color: var(--ink); }
+.reasons td.num { font-family: var(--figures); width: 3.5rem; }
+.reasons .much { width: 38%; }
+.reasons .much i { display: block; height: 10px; background: #d99a2b; }
+.plainlist li { padding: 2px 0; }
 
 .decide { display: grid; grid-template-columns: auto auto 1fr; gap: 12px; border-top: 1px solid var(--rule); padding-top: 18px; }
 .decide label { grid-column: 1 / -1; display: grid; gap: 5px; }
@@ -181,6 +213,12 @@ input, textarea { background: var(--paper); border: 1px solid var(--soft); borde
   .list td:nth-child(3), .list td:nth-child(4) { display: none; }
   .list .why { grid-column: 1 / -1; width: auto; }
   .field { grid-template-columns: 118px 1fr; }
+  .sheet-side { grid-template-columns: minmax(0, 1fr); }
+  .lines th, .lines .cell, .lines.order td { padding-inline: 4px; }
+  .lines.order th { white-space: normal; }
+  .booked { padding-inline: 4px; }
+  .booked select { width: 8.5rem; text-overflow: ellipsis; }
+  .lines td:first-child { overflow-wrap: anywhere; }
   .head { flex-wrap: wrap; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

@@ -55,7 +55,9 @@ def test_correcting_rechecks_but_never_approves(service, people, receive):
     with service.sessions() as session:
         edit = session.scalars(select(Edit)).one()
     assert (edit.user, edit.path, edit.old, edit.new) == (people["reviewer"].email, "total", "383.92", "389.92")
-    service.approve(people["reviewer"], number, "", 2)
+    with pytest.raises(Refused, match="somebody else"):
+        service.approve(people["reviewer"], number, "", 2)
+    service.approve(people["manager"], number, "", 2)
     assert get(service, number).status == "approved"
 
 
@@ -86,7 +88,7 @@ def test_failed_checks_need_a_reason(service, people, receive):
 
 def test_high_risk_needs_a_manager(service, people, receive):
     number, _ = receive("S-07")
-    with pytest.raises(Refused, match="role"):
+    with pytest.raises(Refused, match="Only a manager"):
         service.approve(people["reviewer"], number, NOTE)
     service.approve(people["manager"], number, NOTE)
     assert get(service, number).status == "approved"

@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import type { Detail, Me, Value } from "./api";
 import { amount, day, show } from "./format";
+import { Figures } from "./Figures";
 import { Results } from "./Results";
 import { Review } from "./Review";
 import { Sum } from "./Sum";
@@ -35,10 +36,12 @@ const value = (kind: string, text: string | null, extra: Partial<Value> = {}): V
   kind, value: text, raw: text ?? "", places: text ? [{ page: 0, x0: 0.1, y0: 0.1, x1: 0.2, y1: 0.12 }] : [], status: text ? "confirmed" : "missing", note: "", ...extra,
 });
 const EVIL = '<img src=x onerror="alert(1)"> [a](javascript:alert(1))';
+const ACCOUNTS = [{ number: "5010", name: "Timber" }, { number: "6100", name: "Freight" }];
 const detail = (extra: Partial<Detail> = {}): Detail => ({
   id: 1, ref: "R-0001", filename: EVIL, created_at: "2026-12-22T10:00:00+00:00", status: "needs_review", vendor: EVIL, number: "1", issue_date: null, total: "10.00", currency: "USD",
   doc_type: "invoice", reason: null, open_checks: 1, scanned: false, exported: [], version: 4, uploaded_by: "Cora", extractor: "offline rules", usage: null, decided_by: null, decided_at: null, decision_note: null,
   pages: [{ number: 0, width: 600, height: 800, source: "text", rotation: 0, skew: 0 }], hidden: [], labels: {}, edits: [], exports: [],
+  part: null, coding: [], accounts: ACCOUNTS, matching: null, po_number: null, parent: null, parts: [], obstacle: null, needs_reason: true,
   checks: [{ code: "total", ok: false, message: EVIL, level: "review", fields: ["total"], equation: null }],
   extraction: { doc_type: "invoice", lines: [], taxes: [], fields: { vendor_name: value("text", EVIL), invoice_number: value("id", "1"), subtotal: value("money", "9.00"), total: value("money", "10.00"), currency: value("currency", "USD") } },
   ...extra,
@@ -101,11 +104,59 @@ test("a fault offers to show its place only when there is one", async () => {
   expect(screen.getByText(/There is no due date/).textContent).not.toContain("Show on the page");
 });
 
-test("a reviewer is not offered to accept a high-risk invoice", async () => {
-  serve(detail({ status: "high_risk", checks: [{ code: "bank_account", ok: false, message: "changed", level: "high", fields: [], equation: null }] }));
-  render(<Review id={1} me={{ ...manager, role: "reviewer", can: ["view", "edit", "approve"] }} />);
-  expect(await screen.findByText(/Only a manager/)).toBeTruthy();
+test("who cannot approve is told why, and can still reject", async () => {
+  const calls = serve(detail({ obstacle: "You changed a value on this invoice, so somebody else has to approve it." }));
+  render(<Review id={1} me={manager} />);
+  expect(await screen.findByText(/somebody else has to approve/)).toBeTruthy();
   expect(screen.queryByRole("button", { name: /Approve/ })).toBeNull();
+  await userEvent.type(screen.getByRole("textbox"), "Not ours");
+  await userEvent.click(screen.getByRole("button", { name: "Reject" }));
+  expect(calls).toEqual([{ method: "POST", path: "/api/invoices/1/reject", body: { note: "Not ours", version: 4 } }]);
+});
+
+test("a statement can be set aside or called an invoice", async () => {
+  const calls = serve(detail({ extraction: { ...detail().extraction!, doc_type: "statement" } }));
+  render(<Review id={1} me={manager} />);
+  await userEvent.selectOptions(await screen.findByRole("combobox", { name: "Type of document" }), "invoice");
+  expect(screen.queryByRole("button", { name: /Approve|Add a line/ })).toBeNull();
+  expect(screen.queryByText("not found")).toBeNull();
+  await userEvent.click(screen.getByRole("button", { name: "Set aside" }));
+  expect(calls.map((c) => c.body)).toEqual([{ path: "doc_type", value: "invoice", version: 4 }, { note: "Not an invoice: statement of account", version: 4 }]);
+});
+
+test("an account can be chosen, and a guess confirmed", async () => {
+  const line = () => ({ description: value("text", "Oak board"), quantity: value("quantity", "1"), unit_price: value("money", "9.00"), tax_rate: value("rate", null), amount: value("money", "9.00") });
+  const calls = serve(detail({
+    extraction: { ...detail().extraction!, lines: [line(), line(), line()] },
+    coding: [{ account: null, sure: false, why: "Nothing like it.", by: null }, { account: "5010", sure: false, why: "Once before.", by: null }, { account: "6100", sure: true, why: "7 of 7.", by: null }],
+  }));
+  render(<Review id={1} me={manager} />);
+  const first = await screen.findByRole("combobox", { name: "Account of line 1" });
+  expect((first as HTMLSelectElement).value).toBe("");
+  await userEvent.selectOptions(first, "6100");
+  expect(screen.getAllByRole("button", { name: "That is right" })).toHaveLength(1);
+  await userEvent.click(screen.getByRole("button", { name: "That is right" }));
+  expect(calls.map((c) => c.body)).toEqual([{ path: "lines.0.account", value: "6100", version: 4 }, { path: "lines.1.account", value: "5010", version: 4 }]);
+});
+
+test("an order is shown item by item, and what is over is marked", async () => {
+  serve(detail({ po_number: "PO-1", matching: [{ item: "Oak", ordered: "4", received: "4", before: "4", billed: "4", ok: false }, { item: "Fitting", ordered: "1", received: null, before: "0", billed: "1", ok: true }] }));
+  render(<Review id={1} me={{ ...manager, can: ["view"] }} />);
+  expect((await screen.findByText("Oak")).closest("tr")!.className).toBe("off");
+  expect(screen.getByText("Fitting").closest("tr")!.className).toBe("");
+  expect(screen.getByText("service")).toBeTruthy();
+});
+
+test("the figures lead with what passed alone", async () => {
+  const data = {
+    checked: 12, in_progress: 0, passed: 7, approved: 1, rejected: 0, waiting: 3, duplicates: 1, failed: 0, reasons: [{ code: "total", text: "The parts do not add up to the total", count: 2 }],
+    oldest_waiting: null, seconds_to_check: 3.2, minutes_to_decide: null, lines: 40, lines_sure: 38, lines_chosen: 1,
+  };
+  vi.stubGlobal("fetch", async () => new Response(JSON.stringify(data)));
+  const { container } = render(<Figures />);
+  expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("7 of 12 documents passed without a person");
+  expect(container.querySelectorAll(".strip i")).toHaveLength(4);
+  expect(screen.getByText(/38 of 40 lines/)).toBeTruthy();
 });
 
 test("the accuracy page says so when nothing was measured, and marks what got through", async () => {

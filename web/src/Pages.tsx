@@ -27,6 +27,7 @@ export function Pages({ invoice, spots, chosen, onChoose }: { invoice: Detail; s
           </div>
           <figcaption>
             Page {page.number + 1} of {invoice.pages.length}
+            {page.source === "data" && ", drawn from the e-invoice data"}
             {page.source === "ocr" && `, read from a scan${page.rotation || page.skew ? " that was turned straight first" : ""}`}
           </figcaption>
         </figure>

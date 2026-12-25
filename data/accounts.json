@@ -1,0 +1,74 @@
+[
+ {
+  "number": "5010",
+  "name": "Timber and sheet goods"
+ },
+ {
+  "number": "5020",
+  "name": "Fixings and hardware"
+ },
+ {
+  "number": "5030",
+  "name": "Lighting"
+ },
+ {
+  "number": "5040",
+  "name": "Paint and wall coverings"
+ },
+ {
+  "number": "5050",
+  "name": "Metalwork"
+ },
+ {
+  "number": "5060",
+  "name": "Fabrics"
+ },
+ {
+  "number": "5070",
+  "name": "Glass"
+ },
+ {
+  "number": "5080",
+  "name": "Plumbing fittings"
+ },
+ {
+  "number": "5090",
+  "name": "Electrical material"
+ },
+ {
+  "number": "5200",
+  "name": "Subcontracted work"
+ },
+ {
+  "number": "6100",
+  "name": "Freight and couriers"
+ },
+ {
+  "number": "6200",
+  "name": "Office supplies"
+ },
+ {
+  "number": "6210",
+  "name": "Office furniture"
+ },
+ {
+  "number": "6300",
+  "name": "Software subscriptions"
+ },
+ {
+  "number": "6310",
+  "name": "Training"
+ },
+ {
+  "number": "6400",
+  "name": "Tools"
+ },
+ {
+  "number": "6410",
+  "name": "Tool hire"
+ },
+ {
+  "number": "6500",
+  "name": "Cleaning and waste"
+ }
+]

@@ -18,13 +18,13 @@ TODAY = date(2026, 12, 22)
 
 def judge(ext, doc, world, past=(), sha="new"):
     vendor, similar = checks.match_vendor(ext.fields["vendor_name"].value, ext.fields["vendor_tax_id"].value, world.vendors)
-    results = checks.run(ext, doc, vendor, similar, world.orders, past, sha, TODAY)
+    results = checks.run(ext, doc, vendor, similar, world.books(past), sha, TODAY)
     return checks.route(results), {c.code for c in results if not c.ok}
 
 
 @pytest.fixture(scope="module")
 def clean(dev):
-    return [t for t in dev if t["expected"]["route"] == "auto"]
+    return [t for t in dev if t["expected"]["route"] == "auto" or t["expected"]["reason"] == "account"]  # accounts are not checked here
 
 
 def test_correct_invoices_pass(clean, world, empty_document):
@@ -113,8 +113,14 @@ def test_an_unusual_amount_is_high_risk(dev, world, empty_document):
 
 
 def test_orders(dev, world, empty_document):
+    codes = {"po_unknown": {"purchase_order"}, "po_wrong_total": {"order_quantity", "order_total"}, "po_price": {"order_price", "order_total"}, "po_extra_item": {"order_items"},
+             "po_overbilled": {"order_quantity", "order_total"}, "po_not_received": {"goods_received"}}
+    seen = set()
     for record in (t for t in dev if (t["plant"] or "").startswith("po_")):
-        assert judge(from_truth(record), empty_document, world) == ("needs_review", {"purchase_order"})
+        route, failed = judge(from_truth(record), empty_document, world)
+        assert route == "needs_review" and failed and failed <= codes[record["plant"]], (record["id"], failed)
+        seen.add(record["plant"])
+    assert seen == set(codes)
 
 
 def test_duplicates(clean, world, empty_document):

@@ -7,6 +7,8 @@ interface Report {
   groups: string[]; fields: Record<string, Record<string, Score>>;
   passed: number; passed_wrong: number; clean: number; clean_to_person: number;
   planted: Record<string, Score>; led_astray: Score;
+  accounts?: { of: number; sure_right: number; sure_wrong: number; left_to_person: number; not_read: number };
+  others?: Score & { passed: number }; bundles?: Score;
 }
 
 /** Full marks step back. Red is kept for a planted problem that got through. */
@@ -44,6 +46,16 @@ export function Results() {
               <tr><th>Invoices with planted instructions that changed nothing</th><Cell score={report.led_astray} planted /></tr>
             </tbody>
           </table>
+          {report.others && report.bundles && (
+            <table className="scores">
+              <thead><tr><th>Files that are not one invoice</th><th>Right</th></tr></thead>
+              <tbody>
+                <tr><th>Other documents named correctly</th><Cell score={report.others} /></tr>
+                <tr><th>Files with several invoices cut at the right pages</th><Cell score={report.bundles} /></tr>
+              </tbody>
+            </table>
+          )}
+          {report.accounts && <p className="after">Of {report.accounts.of} lines, {report.accounts.sure_right} got the right account without a person and {report.accounts.sure_wrong} a wrong one. {report.accounts.left_to_person} were left to a person and {report.accounts.not_read} were not read. The earlier bookings are invented too, so this shows how the rule works and not how often it is right elsewhere.</p>}
         </section>
       ))}
     </main>

@@ -3,6 +3,9 @@
 Written from Intuit's published schema (see tools/quickbooks_schema.py) and error descriptions.
 It has been tested against those and against a stand-in, not against the real service.
 
+Which account a line goes to is decided before, see coding.py. The setup file says which
+account in QuickBooks stands for which of ours.
+
 How amounts are booked: every invoice line, the discount, the shipping and each tax become an
 expense line, so the bill's own sum is the invoice total. This fits companies that do not
 reclaim purchase tax, as in the United States. Where VAT or GST is reclaimed, the tax lines
@@ -36,7 +39,7 @@ class QuickBooksSetup:
     company: str
     environment: str
     vendors: dict[str, str]
-    accounts: dict[str, str]  # goods, shipping, tax, discount -> account id
+    accounts: dict[str, str]  # shipping, tax, discount and our account numbers -> account id
     minor_version: int = 75
 
     @classmethod
@@ -48,7 +51,7 @@ class QuickBooksSetup:
             raise SystemExit(f"The QuickBooks setup in {path} cannot be used: {error}") from error
         if out.environment not in HOSTS or not re.fullmatch(r"\d+", out.company):
             raise SystemExit("The QuickBooks setup needs a numeric company id and an environment of sandbox or production.")
-        if missing := {"goods", "shipping", "tax", "discount"} - set(out.accounts):
+        if missing := {"shipping", "tax", "discount"} - set(out.accounts):
             raise SystemExit(f"The QuickBooks setup names no account for {', '.join(sorted(missing))}.")
         return out
 
@@ -76,6 +79,8 @@ def to_quickbooks(bill: dict[str, Any], setup: QuickBooksSetup) -> tuple[str, di
 
     def add(account: str, amount: str | None, description: str) -> None:
         value = Decimal(amount or 0) * sign
+        if value and account not in setup.accounts:
+            raise LedgerError(f"Account {account or 'of a line'} has no QuickBooks account in the setup file.")
         if value:
             lines.append({"DetailType": "AccountBasedExpenseLineDetail", "Amount": _number(value), "Description": description[:LONGEST_DESCRIPTION],
                           "AccountBasedExpenseLineDetail": {"AccountRef": {"value": setup.accounts[account]}}})
@@ -83,7 +88,7 @@ def to_quickbooks(bill: dict[str, Any], setup: QuickBooksSetup) -> tuple[str, di
     for line in bill["lines"]:
         # A person may have accepted a line without a quantity or a description.
         size = f" ({Decimal(line['quantity']) * sign:f} × {line['unit_price']})" if line["quantity"] and line["unit_price"] else ""
-        add("goods", line["amount"], (line["description"] or "No description") + size)
+        add(line["account"] or "", line["amount"], (line["description"] or "No description") + size)
     if bill.get("discount"):
         add("discount", str(-Decimal(bill["discount"])), "Discount")
     add("shipping", bill.get("shipping"), "Shipping")

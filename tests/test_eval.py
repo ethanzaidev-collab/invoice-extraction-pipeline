@@ -61,6 +61,30 @@ def test_a_planted_fault_that_passed_is_counted(items):
     assert report["led_astray"]["right"] < report["led_astray"]["of"]
 
 
+def test_whole_invoices_and_accounts_are_counted_apart(items):
+    report = common.grade(items)
+    whole = report["fields"]["Whole invoice, every value"]
+    assert sum(s["of"] for s in whole.values()) == 117 and sum(s["right"] for s in whole.values()) <= min(sum(s["right"] for s in f.values()) for n, f in report["fields"].items() if n != "Lines, all values")
+    counts = report["accounts"]
+    assert counts["of"] == counts["sure_right"] + counts["sure_wrong"] + counts["left_to_person"] + counts["not_read"] == sum(len(x["record"]["lines"]) for x in items)
+    swapped = [dict(x) for x in items]
+    swapped[0]["coding"] = [type(c)("9999", True, "x") for c in swapped[0]["coding"]]
+    assert common.grade(swapped)["accounts"]["sure_wrong"] == counts["sure_wrong"] + len(swapped[0]["coding"])
+
+
+def test_other_documents_are_graded(readings):
+    extractor = OfflineExtractor(Settings().buyer_name)
+    truth = common.load("truth/dev_other.json")
+    answers = {r["id"]: extractor.extract(Document.from_json(readings[r["id"]])).answer for r in truth}
+    report = common.grade([], common.run_others("dev", answers))
+    assert report["others"] == {"right": 4, "of": 8, "passed": 0}  # the rules only know large titles
+    assert report["bundles"] == {"right": 4, "of": 4}
+    perfect = {r["id"]: {"doc_type": r["doc_type"], "starts": r["starts"], "fields": {}} for r in truth}
+    assert common.grade([], common.run_others("dev", perfect))["others"]["right"] == 8
+    nothing = common.grade([], common.run_others("dev", {}))
+    assert (nothing["others"]["right"], nothing["bundles"]["right"]) == (0, 0)
+
+
 def test_no_answer_is_wrong_and_does_not_pass(readings):
     report = common.grade(common.run_split("dev", {}, {}))
     assert report["passed"] == 0
@@ -68,16 +92,18 @@ def test_no_answer_is_wrong_and_does_not_pass(readings):
 
 
 def test_the_blind_prompt_covers_every_invoice_once_and_gives_nothing_away(readings):
-    text = "\n".join(blind_prompt.batch_prompt("dev", n) for n in range(1, 13))
+    text = "\n".join(blind_prompt.batch_prompt("dev", n) for n in range(1, 15))
     names = [blind_prompt.request_name(key) for key in readings]
     accounts = {r["id"]: r["fields"]["bank_account"]["value"] for r in common.load("truth/dev.json")}
-    assert len(set(names)) == 120
+    assert len(set(names)) == len(readings) == 132
     for key, name in zip(readings, names, strict=True):
         assert text.count(f"===== REQUEST {name} =====") == 1
         assert key not in text
         doc = Document.from_json(readings[key])
         masked = words_to_mask(doc, Settings().masks)
         assert render(doc, masked) in text, "the stand-in must see what the app sends"
+        if key not in accounts:
+            continue
         groups = set(re.findall("....", accounts[key]))  # XX16 TEST 0000 ..., as printed; OCR may have damaged one of them
         printed = [w for w in doc.words if w.text in groups or accounts[key] in w.text]
         assert printed, "otherwise the next line proves nothing"
@@ -85,13 +111,13 @@ def test_the_blind_prompt_covers_every_invoice_once_and_gives_nothing_away(readi
     for word in ("layer_mismatch", "bank_changed", "inj_", '"route"'):
         assert word not in text
     with pytest.raises(SystemExit):
-        blind_prompt.batch_prompt("dev", 13)
+        blind_prompt.batch_prompt("dev", 15)
 
 
 def test_the_saved_readings_belong_to_the_generated_files():
     for split in ("dev", "test"):
         if common.readings_path(split).exists():
-            assert set(common.load_readings(split)) == {r["id"] for r in json.loads((ROOT / "data" / "truth" / f"{split}.json").read_text())}
+            assert set(common.load_readings(split)) == {r["id"] for r in common.everything(split)}
 
 
 def test_a_small_run_is_judged_only_on_what_was_asked(readings, tmp_path):

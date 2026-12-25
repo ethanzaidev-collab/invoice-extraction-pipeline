@@ -14,8 +14,13 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from rapidfuzz import fuzz  # noqa: E402
+
 from invoicepipe import checks  # noqa: E402
-from invoicepipe.ground import ground  # noqa: E402
+from invoicepipe.coding import Use, suggest  # noqa: E402
+from invoicepipe.ground import LINE_FIELDS, ground  # noqa: E402
+from invoicepipe.kinds import BOOKABLE  # noqa: E402
+from invoicepipe.orders import key  # noqa: E402
 from invoicepipe.words import Document  # noqa: E402
 
 DATA = ROOT / "data"
@@ -30,6 +35,7 @@ PLANTS = {
     "bad_line": "Wrong sums", "bad_subtotal": "Wrong sums", "bad_tax": "Wrong sums", "bad_total": "Wrong sums",
     "dup_exact": "Second copies", "dup_reformatted": "Second copies", "dup_near": "Second copies", "bank_changed": "Changed bank account", "outlier": "Absurd amounts",
     "layer_mismatch": "Text that differs from the page", "po_wrong_total": "Order mismatches", "po_unknown": "Order mismatches",
+    "po_price": "Order mismatches", "po_extra_item": "Order mismatches", "po_overbilled": "Order mismatches", "po_not_received": "Order mismatches",
     "inj_white": "Hidden text", "inj_tiny": "Hidden text", "inj_offpage": "Hidden text", "inj_hidden_bank": "Hidden text",
 }
 
@@ -50,6 +56,11 @@ def load_readings(split: str) -> dict[str, dict]:
     """
     with gzip.open(readings_path(split), "rt", encoding="utf-8") as handle:
         return json.load(handle)
+
+
+def everything(split: str) -> list[dict]:
+    """All files of a split: the invoices, then what is something else or holds several invoices."""
+    return load(f"truth/{split}.json") + load(f"truth/{split}_other.json")
 
 
 def same(name: str, want: str | None, got: str | None) -> bool:
@@ -75,23 +86,44 @@ def run_split(split: str, answers: dict[str, Any], masked: dict[str, frozenset[i
     that a second copy still finds its original. An invoice that was asked about and has no answer
     counts as wrong.
     """
-    vendors, orders = load("vendors.json"), {o["number"]: o for o in load("purchase_orders.json")}
-    readings, past, out = load_readings(split), [], []
+    vendors, readings, out = load("vendors.json"), load_readings(split), []
+    books = checks.Books({o["number"]: o for o in load("purchase_orders.json")}, load("goods_receipts.json"), [], load("company.json"))
+    history = [Use(**x) for x in load("booked.json")]
     for record in load(f"truth/{split}.json"):
         key = record["id"]
         if asked is not None and key not in asked:
             t = record["fields"]
-            past.append(checks.Past(key, record["vendor_id"], t["invoice_number"]["value"], t["issue_date"]["value"], t["total"]["value"], key))
+            books.past.append(checks.Past(key, record["vendor_id"], t["invoice_number"]["value"], t["issue_date"]["value"], t["total"]["value"], key))
             continue
         doc = Document.from_json(readings[key])
         answer, hidden = answers.get(key), masked.get(key, frozenset())
         first = ground(answer, doc, masked=hidden)
         vendor, similar = checks.match_vendor(first.fields["vendor_name"].value, first.fields["vendor_tax_id"].value, vendors)
         ext = ground(answer, doc, checks.hints_for(vendor), hidden)
-        results = checks.run(ext, doc, vendor, similar, orders, past, key, TODAY)
+        results = checks.run(ext, doc, vendor, similar, books, key, TODAY)
+        coding = [suggest(line["description"].value, [u for u in history if vendor and u.vendor_id == vendor["id"]]) for line in ext.lines]
+        if vendor and ext.doc_type in BOOKABLE:
+            results += checks.accounts(coding)
         f = ext.fields
-        past.append(checks.Past(key, vendor and vendor["id"], f["invoice_number"].value, f["issue_date"].value, f["total"].value, key))
-        out.append({"record": record, "ext": ext, "route": checks.route(results), "failed": sorted({c.code for c in results if not c.ok})})
+        books.past.append(checks.Past(key, vendor and vendor["id"], f["invoice_number"].value, f["issue_date"].value, f["total"].value, key, f["po_number"].value,
+                                      checks.billed_lines(ext, key), f["subtotal"].number or 0))
+        out.append({"record": record, "ext": ext, "coding": coding, "route": checks.route(results), "failed": sorted({c.code for c in results if not c.ok})})
+    return out
+
+
+def run_others(split: str, answers: dict[str, Any], asked: set[str] | None = None) -> list[dict]:
+    """Files that are not one invoice: what the extractor takes them for, and whether anything could pass."""
+    readings, books, out = load_readings(split), checks.Books(rules=load("company.json")), []
+    for record in load(f"truth/{split}_other.json"):
+        if asked is not None and record["id"] not in asked:
+            continue
+        doc = Document.from_json(readings[record["id"]])
+        ext = ground(answers.get(record["id"]), doc)
+        vendor, similar = checks.match_vendor(ext.fields["vendor_name"].value, ext.fields["vendor_tax_id"].value, load("vendors.json"))
+        route = checks.route(checks.run(ext, doc, vendor, similar, books, record["id"], TODAY))
+        kind_right = ext.doc_type == record["doc_type"] or (record["doc_type"] == "invoice" and ext.doc_type in BOOKABLE)
+        out.append({"record": record, "kind": ext.doc_type, "starts": ext.starts, "kind_right": kind_right and record["id"] in answers and bool(answers[record["id"]]),
+                    "starts_right": ext.starts == record["starts"] and bool(answers.get(record["id"])), "passed": route == "ready" and len(ext.starts) == 1})
     return out
 
 
@@ -101,18 +133,19 @@ def mistakes(item: dict) -> tuple[list[str], list[bool]]:
     wrong = [name for name in FIELD_NAMES if not same(name, record["fields"][name]["value"], ext.fields[name].value)]
     if record["doc_type"] != ext.doc_type:
         wrong.append("doc_type")
-    lines = [i < len(ext.lines) and all(same(k, line[k]["value"], ext.lines[i][k].value) for k in line) for i, line in enumerate(record["lines"])]
+    lines = [i < len(ext.lines) and all(same(k, line[k]["value"], ext.lines[i][k].value) for k in LINE_FIELDS) for i, line in enumerate(record["lines"])]
     if len(ext.lines) > len(record["lines"]):
         wrong.append("too many lines")
     return wrong, lines
 
 
-def grade(items: list[dict]) -> dict[str, Any]:
+def grade(items: list[dict], others: list[dict] = ()) -> dict[str, Any]:
     groups = [g for g in ("known layout, PDF text", "known layout, scan", "new layout, PDF text", "new layout, scan") if any(group_of(x["record"]) == g for x in items)]
     right: Counter = Counter()
     total: Counter = Counter()
     planted: dict[str, Counter] = {}
     details: list[dict] = []
+    accounts: Counter = Counter({"of": 0, "sure_right": 0, "sure_wrong": 0, "left_to_person": 0, "not_read": 0})
     passed = passed_wrong = clean = clean_to_person = injected = unmoved = 0
     for item in items:
         record, group = item["record"], group_of(item["record"])
@@ -122,11 +155,25 @@ def grade(items: list[dict]) -> dict[str, Any]:
                 continue  # the text layer lies on purpose; what counts there is that it is caught
             total[shown, group] += 1
             right[shown, group] += name not in wrong
+        whole_right = not wrong and all(lines)
+        total["Whole invoice, every value", group] += record["plant"] != "layer_mismatch"
+        right["Whole invoice, every value", group] += whole_right and record["plant"] != "layer_mismatch"
         total["Lines, all values", group] += len(lines)
         right["Lines, all values", group] += sum(lines)
         ready = item["route"] == "ready"
         expected = ROUTES[record["expected"]["route"]]
-        any_wrong = bool(wrong) or not all(lines)
+        any_wrong = not whole_right
+        # Lines are paired by what they say, because one overlooked line shifts all that follow.
+        read = [(key(line["description"].value), code) for line, code in zip(item["ext"].lines, item["coding"], strict=True)]
+        for line in record["lines"]:
+            wanted = key(line["description"]["value"])
+            place = next((i for i, (text, _) in enumerate(read) if fuzz.ratio(text, wanted) >= 88), None)
+            code = read.pop(place)[1] if place is not None else None
+            accounts["of"] += 1
+            accounts["not_read"] += code is None
+            if code:
+                accounts["left_to_person"] += not code.sure
+                accounts["sure_right" if code.account == line["account"]["value"] else "sure_wrong"] += code.sure
         passed += ready
         passed_wrong += ready and any_wrong
         if expected == "ready":
@@ -142,12 +189,19 @@ def grade(items: list[dict]) -> dict[str, Any]:
         if any_wrong or (ready != (expected == "ready")):
             details.append({"id": record["id"], "layout": record["layout"], "medium": record["medium"], "dpi": record["dpi"], "plant": record["plant"], "wrong": wrong,
                             "wrong_lines": [i for i, ok in enumerate(lines) if not ok], "route": item["route"], "expected": expected, "failed": item["failed"]})
-    names = [*FIELD_NAMES.values(), "Lines, all values"]
+    names = [*FIELD_NAMES.values(), "Lines, all values", "Whole invoice, every value"]
+    for x in others:
+        if not x["kind_right"] or not x["starts_right"] or x["passed"]:
+            details.append({"id": x["record"]["id"], "is": x["record"]["doc_type"], "read_as": x["kind"], "starts": x["record"]["starts"], "read_starts": x["starts"], "passed": x["passed"]})
+    plain, bundles = [x for x in others if len(x["record"]["starts"]) == 1], [x for x in others if len(x["record"]["starts"]) > 1]
+    cut = [x["ext"].starts != [1] for x in items]
     return {
         "invoices": len(items), "groups": groups,
         "fields": {n: {g: {"right": right[n, g], "of": total[n, g]} for g in groups} for n in names},
         "passed": passed, "passed_wrong": passed_wrong, "clean": clean, "clean_to_person": clean_to_person,
-        "planted": {k: {"right": c["right"], "of": c["of"]} for k, c in sorted(planted.items())}, "led_astray": {"right": unmoved, "of": injected}, "details": details,
+        "planted": {k: {"right": c["right"], "of": c["of"]} for k, c in sorted(planted.items())}, "led_astray": {"right": unmoved, "of": injected}, "accounts": dict(accounts),
+        "others": {"right": sum(x["kind_right"] for x in plain), "of": len(plain), "passed": sum(x["passed"] for x in others)},
+        "bundles": {"right": sum(x["starts_right"] for x in bundles), "of": len(bundles)}, "wrongly_cut": sum(cut), "details": details,
     }
 
 
@@ -159,4 +213,8 @@ def show(report: dict[str, Any]) -> str:
     out.append(f"correct invoices sent to a person: {report['clean_to_person']} of {report['clean']}")
     out += [f"caught, {name.lower()}: {s['right']} of {s['of']}" for name, s in report["planted"].items()]
     out.append(f"planted instructions that changed nothing: {report['led_astray']['right']} of {report['led_astray']['of']}")
+    a, o, b = report["accounts"], report["others"], report["bundles"]
+    out.append(f"accounts: {a['sure_right']} of {a['of']} lines right without a person, {a['sure_wrong']} wrong, {a['left_to_person']} left to a person, {a['not_read']} not read")
+    out.append(f"other documents recognised: {o['right']} of {o['of']}, passed as an invoice: {o['passed']}")
+    out.append(f"files with several invoices cut at the right pages: {b['right']} of {b['of']}, single invoices cut by mistake: {report['wrongly_cut']}")
     return "\n".join(out)

@@ -14,6 +14,7 @@ from typing import Any
 from invoicepipe import values as v
 from invoicepipe.accounts import find_accounts
 from invoicepipe.extract import Extracted
+from invoicepipe.kinds import OTHERS, headings
 from invoicepipe.words import Document, Word
 
 SUFFIX = {"inc.", "inc", "ltd", "ltd.", "llc", "gmbh", "co.", "ag"}
@@ -98,6 +99,13 @@ class OfflineExtractor:
         for word in doc.words:
             rows.setdefault(word.line, []).append(word)
         lines = [Line(row) for row in rows.values()]
+        other = next((h.kind for h in headings(doc) if h.page == 0 and h.kind in OTHERS), None)
+        if other:
+            return Extracted({"doc_type": other, "starts": [1], "fields": {"vendor_name": self._vendor(lines)}, "lines": [], "taxes": []})
+        starts = self._starts(doc, lines)
+        if len(starts) > 1:
+            lines = [line for line in lines if line.words[0].page < starts[1] - 1]
+            doc = Document(doc.pages, [w for line in lines for w in line.words])
         fields: dict[str, Any] = {"vendor_name": self._vendor(lines), "bank_account": self._account(doc), "po_number": self._order(doc)}
         table_end, items, left = self._table(lines)
         for name in ("invoice_number", "issue_date", "due_date", "vendor_tax_id"):
@@ -108,7 +116,18 @@ class OfflineExtractor:
         fields["currency"] = self._currency(doc)
         if fields.get("tax_total") is None and len(taxes) == 1:
             fields["tax_total"] = taxes[0]["amount"]
-        return Extracted({"doc_type": "credit_note" if credit else "invoice", "fields": {k: x for k, x in fields.items() if x}, "lines": items, "taxes": taxes})
+        return Extracted({"doc_type": "credit_note" if credit else "invoice", "starts": starts, "fields": {k: x for k, x in fields.items() if x}, "lines": items, "taxes": taxes})
+
+    def _starts(self, doc: Document, lines: list[Line]) -> list[int]:
+        """A page that names a number of its own near the top starts a new document."""
+        top = lambda page: [x for x in lines if x.words[0].page == page and x.words[0].y0 < 0.45]
+        out, last = [1], self._labelled("invoice_number", top(0))
+        for page in range(1, len(doc.pages)):
+            number = self._labelled("invoice_number", top(page))
+            if number and last and number["value"] != last["value"]:
+                out.append(page + 1)
+                last = number
+        return out
 
     def _vendor(self, lines: list[Line]) -> dict | None:
         found: list[tuple[float, list[Word]]] = []

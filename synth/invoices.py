@@ -66,6 +66,10 @@ class Spec:
     dpi: int = 170
     duplicate_of: str | None = None
     seed: int = 0
+    kind: str = "invoice"  # or a document that is not one, see others.py
+    follows: str | None = None  # a further invoice for the order of this one
+    parts: tuple[Spec, ...] = ()  # several invoices in one file
+    data: str | None = None  # carries e-invoice data: "cii", "cii_other_account" or "ubl"
 
 
 @dataclass(frozen=True)
@@ -211,6 +215,23 @@ def _slip(value: Decimal, rng: random.Random) -> Decimal:
     return -changed if value < 0 else changed
 
 
+def with_lines(inv: Invoice, lines: tuple[Line, ...]) -> Invoice:
+    """The invoice with other lines and the totals that follow from them, without discount and shipping."""
+    subtotal = sum((x.amount for x in lines), Decimal(0))
+    bases: dict[Decimal, Decimal] = {}
+    for x in lines:
+        bases[x.tax_rate] = bases.get(x.tax_rate, Decimal(0)) + x.amount
+    taxes = tuple(Tax(r, bases[r], cents(bases[r] * r / 100)) for r in sorted(bases, reverse=True))
+    tax_total = sum((t.amount for t in taxes), Decimal(0))
+    return replace(inv, lines=lines, subtotal=subtotal, discount=None, shipping=None, taxes=taxes, tax_total=tax_total, total=subtotal + tax_total)
+
+
+def follow_up(original: Invoice, spec: Spec) -> Invoice:
+    """A second invoice for an order that the first one has already used up in part."""
+    own = build(spec)
+    return replace(with_lines(own, original.lines[2:4]), po_number=original.po_number, issue_date=original.issue_date + timedelta(days=16), due_date=original.due_date + timedelta(days=16))
+
+
 def _plant(inv: Invoice, rng: random.Random) -> Invoice:
     plant = inv.spec.plant
     if plant == "bad_line":
@@ -229,15 +250,7 @@ def _plant(inv: Invoice, rng: random.Random) -> Invoice:
         return replace(inv, bank_account=iban("FAKE", f"{rng.randrange(10**13, 10**14)}"))
     if plant == "outlier":
         # Three zeros too many in every quantity. The sums are right; the size is not.
-        lines = tuple(replace(x, quantity=x.quantity * 1000, amount=cents(x.quantity * 1000 * x.unit_price)) for x in inv.lines)
-        subtotal = sum((x.amount for x in lines), Decimal(0))
-        bases: dict[Decimal, Decimal] = {}
-        for x in lines:
-            bases[x.tax_rate] = bases.get(x.tax_rate, Decimal(0)) + x.amount
-        taxes = tuple(Tax(r, bases[r], cents(bases[r] * r / 100)) for r in sorted(bases, reverse=True))
-        tax_total = sum((t.amount for t in taxes), Decimal(0))
-        return replace(inv, lines=lines, subtotal=subtotal, discount=None, shipping=None, taxes=taxes,
-                       tax_total=tax_total, total=subtotal + tax_total)
+        return with_lines(inv, tuple(replace(x, quantity=x.quantity * 1000, amount=cents(x.quantity * 1000 * x.unit_price)) for x in inv.lines))
     if plant == "layer_mismatch":
         # The page shows the true total; the text behind it says ten times as much.
         return replace(inv, layer={"total": money(inv.total * 10, inv.vendor)})

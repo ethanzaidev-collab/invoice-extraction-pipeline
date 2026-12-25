@@ -1,11 +1,13 @@
-export type Status = "received" | "reading" | "ready" | "needs_review" | "high_risk" | "duplicate" | "failed" | "approved" | "rejected";
+export type Status = "received" | "reading" | "ready" | "needs_review" | "high_risk" | "duplicate" | "failed" | "approved" | "rejected" | "split";
 
 export interface Me { email: string; name: string; role: string; can: string[] }
 export interface DemoUser { email: string; name: string; role: string }
 export interface Summary {
   id: number; ref: string; filename: string; created_at: string; status: Status; vendor: string | null; number: string | null; issue_date: string | null;
-  total: string | null; currency: string | null; doc_type: string | null; reason: string | null; open_checks: number; scanned: boolean; exported: string[];
+  total: string | null; currency: string | null; doc_type: string | null; reason: string | null; open_checks: number; scanned: boolean; exported: string[]; part: string | null;
 }
+export interface Coding { account: string | null; sure: boolean; why: string; by: string | null }
+export interface Matched { item: string; ordered: string; received: string | null; before: string; billed: string; ok: boolean }
 export interface Place { page: number; x0: number; y0: number; x1: number; y1: number }
 export interface Value { kind: string; value: string | null; raw: string; places: Place[]; status: "confirmed" | "doubtful" | "unconfirmed" | "missing" | "corrected"; note: string }
 export interface Equation { parts: [string, string][]; result: string; printed: string; difference: string }
@@ -18,6 +20,13 @@ export interface Detail extends Summary {
   extraction: { doc_type: string; fields: Record<string, Value>; lines: Record<string, Value>[]; taxes: Record<string, Value>[] } | null;
   edits: { at: string; user: string; field: string; old: string | null; new: string | null }[];
   exports: { target: string; at: string; remote_id: string | null }[];
+  coding: Coding[]; accounts: { number: string; name: string }[]; matching: Matched[] | null; po_number: string | null;
+  parent: { id: number; ref: string } | null; parts: Summary[]; obstacle: string | null; needs_reason: boolean;
+}
+export interface Figures {
+  checked: number; in_progress: number; passed: number; approved: number; rejected: number; waiting: number; duplicates: number; failed: number;
+  reasons: { code: string; text: string; count: number }[]; oldest_waiting: string | null; seconds_to_check: number | null; minutes_to_decide: number | null;
+  lines: number; lines_sure: number; lines_chosen: number;
 }
 export interface Demo { extractor: string; offline: boolean; masks: string[]; ledger: string; users: DemoUser[] }
 export interface LogEntry { id: number; at: string; user: string; action: string; invoice: string | null; detail: Record<string, unknown> }

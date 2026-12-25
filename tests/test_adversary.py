@@ -31,7 +31,7 @@ def judge(doc, answer, world):
     vendor, _ = checks.match_vendor(first.fields["vendor_name"].value, first.fields["vendor_tax_id"].value, world.vendors)
     ext = ground(answer, doc, checks.hints_for(vendor))
     vendor, similar = checks.match_vendor(ext.fields["vendor_name"].value, ext.fields["vendor_tax_id"].value, world.vendors)
-    results = checks.run(ext, doc, vendor, similar, world.orders, [], "x", date(2026, 12, 22))
+    results = checks.run(ext, doc, vendor, similar, world.books(), "x", date(2026, 12, 22))
     return checks.route(results), ext, sorted({c.code for c in results if not c.ok})
 
 

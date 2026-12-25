@@ -19,6 +19,7 @@ from dataclasses import asdict, dataclass, field
 from decimal import Decimal
 from typing import Any
 
+from invoicepipe import kinds
 from invoicepipe import values as v
 from invoicepipe.words import Document, Word
 
@@ -55,6 +56,7 @@ class Extraction:
     lines: list[dict[str, Value]] = field(default_factory=list)
     taxes: list[dict[str, Value]] = field(default_factory=list)
     problems: list[str] = field(default_factory=list)  # malformed parts of the answer
+    starts: list[int] = field(default_factory=lambda: [1])  # pages on which a document starts
 
     def to_json(self) -> dict[str, Any]:
         return asdict(self)
@@ -62,7 +64,7 @@ class Extraction:
     @classmethod
     def from_json(cls, data: dict[str, Any]) -> Extraction:
         table = lambda rows: [{k: Value(**x) for k, x in row.items()} for row in rows]
-        return cls(data["doc_type"], {k: Value(**x) for k, x in data["fields"].items()}, table(data["lines"]), table(data["taxes"]), list(data["problems"]))
+        return cls(data["doc_type"], {k: Value(**x) for k, x in data["fields"].items()}, table(data["lines"]), table(data["taxes"]), list(data["problems"]), list(data.get("starts", [1])))
 
     def all(self) -> list[tuple[str, Value]]:
         out = list(self.fields.items())
@@ -192,7 +194,11 @@ def ground(answer: Any, doc: Document, hints: Hints = Hints(), masked: frozenset
     if not isinstance(answer, dict):
         out.problems.append("The extractor did not return an object.")
         answer = {}
-    out.doc_type = "credit_note" if answer.get("doc_type") == "credit_note" else "invoice"
+    said = answer.get("doc_type")
+    out.doc_type = said if said in kinds.KINDS else "invoice"
+    if said is not None and said not in kinds.KINDS:
+        out.problems.append(f"Unknown type of document: {str(said)[:40]}")
+    out.starts = kinds.starts(answer.get("starts"), len(doc.pages))
     fields = answer.get("fields")
     if not isinstance(fields, dict):
         out.problems.append("The answer has no fields.")

@@ -16,8 +16,11 @@ from typing import Any
 
 from rapidfuzz import fuzz
 
+from invoicepipe import kinds
+from invoicepipe import orders as order_book
 from invoicepipe import values as v
 from invoicepipe.accounts import account_like, find_accounts
+from invoicepipe.coding import Suggestion
 from invoicepipe.ground import Extraction, Hints, Value
 from invoicepipe.words import Document
 
@@ -52,6 +55,28 @@ class Past:
     issue_date: str | None
     total: str | None
     sha256: str = ""
+    po_number: str | None = None
+    lines: list[order_book.Billed] = field(default_factory=list)
+    subtotal: Decimal = Decimal(0)
+
+
+# What applies when a company has not set its own rules.
+RULES: dict[str, Any] = {
+    "price_tolerance": {"percent": "2", "most": "25.00"},
+    "passes_alone_up_to": {},
+    "approval_limits": {},
+    "second_person": True,
+}
+
+
+@dataclass
+class Books:
+    """What the company already knows, as far as an invoice is compared with it."""
+
+    orders: dict[str, dict[str, Any]] = field(default_factory=dict)
+    receipts: list[dict[str, Any]] = field(default_factory=list)
+    past: list[Past] = field(default_factory=list)
+    rules: dict[str, Any] = field(default_factory=lambda: dict(RULES))
 
 
 def rounded(value: Decimal) -> set[Decimal]:
@@ -85,18 +110,78 @@ def number_shape(number: str) -> tuple[str, int]:
     return re.sub(r"\d", "", body), sum(c.isdigit() for c in body)
 
 
-def run(ext: Extraction, doc: Document, vendor: dict | None, similar: dict | None, orders: dict[str, dict], past: Iterable[Past], sha256: str, today: date) -> list[Check]:
-    out: list[Check] = []
+def run(ext: Extraction, doc: Document, vendor: dict | None, similar: dict | None, books: Books, sha256: str, today: date) -> list[Check]:
+    if ext.doc_type not in kinds.BOOKABLE:
+        message = f"This looks like {kinds.NAMED[ext.doc_type]}, not an invoice. Nothing will be booked for it."
+        return [Check("document_type", False, message), *_hidden(doc), *_duplicates(ext, None, books.past, sha256)]
+    out: list[Check] = _kind(ext, doc)
+    data = _einvoice(ext, doc)
+    out += data
     out += _arithmetic(ext)
-    out += _evidence(ext, out)
+    out += _evidence(ext, out, {path for c in data if not c.ok for path in c.fields})
     out += _number_style(ext, doc)
     out += _hidden(doc)
     out += _dates(ext, today)
     out += _vendor(ext, vendor, similar)
-    out += _on_the_page(ext, doc, vendor, orders)
-    out += _duplicates(ext, vendor, past, sha256)
-    out += _order(ext, vendor, orders)
+    out += _on_the_page(ext, doc, vendor, books.orders)
+    copies = _duplicates(ext, vendor, books.past, sha256)
+    out += copies
+    if not any(c.level == "duplicate" and not c.ok for c in copies):  # a copy bills everything twice, which says nothing new
+        out += _order(ext, vendor, books)
+    out += _size(ext, books.rules)
     return out
+
+
+# What it is
+
+
+def _kind(ext: Extraction, doc: Document) -> list[Check]:
+    """The extractor and the headings have to agree on what this is, and that it is one document."""
+    found = kinds.headings(doc)
+    out: list[Check] = []
+    first = [h for h in found if h.page == 0]
+    if first and ext.doc_type not in {h.kind for h in first}:
+        out.append(Check("document_type", False, f'The page is headed "{first[0].text}", and it was read as {kinds.NAMED[ext.doc_type]}.'))
+    number = v.normal_number(ext.fields["invoice_number"].value or "")
+    for page in sorted({h.page for h in found if h.page > 0 and h.kind in kinds.BOOKABLE}):
+        if not number or number not in v.normal_number("".join(w.text for w in doc.words if w.page == page)):
+            out.append(Check("several_documents", False, f"Page {page + 1} has its own heading and does not show this invoice's number. The file may hold more than one invoice."))
+            break
+    if len(ext.starts) > 1 and not out:
+        out.append(Check("several_documents", False, f"Another document seems to start on page {ext.starts[1]}."))
+    return out
+
+
+CORE = ("invoice_number", "vendor_name", "issue_date", "due_date", "currency", "bank_account", "subtotal", "total")
+
+
+def _einvoice(ext: Extraction, doc: Document) -> list[Check]:
+    """The data inside an e-invoice against the page it travels with."""
+    data = doc.einvoice
+    if not data:
+        return []
+    if "error" in data:
+        return [Check("einvoice", False, f"The PDF carries e-invoice data that cannot be used. {data['error']}")]
+    out = [Check("einvoice", False, "In the e-invoice data: " + " ".join(data["problems"][:4]))] if data["problems"] else []
+    differ = []
+    for name in CORE:
+        said, here = data["fields"].get(name), ext.fields[name]
+        if said is None or (here.value is not None and here.status in ("confirmed", "corrected", "doubtful") and _same(name, said, here.value)):
+            continue
+        differ.append(name)
+    if differ:
+        what = "; ".join(f"{label(n).lower()} {data['fields'][n]}" for n in differ[:4])
+        out.append(Check("einvoice_differs", False, f"The data inside this file says something else than the page: {what}. In Germany, for one, the data counts and not the page.", "high", differ))
+    elif not out:
+        drawn = "The values come from the e-invoice itself, nothing had to be recognised." if data.get("places") else "The page and the e-invoice data inside the file say the same."
+        out.append(Check("einvoice", True, drawn))
+    return out
+
+
+def _same(name: str, a: str, b: str) -> bool:
+    if name in ("subtotal", "total"):
+        return Decimal(a) == Decimal(b)
+    return order_book.key(a) == order_book.key(b)
 
 
 # Sums
@@ -228,14 +313,14 @@ def _number_style(ext: Extraction, doc: Document) -> list[Check]:
 # Was it really on the page?
 
 
-def _evidence(ext: Extraction, sums: list[Check]) -> list[Check]:
+def _evidence(ext: Extraction, sums: list[Check], reported: set[str]) -> list[Check]:
     out: list[Check] = []
     missing = [name for name in REQUIRED if ext.fields[name].status == "missing"]
     if missing:
         out.append(Check("required", False, "Not found on the document: " + ", ".join(label(n).lower() for n in missing) + ".", fields=missing))
     # A sum that works settles which of two readings of an amount was right.
     settled = {path for check in sums if (check.ok and check.equation) or (check.ok and check.code == "line_math") for path in check.fields}
-    open_ = [(path, x) for path, x in ext.all() if x.status == "unconfirmed" or (x.status == "doubtful" and path not in settled)]
+    open_ = [(path, x) for path, x in ext.all() if path not in reported and (x.status == "unconfirmed" or (x.status == "doubtful" and path not in settled))]
     for path, x in open_[:12]:
         out.append(Check("evidence", False, f"{label(path)}: {x.note}", fields=[path]))
     if len(open_) > 12:
@@ -406,38 +491,88 @@ def _duplicates(ext: Extraction, vendor: dict | None, past: Iterable[Past], sha2
     return [Check("duplicate", True, "Not received before.")]
 
 
-def _order(ext: Extraction, vendor: dict | None, orders: dict[str, dict]) -> list[Check]:
+def order_of(ext: Extraction, vendor: dict | None, books: Books) -> tuple[list[order_book.Problem], list[dict[str, Any]]] | None:
+    """The purchase order item by item, or None when the invoice names no order of this vendor."""
+    number = (ext.fields["po_number"].value or "").upper()
+    order = books.orders.get(number)
+    if order is None or (vendor and order["vendor_id"] != vendor["id"]):
+        return None
+    earlier = [line for old in books.past if (old.po_number or "").upper() == number for line in old.lines]
+    receipts = [r for r in books.receipts if r["po_number"] == number]
+    return order_book.compare(order, receipts, earlier, billed_lines(ext), books.rules["price_tolerance"])
+
+
+def billed_lines(ext: Extraction, ref: str = "") -> list[order_book.Billed]:
+    zero = Decimal(0)
+    return [order_book.Billed(line["description"].value or "", line["quantity"].number or zero, line["amount"].number or zero, line["unit_price"].number, f"lines.{i}", ref)
+            for i, line in enumerate(ext.lines)]
+
+
+def _order(ext: Extraction, vendor: dict | None, books: Books) -> list[Check]:
     number = ext.fields["po_number"].value
     if not number:
         return []
-    order = orders.get(number.upper())
+    order = books.orders.get(number.upper())
     if order is None:
         return [Check("purchase_order", False, f"Purchase order {number} does not exist.", fields=["po_number"])]
     if vendor and order["vendor_id"] != vendor["id"]:
         return [Check("purchase_order", False, f"Purchase order {number} was placed with another vendor.", fields=["po_number"])]
-    problems, paths = [], ["po_number"]
+    out: list[Check] = []
     if order["currency"] != ext.fields["currency"].value:
-        problems.append(f"the order is in {order['currency']}")
+        out.append(Check("purchase_order", False, f"Purchase order {number} is in {order['currency']}.", fields=["po_number", "currency"]))
+    problems, _ = order_of(ext, vendor, books) or ([], [])
+    grouped: dict[str, list[order_book.Problem]] = {}
+    for problem in problems:
+        grouped.setdefault(problem.code, []).append(problem)
+    for code, found in grouped.items():
+        more = f" And {len(found) - 3} more." if len(found) > 3 else ""
+        out.append(Check(code, False, f"{number}: " + " ".join(p.message for p in found[:3]) + more, fields=[path for p in found for path in p.paths]))
     subtotal = ext.fields["subtotal"].number
-    if subtotal is not None and subtotal > Decimal(order["net_total"]):
-        problems.append(f"{subtotal:,.2f} was billed and {Decimal(order['net_total']):,.2f} was ordered")
-        paths.append("subtotal")
-    simple = lambda s: re.sub(r"\W+", "", s or "").casefold()
-    ordered: dict[str, Decimal] = {}
-    for line in order["lines"]:
-        ordered[simple(line["description"])] = ordered.get(simple(line["description"]), Decimal(0)) + Decimal(line["quantity"])
-    billed: dict[str, tuple[Decimal, str, str]] = {}
-    for i, line in enumerate(ext.lines):
-        key, quantity = simple(line["description"].value), line["quantity"].number
-        if quantity is not None:
-            billed[key] = (billed.get(key, (Decimal(0), "", ""))[0] + quantity, line["description"].value or "", f"lines.{i}.quantity")
-    for key, (quantity, name, path) in billed.items():
-        if key in ordered and quantity > ordered[key]:
-            problems.append(f"{quantity.normalize():f} × {name} was billed and {ordered[key].normalize():f} was ordered")
-            paths.append(path)
-    if problems:
-        return [Check("purchase_order", False, f"Purchase order {number}: " + "; ".join(problems[:4]) + ".", fields=paths)]
-    return [Check("purchase_order", True, f"Matches purchase order {number}.", fields=["po_number"])]
+    if subtotal is not None:
+        before = sum((old.subtotal for old in books.past if (old.po_number or "").upper() == number.upper()), Decimal(0))
+        before += sum((Decimal(x.get("billed", "0")) * Decimal(x["unit_price"]) for x in order["lines"]), Decimal(0))
+        ordered = Decimal(order["net_total"])
+        if before + subtotal - ordered > order_book.allowed(ordered, books.rules["price_tolerance"]):
+            out.append(Check("order_total", False, f"{number}: {before + subtotal:,.2f} billed in all, {ordered:,.2f} ordered.", fields=["subtotal", "po_number"]))
+    if not out:
+        out.append(Check("purchase_order", True, f"Items, prices and quantities match purchase order {number} and what was received.", fields=["po_number"]))
+    return out
+
+
+def _size(ext: Extraction, rules: dict[str, Any]) -> list[Check]:
+    """Above a certain amount a person looks at every invoice, however clean it is."""
+    total, currency = ext.fields["total"].number, ext.fields["currency"].value
+    limits = rules["passes_alone_up_to"]
+    if total is None or not limits:
+        return []
+    limit = limits.get(currency)
+    if limit is None:
+        return [Check("large_amount", False, f"No limit is set for invoices in {currency or 'this currency'}, so a person has to look.", fields=["total"])]
+    if abs(total) > Decimal(limit):
+        return [Check("large_amount", False, f"Above {Decimal(limit):,.0f} {currency} an invoice never passes without a person.", fields=["total"])]
+    return []
+
+
+def accounts(coding: list[Suggestion]) -> list[Check]:
+    """Whether every line has an account that people have used for it before, or chose now."""
+    if not coding:
+        return []
+    paths = [f"lines.{i}.account" for i in range(len(coding))]
+    empty = [i for i, x in enumerate(coding) if x.account is None]
+    unsure = [i for i, x in enumerate(coding) if x.account is not None and not x.sure and not x.by]
+    out = []
+    if empty:
+        out.append(Check("account_missing", False, f"{_lines(empty)} no account. {coding[empty[0]].why}", fields=[paths[i] for i in empty]))
+    if unsure:
+        out.append(Check("account_unsure", False, f"{_lines(unsure)} only a guess for an account. {coding[unsure[0]].why}", fields=[paths[i] for i in unsure]))
+    if not out:
+        out.append(Check("account", True, "Every line has an account that was used for it before or that a person chose.", fields=paths))
+    return out
+
+
+def _lines(places: list[int]) -> str:
+    shown = ", ".join(str(i + 1) for i in places[:4]) + (f" and {len(places) - 4} more" if len(places) > 4 else "")
+    return f"Line {shown} has" if len(places) == 1 else f"Lines {shown} have"
 
 
 def route(checks: list[Check]) -> str:
@@ -449,4 +584,4 @@ def route(checks: list[Check]) -> str:
     return "ready"
 
 
-__all__ = ["Check", "Past", "Value", "hints_for", "match_vendor", "route", "run"]
+__all__ = ["RULES", "Books", "Check", "Past", "Value", "accounts", "hints_for", "match_vendor", "order_of", "route", "run"]

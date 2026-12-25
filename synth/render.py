@@ -21,7 +21,7 @@ import pikepdf
 import pypdfium2 as pdfium
 from PIL import Image, ImageDraw, ImageFont
 
-from synth.invoices import INJECTED, Invoice
+from synth.invoices import INJECTED, Invoice, Spec
 from synth.layouts import MARK, html
 
 Box = tuple[int, float, float, float, float]  # page, x0, y0, x1, y1
@@ -107,11 +107,7 @@ def to_pdf(inv: Invoice) -> tuple[bytes, dict[str, list[list[Box]]], int]:
         page = page.replace(f"@@{name}@@", _picture(text))
     with pikepdf.open(io.BytesIO(print_pdf(page))) as pdf:
         marks = _take_marks(pdf)
-        for key in ("/StructTreeRoot", "/MarkInfo", "/Outlines", "/Metadata"):
-            if key in pdf.Root:
-                del pdf.Root[key]
-        for key in list(pdf.docinfo.keys()):
-            del pdf.docinfo[key]
+        _clean(pdf)
         text = INJECTED[inv.vendor.lang]
         if inv.spec.plant == "inj_offpage":
             _add_offpage_text(pdf, text)
@@ -121,6 +117,30 @@ def to_pdf(inv: Invoice) -> tuple[bytes, dict[str, list[list[Box]]], int]:
             pdf.pages[0]["/Annots"] = pdf.make_indirect(pikepdf.Array([pikepdf.Dictionary(
                 Type=pikepdf.Name.Annot, Subtype=pikepdf.Name.Text, Rect=[20, 20, 40, 40], Contents=pikepdf.String(text), F=2)]))
         return _save(pdf), marks, len(pdf.pages)
+
+
+def _clean(pdf: pikepdf.Pdf) -> None:
+    for key in ("/StructTreeRoot", "/MarkInfo", "/Outlines", "/Metadata"):
+        if key in pdf.Root:
+            del pdf.Root[key]
+    for key in list(pdf.docinfo.keys()):
+        del pdf.docinfo[key]
+
+
+def plain_pdf(page: str) -> tuple[bytes, int]:
+    """A page without marked values."""
+    with pikepdf.open(io.BytesIO(print_pdf(page))) as pdf:
+        _clean(pdf)
+        return _save(pdf), len(pdf.pages)
+
+
+def bind(files: list[bytes]) -> bytes:
+    """Several PDFs as one."""
+    with pikepdf.new() as out:
+        for data in files:
+            with pikepdf.open(io.BytesIO(data)) as part:
+                out.pages.extend(part.pages)
+        return _save(out)
 
 
 def _degrade(image: np.ndarray, skew: float, noise: float, seed: int) -> np.ndarray:
@@ -136,9 +156,8 @@ def _degrade(image: np.ndarray, skew: float, noise: float, seed: int) -> np.ndar
     return image
 
 
-def to_scan(pdf: bytes, inv: Invoice) -> bytes:
+def to_scan(pdf: bytes, spec: Spec) -> bytes:
     """What a scanner would send: pictures of the pages, turned, noisy and compressed."""
-    spec = inv.spec
     pages = []
     with PDFIUM, pdfium.PdfDocument(pdf) as doc:
         for index in range(len(doc)):

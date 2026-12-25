@@ -1,0 +1,384 @@
+[
+ {
+  "id": "TX01",
+  "file": "TX01.pdf",
+  "split": "test",
+  "layout": "L04",
+  "layout_group": "seen",
+  "medium": "pdf",
+  "doc_type": "statement",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "TX02",
+  "file": "TX02.pdf",
+  "split": "test",
+  "layout": "L14",
+  "layout_group": "held_out",
+  "medium": "pdf",
+  "doc_type": "reminder",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "TX03",
+  "file": "TX03.pdf",
+  "split": "test",
+  "layout": "L02",
+  "layout_group": "seen",
+  "medium": "scan_pdf",
+  "doc_type": "quote",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "TX04",
+  "file": "TX04.pdf",
+  "split": "test",
+  "layout": "L12",
+  "layout_group": "held_out",
+  "medium": "pdf",
+  "doc_type": "order_confirmation",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "TX05",
+  "file": "TX05.pdf",
+  "split": "test",
+  "layout": "L13",
+  "layout_group": "held_out",
+  "medium": "pdf",
+  "doc_type": "delivery_note",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "TX06",
+  "file": "TX06.pdf",
+  "split": "test",
+  "layout": "L12",
+  "layout_group": "held_out",
+  "medium": "scan_pdf",
+  "doc_type": "other",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "TX07",
+  "file": "TX07.pdf",
+  "split": "test",
+  "layout": "L14",
+  "layout_group": "held_out",
+  "medium": "pdf",
+  "doc_type": "statement",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "TX08",
+  "file": "TX08.pdf",
+  "split": "test",
+  "layout": "L03",
+  "layout_group": "seen",
+  "medium": "pdf",
+  "doc_type": "reminder",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "TX09",
+  "file": "TX09.pdf",
+  "split": "test",
+  "layout": "L01",
+  "layout_group": "seen",
+  "medium": "scan_pdf",
+  "doc_type": "quote",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "TX10",
+  "file": "TX10.pdf",
+  "split": "test",
+  "layout": "L13",
+  "layout_group": "held_out",
+  "medium": "pdf",
+  "doc_type": "order_confirmation",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "TX11",
+  "file": "TX11.pdf",
+  "split": "test",
+  "layout": "L11",
+  "layout_group": "held_out",
+  "medium": "pdf",
+  "doc_type": "delivery_note",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "TX12",
+  "file": "TX12.pdf",
+  "split": "test",
+  "layout": "L11",
+  "layout_group": "held_out",
+  "medium": "scan_pdf",
+  "doc_type": "other",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "TX13",
+  "file": "TX13.pdf",
+  "split": "test",
+  "layout": "L04",
+  "layout_group": "seen",
+  "medium": "pdf",
+  "doc_type": "statement",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "TX14",
+  "file": "TX14.pdf",
+  "split": "test",
+  "layout": "L14",
+  "layout_group": "held_out",
+  "medium": "pdf",
+  "doc_type": "reminder",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "TX15",
+  "file": "TX15.pdf",
+  "split": "test",
+  "layout": "L02",
+  "layout_group": "seen",
+  "medium": "scan_pdf",
+  "doc_type": "quote",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "TX16",
+  "file": "TX16.pdf",
+  "split": "test",
+  "layout": "L12",
+  "layout_group": "held_out",
+  "medium": "pdf",
+  "doc_type": "order_confirmation",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "TX17",
+  "file": "TX17.pdf",
+  "split": "test",
+  "layout": "L04",
+  "layout_group": "held_out",
+  "medium": "pdf",
+  "doc_type": "invoice",
+  "starts": [
+   1,
+   2
+  ],
+  "parts": [
+   {
+    "vendor_name": "Murrowfenn Paints Ltd",
+    "invoice_number": "MP-2026-2980",
+    "total": "1718.95"
+   },
+   {
+    "vendor_name": "Umberwhistle Cleaning Services Pte. Ltd.",
+    "invoice_number": "UCS-4834-26",
+    "total": "4308.61"
+   }
+  ],
+  "pages": 2
+ },
+ {
+  "id": "TX18",
+  "file": "TX18.pdf",
+  "split": "test",
+  "layout": "L12",
+  "layout_group": "held_out",
+  "medium": "pdf",
+  "doc_type": "invoice",
+  "starts": [
+   1,
+   4,
+   5
+  ],
+  "parts": [
+   {
+    "vendor_name": "Ambrevane Software Inc.",
+    "invoice_number": "AMB-202610-8216",
+    "total": "12879.75"
+   },
+   {
+    "vendor_name": "Hexmuir Tools Ltd",
+    "invoice_number": "HX.004382",
+    "total": "2335.34"
+   },
+   {
+    "vendor_name": "Ambrevane Software Inc.",
+    "invoice_number": "AMB-202608-9541",
+    "total": "909.52"
+   }
+  ],
+  "pages": 5
+ },
+ {
+  "id": "TX19",
+  "file": "TX19.pdf",
+  "split": "test",
+  "layout": "L14",
+  "layout_group": "held_out",
+  "medium": "scan_pdf",
+  "doc_type": "invoice",
+  "starts": [
+   1,
+   2
+  ],
+  "parts": [
+   {
+    "vendor_name": "Umberwhistle Cleaning Services Pte. Ltd.",
+    "invoice_number": "UCS-1135-26",
+    "total": "2755.42"
+   },
+   {
+    "vendor_name": "Vellorwick Lighting Ltd",
+    "invoice_number": "VL2026/7412",
+    "total": "3606.00"
+   }
+  ],
+  "pages": 2
+ },
+ {
+  "id": "TX20",
+  "file": "TX20.pdf",
+  "split": "test",
+  "layout": "L13",
+  "layout_group": "held_out",
+  "medium": "pdf",
+  "doc_type": "invoice",
+  "starts": [
+   1,
+   2,
+   3
+  ],
+  "parts": [
+   {
+    "vendor_name": "Hexmuir Tools Ltd",
+    "invoice_number": "HX.005823",
+    "total": "2919.62"
+   },
+   {
+    "vendor_name": "Lindquarz Elektrik GmbH",
+    "invoice_number": "202605943",
+    "total": "1046.66"
+   },
+   {
+    "vendor_name": "Lindquarz Elektrik GmbH",
+    "invoice_number": "202604575",
+    "total": "11675.36"
+   }
+  ],
+  "pages": 3
+ },
+ {
+  "id": "TX21",
+  "file": "TX21.pdf",
+  "split": "test",
+  "layout": "L04",
+  "layout_group": "held_out",
+  "medium": "pdf",
+  "doc_type": "invoice",
+  "starts": [
+   1,
+   2
+  ],
+  "parts": [
+   {
+    "vendor_name": "Murrowfenn Paints Ltd",
+    "invoice_number": "MP-2026-0351",
+    "total": "1444.67"
+   },
+   {
+    "vendor_name": "Umberwhistle Cleaning Services Pte. Ltd.",
+    "invoice_number": "UCS-7752-26",
+    "total": "2370.05"
+   }
+  ],
+  "pages": 2
+ },
+ {
+  "id": "TX22",
+  "file": "TX22.pdf",
+  "split": "test",
+  "layout": "L12",
+  "layout_group": "held_out",
+  "medium": "scan_pdf",
+  "doc_type": "invoice",
+  "starts": [
+   1,
+   2,
+   3
+  ],
+  "parts": [
+   {
+    "vendor_name": "Ambrevane Software Inc.",
+    "invoice_number": "AMB-202610-2621",
+    "total": "2364.96"
+   },
+   {
+    "vendor_name": "Hexmuir Tools Ltd",
+    "invoice_number": "HX.001021",
+    "total": "4483.39"
+   },
+   {
+    "vendor_name": "Ambrevane Software Inc.",
+    "invoice_number": "AMB-202609-6975",
+    "total": "1826.41"
+   }
+  ],
+  "pages": 3
+ }
+]

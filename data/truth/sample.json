@@ -230,6 +230,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    },
    {
@@ -292,6 +296,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    },
    {
@@ -354,6 +362,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    },
    {
@@ -416,6 +428,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    },
    {
@@ -478,6 +494,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    },
    {
@@ -540,6 +560,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    },
    {
@@ -602,6 +626,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    },
    {
@@ -664,6 +692,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    },
    {
@@ -726,6 +758,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    }
   ],
@@ -987,6 +1023,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
     }
    },
    {
@@ -1049,6 +1089,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
     }
    },
    {
@@ -1111,6 +1155,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
     }
    },
    {
@@ -1173,6 +1221,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
     }
    },
    {
@@ -1235,6 +1287,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
     }
    },
    {
@@ -1297,6 +1353,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
     }
    },
    {
@@ -1359,6 +1419,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5200",
+     "known": true
     }
    }
   ],
@@ -1627,6 +1691,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5030",
+     "known": true
     }
    },
    {
@@ -1699,6 +1767,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5030",
+     "known": true
     }
    },
    {
@@ -1771,6 +1843,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5030",
+     "known": true
     }
    },
    {
@@ -1843,6 +1919,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5030",
+     "known": true
     }
    }
   ],
@@ -2104,6 +2184,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6210",
+     "known": true
     }
    },
    {
@@ -2166,6 +2250,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6210",
+     "known": true
     }
    },
    {
@@ -2228,6 +2316,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6210",
+     "known": true
     }
    },
    {
@@ -2290,6 +2382,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -2352,6 +2448,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -2414,6 +2514,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6210",
+     "known": true
     }
    },
    {
@@ -2476,6 +2580,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -2538,6 +2646,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -2600,6 +2712,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -2662,6 +2778,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -2724,6 +2844,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -2786,6 +2910,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -2848,6 +2976,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -2910,6 +3042,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -2972,6 +3108,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6210",
+     "known": true
     }
    },
    {
@@ -3034,6 +3174,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -3096,6 +3240,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -3158,6 +3306,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -3220,6 +3372,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -3282,6 +3438,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -3344,6 +3504,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -3406,6 +3570,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -3468,6 +3636,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6210",
+     "known": true
     }
    },
    {
@@ -3530,6 +3702,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -3592,6 +3768,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6210",
+     "known": true
     }
    },
    {
@@ -3654,6 +3834,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -3716,6 +3900,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -3778,6 +3966,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6210",
+     "known": true
     }
    },
    {
@@ -3840,6 +4032,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -3902,6 +4098,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6210",
+     "known": true
     }
    },
    {
@@ -3964,6 +4164,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -4026,6 +4230,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -4088,6 +4296,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    },
    {
@@ -4150,6 +4362,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6210",
+     "known": true
     }
    },
    {
@@ -4212,6 +4428,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6210",
+     "known": true
     }
    },
    {
@@ -4274,6 +4494,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6210",
+     "known": true
     }
    },
    {
@@ -4336,6 +4560,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6200",
+     "known": true
     }
    }
   ],
@@ -4597,6 +4825,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5020",
+     "known": true
     }
    },
    {
@@ -4659,6 +4891,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5020",
+     "known": true
     }
    },
    {
@@ -4721,6 +4957,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5020",
+     "known": true
     }
    }
   ],
@@ -4992,6 +5232,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    },
    {
@@ -5054,6 +5298,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    },
    {
@@ -5116,6 +5364,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    },
    {
@@ -5178,6 +5430,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    },
    {
@@ -5240,6 +5496,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    },
    {
@@ -5302,6 +5562,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    },
    {
@@ -5364,6 +5628,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    },
    {
@@ -5426,6 +5694,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    },
    {
@@ -5488,6 +5760,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
     }
    }
   ],
@@ -5739,6 +6015,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5080",
+     "known": true
     }
    },
    {
@@ -5801,6 +6081,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5020",
+     "known": true
     }
    },
    {
@@ -5863,6 +6147,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5070",
+     "known": true
     }
    }
   ],
@@ -6124,6 +6412,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5080",
+     "known": true
     }
    },
    {
@@ -6186,6 +6478,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5080",
+     "known": true
     }
    },
    {
@@ -6248,6 +6544,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5080",
+     "known": true
     }
    }
   ],
@@ -6519,6 +6819,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5040",
+     "known": true
     }
    },
    {
@@ -6591,6 +6895,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5040",
+     "known": true
     }
    },
    {
@@ -6663,6 +6971,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5040",
+     "known": true
     }
    }
   ],
@@ -6924,6 +7236,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5060",
+     "known": true
     }
    }
   ],
@@ -7185,6 +7501,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6100",
+     "known": true
     }
    },
    {
@@ -7247,6 +7567,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6100",
+     "known": true
     }
    },
    {
@@ -7309,6 +7633,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6100",
+     "known": true
     }
    },
    {
@@ -7371,6 +7699,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6100",
+     "known": true
     }
    },
    {
@@ -7433,6 +7765,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6100",
+     "known": true
     }
    }
   ],
@@ -7701,6 +8037,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "6400",
+     "known": true
     }
    },
    {
@@ -7773,6 +8113,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5040",
+     "known": true
     }
    },
    {
@@ -7845,6 +8189,10 @@
        ]
       ]
      ]
+    },
+    "account": {
+     "value": "5040",
+     "known": true
     }
    }
   ],
@@ -7932,6 +8280,2271 @@
         0.38751,
         0.32397,
         0.3982
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "S-13",
+  "file": "S-13.pdf",
+  "split": "sample",
+  "layout": "L05",
+  "layout_group": "seen",
+  "vendor_id": "V05",
+  "lang": "de",
+  "medium": "pdf",
+  "rotation": 0,
+  "skew": 0.0,
+  "dpi": 170,
+  "pages": 1,
+  "doc_type": "invoice",
+  "plant": null,
+  "duplicate_of": null,
+  "expected": {
+   "route": "auto",
+   "reason": null
+  },
+  "fields": {
+   "vendor_name": {
+    "value": "Nordquarl Stahlbau GmbH",
+    "places": [
+     [
+      [
+       0,
+       0.5887,
+       0.0775,
+       0.9051,
+       0.0971
+      ]
+     ]
+    ]
+   },
+   "vendor_tax_id": {
+    "value": "DE000000005",
+    "places": [
+     [
+      [
+       0,
+       0.18783,
+       0.64317,
+       0.27859,
+       0.65386
+      ]
+     ]
+    ]
+   },
+   "invoice_number": {
+    "value": "RE-2026-4473",
+    "places": [
+     [
+      [
+       0,
+       0.79417,
+       0.17015,
+       0.90384,
+       0.18351
+      ]
+     ]
+    ]
+   },
+   "issue_date": {
+    "value": "2026-08-04",
+    "places": [
+     [
+      [
+       0,
+       0.79417,
+       0.18885,
+       0.87863,
+       0.20222
+      ]
+     ]
+    ]
+   },
+   "due_date": {
+    "value": "2026-09-03",
+    "places": [
+     [
+      [
+       0,
+       0.79417,
+       0.20845,
+       0.87863,
+       0.22181
+      ]
+     ]
+    ]
+   },
+   "currency": {
+    "value": "EUR",
+    "places": []
+   },
+   "po_number": {
+    "value": null,
+    "places": []
+   },
+   "bank_account": {
+    "value": "XX63TEST00000000005005",
+    "places": [
+     [
+      [
+       0,
+       0.33532,
+       0.64317,
+       0.53827,
+       0.65386
+      ]
+     ]
+    ]
+   },
+   "subtotal": {
+    "value": "3466.67",
+    "places": [
+     [
+      [
+       0,
+       0.82443,
+       0.54162,
+       0.90384,
+       0.55498
+      ]
+     ]
+    ]
+   },
+   "discount": {
+    "value": null,
+    "places": []
+   },
+   "shipping": {
+    "value": null,
+    "places": []
+   },
+   "total": {
+    "value": "4125.34",
+    "places": [
+     [
+      [
+       0,
+       0.82443,
+       0.58527,
+       0.90384,
+       0.60219
+      ]
+     ]
+    ]
+   }
+  },
+  "lines": [
+   {
+    "description": {
+     "value": "Geländerpfosten Edelstahl",
+     "places": [
+      [
+       [
+        0,
+        0.20169,
+        0.31891,
+        0.40087,
+        0.33228
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "11",
+     "places": [
+      [
+       [
+        0,
+        0.60634,
+        0.31891,
+        0.62273,
+        0.33228
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "78.75",
+     "places": [
+      [
+       [
+        0,
+        0.73744,
+        0.31891,
+        0.7803,
+        0.33228
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "866.25",
+     "places": [
+      [
+       [
+        0,
+        0.84838,
+        0.31891,
+        0.90006,
+        0.33228
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Stahlwinkel, verzinkt",
+     "places": [
+      [
+       [
+        0,
+        0.20169,
+        0.34564,
+        0.35423,
+        0.359
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "1",
+     "places": [
+      [
+       [
+        0,
+        0.61391,
+        0.34564,
+        0.62273,
+        0.359
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "15.20",
+     "places": [
+      [
+       [
+        0,
+        0.73744,
+        0.34564,
+        0.7803,
+        0.359
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "15.20",
+     "places": [
+      [
+       [
+        0,
+        0.85846,
+        0.34564,
+        0.90006,
+        0.359
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Stahlwinkel, verzinkt",
+     "places": [
+      [
+       [
+        0,
+        0.20169,
+        0.37236,
+        0.35423,
+        0.38573
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "4",
+     "places": [
+      [
+       [
+        0,
+        0.61391,
+        0.37236,
+        0.62273,
+        0.38573
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "11.90",
+     "places": [
+      [
+       [
+        0,
+        0.73871,
+        0.37236,
+        0.7803,
+        0.38573
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "47.60",
+     "places": [
+      [
+       [
+        0,
+        0.85846,
+        0.37236,
+        0.90006,
+        0.38573
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Türbeschlag, gebürstet",
+     "places": [
+      [
+       [
+        0,
+        0.20169,
+        0.39909,
+        0.37439,
+        0.41245
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "2",
+     "places": [
+      [
+       [
+        0,
+        0.61391,
+        0.39909,
+        0.62273,
+        0.41245
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "60.65",
+     "places": [
+      [
+       [
+        0,
+        0.73744,
+        0.39909,
+        0.7803,
+        0.41245
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "121.30",
+     "places": [
+      [
+       [
+        0,
+        0.84838,
+        0.39909,
+        0.90006,
+        0.41245
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Türbeschlag, gebürstet",
+     "places": [
+      [
+       [
+        0,
+        0.20169,
+        0.42581,
+        0.37439,
+        0.43917
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "10",
+     "places": [
+      [
+       [
+        0,
+        0.60508,
+        0.42581,
+        0.62273,
+        0.43917
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "70.96",
+     "places": [
+      [
+       [
+        0,
+        0.73744,
+        0.42581,
+        0.7803,
+        0.43917
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "709.60",
+     "places": [
+      [
+       [
+        0,
+        0.84838,
+        0.42581,
+        0.90006,
+        0.43917
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Montagearbeiten, Stunde",
+     "places": [
+      [
+       [
+        0,
+        0.20169,
+        0.45254,
+        0.39078,
+        0.4659
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "18",
+     "places": [
+      [
+       [
+        0,
+        0.60508,
+        0.45254,
+        0.62273,
+        0.4659
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "70.16",
+     "places": [
+      [
+       [
+        0,
+        0.73744,
+        0.45254,
+        0.7803,
+        0.4659
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "1262.88",
+     "places": [
+      [
+       [
+        0,
+        0.83451,
+        0.45254,
+        0.90006,
+        0.4659
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5200",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Lochblech 2 mm",
+     "places": [
+      [
+       [
+        0,
+        0.20169,
+        0.47926,
+        0.32523,
+        0.49262
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "4",
+     "places": [
+      [
+       [
+        0,
+        0.61391,
+        0.47926,
+        0.62273,
+        0.49262
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "49.10",
+     "places": [
+      [
+       [
+        0,
+        0.73744,
+        0.47926,
+        0.7803,
+        0.49262
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "196.40",
+     "places": [
+      [
+       [
+        0,
+        0.84838,
+        0.47926,
+        0.90006,
+        0.49262
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Stahlwinkel, verzinkt",
+     "places": [
+      [
+       [
+        0,
+        0.20169,
+        0.50599,
+        0.35423,
+        0.51935
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "12",
+     "places": [
+      [
+       [
+        0,
+        0.60508,
+        0.50599,
+        0.62273,
+        0.51935
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "20.62",
+     "places": [
+      [
+       [
+        0,
+        0.73744,
+        0.50599,
+        0.7803,
+        0.51935
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "247.44",
+     "places": [
+      [
+       [
+        0,
+        0.84838,
+        0.50599,
+        0.90006,
+        0.51935
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
+    }
+   }
+  ],
+  "taxes": [
+   {
+    "rate": {
+     "value": "19",
+     "places": [
+      [
+       [
+        0,
+        0.70467,
+        0.56478,
+        0.74249,
+        0.57814
+       ]
+      ]
+     ]
+    },
+    "base": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "658.67",
+     "places": [
+      [
+       [
+        0,
+        0.83829,
+        0.56389,
+        0.90384,
+        0.57725
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "S-14",
+  "file": "S-14.pdf",
+  "split": "sample",
+  "layout": "L05",
+  "layout_group": "seen",
+  "vendor_id": "V05",
+  "lang": "de",
+  "medium": "pdf",
+  "rotation": 0,
+  "skew": 0.0,
+  "dpi": 170,
+  "pages": 1,
+  "doc_type": "invoice",
+  "plant": "data_differs",
+  "duplicate_of": null,
+  "expected": {
+   "route": "high_risk",
+   "reason": "einvoice_differs"
+  },
+  "fields": {
+   "vendor_name": {
+    "value": "Nordquarl Stahlbau GmbH",
+    "places": [
+     [
+      [
+       0,
+       0.5887,
+       0.0775,
+       0.9051,
+       0.0971
+      ]
+     ]
+    ]
+   },
+   "vendor_tax_id": {
+    "value": "DE000000005",
+    "places": [
+     [
+      [
+       0,
+       0.18783,
+       0.563,
+       0.27859,
+       0.57369
+      ]
+     ]
+    ]
+   },
+   "invoice_number": {
+    "value": "RE-2026-4742",
+    "places": [
+     [
+      [
+       0,
+       0.79417,
+       0.17015,
+       0.90384,
+       0.18351
+      ]
+     ]
+    ]
+   },
+   "issue_date": {
+    "value": "2026-11-12",
+    "places": [
+     [
+      [
+       0,
+       0.79417,
+       0.18885,
+       0.87737,
+       0.20222
+      ]
+     ]
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-12",
+    "places": [
+     [
+      [
+       0,
+       0.79417,
+       0.20845,
+       0.87863,
+       0.22181
+      ]
+     ]
+    ]
+   },
+   "currency": {
+    "value": "EUR",
+    "places": []
+   },
+   "po_number": {
+    "value": null,
+    "places": []
+   },
+   "bank_account": {
+    "value": "XX63TEST00000000005005",
+    "places": [
+     [
+      [
+       0,
+       0.33532,
+       0.563,
+       0.53827,
+       0.57369
+      ]
+     ]
+    ]
+   },
+   "subtotal": {
+    "value": "1794.30",
+    "places": [
+     [
+      [
+       0,
+       0.82443,
+       0.46145,
+       0.90384,
+       0.47481
+      ]
+     ]
+    ]
+   },
+   "discount": {
+    "value": null,
+    "places": []
+   },
+   "shipping": {
+    "value": null,
+    "places": []
+   },
+   "total": {
+    "value": "2135.22",
+    "places": [
+     [
+      [
+       0,
+       0.82443,
+       0.50599,
+       0.90384,
+       0.52291
+      ]
+     ]
+    ]
+   }
+  },
+  "lines": [
+   {
+    "description": {
+     "value": "Lochblech 2 mm",
+     "places": [
+      [
+       [
+        0,
+        0.19791,
+        0.31891,
+        0.32145,
+        0.33228
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "6",
+     "places": [
+      [
+       [
+        0,
+        0.6492,
+        0.31891,
+        0.65929,
+        0.33228
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "48.10",
+     "places": [
+      [
+       [
+        0,
+        0.76392,
+        0.31891,
+        0.80552,
+        0.33228
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "288.60",
+     "places": [
+      [
+       [
+        0,
+        0.84838,
+        0.31891,
+        0.90006,
+        0.33228
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Lochblech 2 mm",
+     "places": [
+      [
+       [
+        0,
+        0.19791,
+        0.34564,
+        0.32145,
+        0.359
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "11",
+     "places": [
+      [
+       [
+        0,
+        0.64164,
+        0.34564,
+        0.65929,
+        0.359
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "37.25",
+     "places": [
+      [
+       [
+        0,
+        0.76392,
+        0.34564,
+        0.80552,
+        0.359
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "409.75",
+     "places": [
+      [
+       [
+        0,
+        0.84838,
+        0.34564,
+        0.90006,
+        0.359
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Geländerpfosten Edelstahl",
+     "places": [
+      [
+       [
+        0,
+        0.19791,
+        0.37236,
+        0.39582,
+        0.38573
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "4",
+     "places": [
+      [
+       [
+        0,
+        0.6492,
+        0.37236,
+        0.65929,
+        0.38573
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "121.71",
+     "places": [
+      [
+       [
+        0,
+        0.75509,
+        0.37236,
+        0.80552,
+        0.38573
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "486.84",
+     "places": [
+      [
+       [
+        0,
+        0.84838,
+        0.37236,
+        0.90006,
+        0.38573
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Kantprofil 3 m, pulverbeschichtet",
+     "places": [
+      [
+       [
+        0,
+        0.19791,
+        0.39909,
+        0.44121,
+        0.41245
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "9",
+     "places": [
+      [
+       [
+        0,
+        0.6492,
+        0.39909,
+        0.65929,
+        0.41245
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "57.55",
+     "places": [
+      [
+       [
+        0,
+        0.76392,
+        0.39909,
+        0.80552,
+        0.41245
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "517.95",
+     "places": [
+      [
+       [
+        0,
+        0.84838,
+        0.39909,
+        0.90006,
+        0.41245
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Kantprofil 3 m, pulverbeschichtet",
+     "places": [
+      [
+       [
+        0,
+        0.19791,
+        0.42581,
+        0.44121,
+        0.43917
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "1",
+     "places": [
+      [
+       [
+        0,
+        0.6492,
+        0.42581,
+        0.65929,
+        0.43917
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "91.16",
+     "places": [
+      [
+       [
+        0,
+        0.76392,
+        0.42581,
+        0.80552,
+        0.43917
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "91.16",
+     "places": [
+      [
+       [
+        0,
+        0.85846,
+        0.42581,
+        0.90006,
+        0.43917
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5050",
+     "known": true
+    }
+   }
+  ],
+  "taxes": [
+   {
+    "rate": {
+     "value": "19",
+     "places": [
+      [
+       [
+        0,
+        0.70467,
+        0.4855,
+        0.74249,
+        0.49886
+       ]
+      ]
+     ]
+    },
+    "base": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "340.92",
+     "places": [
+      [
+       [
+        0,
+        0.83829,
+        0.48372,
+        0.90384,
+        0.49708
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "S-15",
+  "file": "S-15.xml",
+  "split": "sample",
+  "layout": "L11",
+  "layout_group": "held_out",
+  "vendor_id": "V11",
+  "lang": "de",
+  "medium": "xml",
+  "rotation": 0,
+  "skew": 0.0,
+  "dpi": 170,
+  "pages": 1,
+  "doc_type": "invoice",
+  "plant": null,
+  "duplicate_of": null,
+  "expected": {
+   "route": "auto",
+   "reason": null
+  },
+  "fields": {
+   "vendor_name": {
+    "value": "Lindquarz Elektrik GmbH",
+    "places": []
+   },
+   "vendor_tax_id": {
+    "value": "DE000000011",
+    "places": []
+   },
+   "invoice_number": {
+    "value": "202605350",
+    "places": []
+   },
+   "issue_date": {
+    "value": "2026-08-17",
+    "places": []
+   },
+   "due_date": {
+    "value": "2026-08-31",
+    "places": []
+   },
+   "currency": {
+    "value": "EUR",
+    "places": []
+   },
+   "po_number": {
+    "value": null,
+    "places": []
+   },
+   "bank_account": {
+    "value": "XX85TEST00000000011011",
+    "places": []
+   },
+   "subtotal": {
+    "value": "2699.00",
+    "places": []
+   },
+   "discount": {
+    "value": null,
+    "places": []
+   },
+   "shipping": {
+    "value": "27.35",
+    "places": []
+   },
+   "total": {
+    "value": "3043.35",
+    "places": []
+   }
+  },
+  "lines": [
+   {
+    "description": {
+     "value": "Verteilerkasten, 24 Module",
+     "places": []
+    },
+    "quantity": {
+     "value": "3",
+     "places": []
+    },
+    "unit_price": {
+     "value": "61.55",
+     "places": []
+    },
+    "tax_rate": {
+     "value": "19",
+     "places": []
+    },
+    "amount": {
+     "value": "184.65",
+     "places": []
+    },
+    "account": {
+     "value": "5090",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Mantelleitung NYM-J 3x1,5, Ring",
+     "places": []
+    },
+    "quantity": {
+     "value": "9",
+     "places": []
+    },
+    "unit_price": {
+     "value": "68.70",
+     "places": []
+    },
+    "tax_rate": {
+     "value": "7",
+     "places": []
+    },
+    "amount": {
+     "value": "618.30",
+     "places": []
+    },
+    "account": {
+     "value": "5090",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Leitungsschutzschalter B16",
+     "places": []
+    },
+    "quantity": {
+     "value": "15",
+     "places": []
+    },
+    "unit_price": {
+     "value": "9.05",
+     "places": []
+    },
+    "tax_rate": {
+     "value": "7",
+     "places": []
+    },
+    "amount": {
+     "value": "135.75",
+     "places": []
+    },
+    "account": {
+     "value": "5090",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Mantelleitung NYM-J 3x1,5, Ring",
+     "places": []
+    },
+    "quantity": {
+     "value": "10",
+     "places": []
+    },
+    "unit_price": {
+     "value": "70.40",
+     "places": []
+    },
+    "tax_rate": {
+     "value": "7",
+     "places": []
+    },
+    "amount": {
+     "value": "704.00",
+     "places": []
+    },
+    "account": {
+     "value": "5090",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Verteilerkasten, 24 Module",
+     "places": []
+    },
+    "quantity": {
+     "value": "11",
+     "places": []
+    },
+    "unit_price": {
+     "value": "65.25",
+     "places": []
+    },
+    "tax_rate": {
+     "value": "19",
+     "places": []
+    },
+    "amount": {
+     "value": "717.75",
+     "places": []
+    },
+    "account": {
+     "value": "5090",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Leitungsschutzschalter B16",
+     "places": []
+    },
+    "quantity": {
+     "value": "28",
+     "places": []
+    },
+    "unit_price": {
+     "value": "7.75",
+     "places": []
+    },
+    "tax_rate": {
+     "value": "7",
+     "places": []
+    },
+    "amount": {
+     "value": "217.00",
+     "places": []
+    },
+    "account": {
+     "value": "5090",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Unterputzdose, Packung à 25",
+     "places": []
+    },
+    "quantity": {
+     "value": "2",
+     "places": []
+    },
+    "unit_price": {
+     "value": "23.85",
+     "places": []
+    },
+    "tax_rate": {
+     "value": "19",
+     "places": []
+    },
+    "amount": {
+     "value": "47.70",
+     "places": []
+    },
+    "account": {
+     "value": "5090",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Prüfprotokoll nach Vorlage",
+     "places": []
+    },
+    "quantity": {
+     "value": "1",
+     "places": []
+    },
+    "unit_price": {
+     "value": "73.85",
+     "places": []
+    },
+    "tax_rate": {
+     "value": "19",
+     "places": []
+    },
+    "amount": {
+     "value": "73.85",
+     "places": []
+    },
+    "account": {
+     "value": "5090",
+     "known": true
+    }
+   }
+  ],
+  "taxes": [
+   {
+    "rate": {
+     "value": "19",
+     "places": []
+    },
+    "base": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "199.75",
+     "places": []
+    }
+   },
+   {
+    "rate": {
+     "value": "7",
+     "places": []
+    },
+    "base": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "117.25",
+     "places": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "S-18",
+  "file": "S-18.pdf",
+  "split": "sample",
+  "layout": "L01",
+  "layout_group": "seen",
+  "vendor_id": "V01",
+  "lang": "en",
+  "medium": "pdf",
+  "rotation": 0,
+  "skew": 0.0,
+  "dpi": 170,
+  "pages": 1,
+  "doc_type": "invoice",
+  "plant": "po_follow_up",
+  "duplicate_of": null,
+  "expected": {
+   "route": "review",
+   "reason": "purchase_order"
+  },
+  "fields": {
+   "vendor_name": {
+    "value": "Wrenmoot Timber Co.",
+    "places": [
+     [
+      [
+       0,
+       0.34191,
+       0.06723,
+       0.65809,
+       0.09564
+      ]
+     ]
+    ]
+   },
+   "vendor_tax_id": {
+    "value": "00-1000001",
+    "places": [
+     [
+      [
+       0,
+       0.51225,
+       0.12027,
+       0.59559,
+       0.13447
+      ]
+     ]
+    ]
+   },
+   "invoice_number": {
+    "value": "WT-01949",
+    "places": [
+     [
+      [
+       0,
+       0.83211,
+       0.20265,
+       0.90564,
+       0.21686
+      ]
+     ]
+    ]
+   },
+   "issue_date": {
+    "value": "2026-11-07",
+    "places": [
+     [
+      [
+       0,
+       0.83211,
+       0.22254,
+       0.90931,
+       0.23674
+      ]
+     ]
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-07",
+    "places": [
+     [
+      [
+       0,
+       0.83211,
+       0.24337,
+       0.91054,
+       0.25758
+      ]
+     ]
+    ]
+   },
+   "currency": {
+    "value": "USD",
+    "places": []
+   },
+   "po_number": {
+    "value": "PO-44723",
+    "places": [
+     [
+      [
+       0,
+       0.83211,
+       0.26326,
+       0.90319,
+       0.27746
+      ]
+     ]
+    ]
+   },
+   "bank_account": {
+    "value": "XX16TEST00000000001001",
+    "places": [
+     [
+      [
+       0,
+       0.25245,
+       0.49621,
+       0.47549,
+       0.51042
+      ]
+     ]
+    ]
+   },
+   "subtotal": {
+    "value": "1385.69",
+    "places": [
+     [
+      [
+       0,
+       0.84191,
+       0.40057,
+       0.91054,
+       0.41477
+      ]
+     ]
+    ]
+   },
+   "discount": {
+    "value": null,
+    "places": []
+   },
+   "shipping": {
+    "value": null,
+    "places": []
+   },
+   "total": {
+    "value": "1500.01",
+    "places": [
+     [
+      [
+       0,
+       0.83211,
+       0.44792,
+       0.91054,
+       0.46496
+      ]
+     ]
+    ]
+   }
+  },
+  "lines": [
+   {
+    "description": {
+     "value": "Walnut veneer sheet",
+     "places": [
+      [
+       [
+        0,
+        0.09436,
+        0.33428,
+        0.23284,
+        0.34848
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "4",
+     "places": [
+      [
+       [
+        0,
+        0.53922,
+        0.33428,
+        0.54779,
+        0.34848
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "119.63",
+     "places": [
+      [
+       [
+        0,
+        0.69485,
+        0.33428,
+        0.74142,
+        0.34848
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "478.52",
+     "places": [
+      [
+       [
+        0,
+        0.85784,
+        0.33428,
+        0.90564,
+        0.34848
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Birch plywood 18 mm",
+     "places": [
+      [
+       [
+        0,
+        0.09436,
+        0.36269,
+        0.25,
+        0.37689
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "11",
+     "places": [
+      [
+       [
+        0,
+        0.53064,
+        0.36269,
+        0.54779,
+        0.37689
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "82.47",
+     "places": [
+      [
+       [
+        0,
+        0.70343,
+        0.36269,
+        0.74142,
+        0.37689
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "907.17",
+     "places": [
+      [
+       [
+        0,
+        0.85784,
+        0.36269,
+        0.90564,
+        0.37689
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5010",
+     "known": true
+    }
+   }
+  ],
+  "taxes": [
+   {
+    "rate": {
+     "value": "8.25",
+     "places": [
+      [
+       [
+        0,
+        0.76103,
+        0.42614,
+        0.80515,
+        0.44034
+       ]
+      ]
+     ]
+    },
+    "base": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "114.32",
+     "places": [
+      [
+       [
+        0,
+        0.85539,
+        0.42424,
+        0.91054,
+        0.43845
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "S-19",
+  "file": "S-19.pdf",
+  "split": "sample",
+  "layout": "L08",
+  "layout_group": "seen",
+  "vendor_id": "V08",
+  "lang": "en",
+  "medium": "pdf",
+  "rotation": 0,
+  "skew": 0.0,
+  "dpi": 170,
+  "pages": 1,
+  "doc_type": "invoice",
+  "plant": null,
+  "duplicate_of": null,
+  "expected": {
+   "route": "review",
+   "reason": "account"
+  },
+  "fields": {
+   "vendor_name": {
+    "value": "Tallowquist Glassworks LLC",
+    "places": [
+     [
+      [
+       0,
+       0.08701,
+       0.06818,
+       0.45098,
+       0.08712
+      ]
+     ]
+    ]
+   },
+   "vendor_tax_id": {
+    "value": "00-1000008",
+    "places": [
+     [
+      [
+       0,
+       0.14951,
+       0.12595,
+       0.23652,
+       0.1392
+      ]
+     ]
+    ]
+   },
+   "invoice_number": {
+    "value": "TG-260675",
+    "places": [
+     [
+      [
+       0,
+       0.08701,
+       0.18277,
+       0.17157,
+       0.19602
+      ]
+     ]
+    ]
+   },
+   "issue_date": {
+    "value": "2026-10-19",
+    "places": [
+     [
+      [
+       0,
+       0.22917,
+       0.18277,
+       0.35662,
+       0.19602
+      ]
+     ]
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-03",
+    "places": [
+     [
+      [
+       0,
+       0.41789,
+       0.18277,
+       0.55147,
+       0.19602
+      ]
+     ]
+    ]
+   },
+   "currency": {
+    "value": "USD",
+    "places": []
+   },
+   "po_number": {
+    "value": null,
+    "places": []
+   },
+   "bank_account": {
+    "value": "XX74TEST00000000008008",
+    "places": [
+     [
+      [
+       0,
+       0.13971,
+       0.52178,
+       0.375,
+       0.53504
+      ]
+     ]
+    ]
+   },
+   "subtotal": {
+    "value": "1843.25",
+    "places": [
+     [
+      [
+       0,
+       0.84314,
+       0.42803,
+       0.91544,
+       0.44129
+      ]
+     ]
+    ]
+   },
+   "discount": {
+    "value": null,
+    "places": []
+   },
+   "shipping": {
+    "value": null,
+    "places": []
+   },
+   "total": {
+    "value": "1972.28",
+    "places": [
+     [
+      [
+       0,
+       0.82966,
+       0.48485,
+       0.91544,
+       0.49905
+      ]
+     ]
+    ]
+   }
+  },
+  "lines": [
+   {
+    "description": {
+     "value": "Shower screen hardware kit",
+     "places": [
+      [
+       [
+        0,
+        0.16912,
+        0.34375,
+        0.3799,
+        0.35701
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "7",
+     "places": [
+      [
+       [
+        0,
+        0.13971,
+        0.34375,
+        0.14828,
+        0.35701
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "81.80",
+     "places": [
+      [
+       [
+        0,
+        0.69853,
+        0.34375,
+        0.73897,
+        0.35701
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "572.60",
+     "places": [
+      [
+       [
+        0,
+        0.8652,
+        0.34375,
+        0.91544,
+        0.35701
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5080",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "Tempered panel 10 mm, cut to size",
+     "places": [
+      [
+       [
+        0,
+        0.16912,
+        0.37121,
+        0.43137,
+        0.38447
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "3",
+     "places": [
+      [
+       [
+        0,
+        0.13971,
+        0.37121,
+        0.14828,
+        0.38447
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "266.45",
+     "places": [
+      [
+       [
+        0,
+        0.68995,
+        0.37121,
+        0.73897,
+        0.38447
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "799.35",
+     "places": [
+      [
+       [
+        0,
+        0.8652,
+        0.37121,
+        0.91544,
+        0.38447
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5070",
+     "known": true
+    }
+   },
+   {
+    "description": {
+     "value": "On-site measuring visit",
+     "places": [
+      [
+       [
+        0,
+        0.16912,
+        0.39962,
+        0.34804,
+        0.41288
+       ]
+      ]
+     ]
+    },
+    "quantity": {
+     "value": "3",
+     "places": [
+      [
+       [
+        0,
+        0.13971,
+        0.39962,
+        0.14828,
+        0.41288
+       ]
+      ]
+     ]
+    },
+    "unit_price": {
+     "value": "157.10",
+     "places": [
+      [
+       [
+        0,
+        0.68995,
+        0.39962,
+        0.73897,
+        0.41288
+       ]
+      ]
+     ]
+    },
+    "tax_rate": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "471.30",
+     "places": [
+      [
+       [
+        0,
+        0.8652,
+        0.39962,
+        0.91544,
+        0.41288
+       ]
+      ]
+     ]
+    },
+    "account": {
+     "value": "5200",
+     "known": false
+    }
+   }
+  ],
+  "taxes": [
+   {
+    "rate": {
+     "value": "7.00",
+     "places": [
+      [
+       [
+        0,
+        0.78064,
+        0.45549,
+        0.8027,
+        0.46875
+       ]
+      ]
+     ]
+    },
+    "base": {
+     "value": null,
+     "places": []
+    },
+    "amount": {
+     "value": "129.03",
+     "places": [
+      [
+       [
+        0,
+        0.85662,
+        0.45549,
+        0.91544,
+        0.46875
        ]
       ]
      ]

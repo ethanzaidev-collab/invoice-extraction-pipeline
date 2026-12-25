@@ -32,7 +32,7 @@ def record(invoice: Invoice) -> dict[str, Any]:
     return {
         "reference": invoice.ref, "vendor_id": invoice.vendor_id, "document_type": ext.doc_type, **fields,
         "tax_total": f"{sum((t['amount'].number for t in ext.taxes if t['amount'].number is not None), Decimal(0)):.2f}",
-        "lines": [{name: x.value for name, x in line.items()} for line in ext.lines],
+        "lines": [{**{name: x.value for name, x in line.items()}, "account": code["account"]} for line, code in zip(ext.lines, invoice.coding or [], strict=True)],
         "taxes": [{name: x.value for name, x in tax.items()} for tax in ext.taxes],
         "accepted_by": invoice.decided_by or "all checks passed", "accepted_at": invoice.decided_at,
     }
@@ -84,7 +84,15 @@ def _cell(value: Any) -> str:
 
 
 COLUMNS = ("reference", "vendor_id", "vendor_name", "vendor_tax_id", "document_type", "invoice_number", "issue_date", "due_date", "po_number",
-           "currency", "subtotal", "discount", "shipping", "tax_total", "total", "bank_account", "accepted_by", "accepted_at")
+           "currency", "subtotal", "discount", "shipping", "tax_total", "total", "accounts", "bank_account", "accepted_by", "accepted_at")
+
+
+def by_account(lines: list[dict[str, Any]]) -> str:
+    """The net amount of each account, such as "5010 1240.00, 6100 24.00"."""
+    sums: dict[str, Decimal] = {}
+    for line in lines:
+        sums[line["account"] or "none"] = sums.get(line["account"] or "none", Decimal(0)) + Decimal(line["amount"] or 0)
+    return ", ".join(f"{account} {amount:.2f}" for account, amount in sorted(sums.items()))
 
 
 def to_csv(rows: list[dict[str, Any]]) -> str:
@@ -92,7 +100,7 @@ def to_csv(rows: list[dict[str, Any]]) -> str:
     writer = csv.writer(out, lineterminator="\r\n")
     writer.writerow(COLUMNS)
     for row in rows:
-        writer.writerow([_cell(row.get(c)) for c in COLUMNS])
+        writer.writerow([_cell(by_account(row.get("lines", [])) if c == "accounts" else row.get(c)) for c in COLUMNS])
     return out.getvalue()
 
 

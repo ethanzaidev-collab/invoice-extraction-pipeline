@@ -1,0 +1,222 @@
+[
+ {
+  "id": "DX01",
+  "file": "DX01.pdf",
+  "split": "dev",
+  "layout": "L05",
+  "layout_group": "seen",
+  "medium": "pdf",
+  "doc_type": "statement",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "DX02",
+  "file": "DX02.pdf",
+  "split": "dev",
+  "layout": "L10",
+  "layout_group": "seen",
+  "medium": "pdf",
+  "doc_type": "reminder",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "DX03",
+  "file": "DX03.pdf",
+  "split": "dev",
+  "layout": "L01",
+  "layout_group": "seen",
+  "medium": "scan_pdf",
+  "doc_type": "quote",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "DX04",
+  "file": "DX04.pdf",
+  "split": "dev",
+  "layout": "L02",
+  "layout_group": "seen",
+  "medium": "pdf",
+  "doc_type": "order_confirmation",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "DX05",
+  "file": "DX05.pdf",
+  "split": "dev",
+  "layout": "L03",
+  "layout_group": "seen",
+  "medium": "pdf",
+  "doc_type": "delivery_note",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "DX06",
+  "file": "DX06.pdf",
+  "split": "dev",
+  "layout": "L08",
+  "layout_group": "seen",
+  "medium": "scan_pdf",
+  "doc_type": "other",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "DX07",
+  "file": "DX07.pdf",
+  "split": "dev",
+  "layout": "L09",
+  "layout_group": "seen",
+  "medium": "pdf",
+  "doc_type": "statement",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "DX08",
+  "file": "DX08.pdf",
+  "split": "dev",
+  "layout": "L06",
+  "layout_group": "seen",
+  "medium": "pdf",
+  "doc_type": "reminder",
+  "starts": [
+   1
+  ],
+  "pages": 1
+ },
+ {
+  "id": "DX09",
+  "file": "DX09.pdf",
+  "split": "dev",
+  "layout": "L05",
+  "layout_group": "seen",
+  "medium": "pdf",
+  "doc_type": "invoice",
+  "starts": [
+   1,
+   2
+  ],
+  "parts": [
+   {
+    "vendor_name": "Nordquarl Stahlbau GmbH",
+    "invoice_number": "RE-2026-8956",
+    "total": "3505.99"
+   },
+   {
+    "vendor_name": "Cobbleray Plumbing Parts Pte. Ltd.",
+    "invoice_number": "CPP/2026/08299",
+    "total": "806.32"
+   }
+  ],
+  "pages": 2
+ },
+ {
+  "id": "DX10",
+  "file": "DX10.pdf",
+  "split": "dev",
+  "layout": "L02",
+  "layout_group": "seen",
+  "medium": "pdf",
+  "doc_type": "invoice",
+  "starts": [
+   1,
+   3,
+   4
+  ],
+  "parts": [
+   {
+    "vendor_name": "Ostrapeak Fasteners Inc.",
+    "invoice_number": "0004499",
+    "total": "6933.85"
+   },
+   {
+    "vendor_name": "Vellorwick Lighting Ltd",
+    "invoice_number": "VL2026/3626",
+    "total": "1022.76"
+   },
+   {
+    "vendor_name": "Tallowquist Glassworks LLC",
+    "invoice_number": "TG-267411",
+    "total": "3172.68"
+   }
+  ],
+  "pages": 4
+ },
+ {
+  "id": "DX11",
+  "file": "DX11.pdf",
+  "split": "dev",
+  "layout": "L09",
+  "layout_group": "seen",
+  "medium": "scan_pdf",
+  "doc_type": "invoice",
+  "starts": [
+   1,
+   2
+  ],
+  "parts": [
+   {
+    "vendor_name": "Pexforth Office Supply Inc.",
+    "invoice_number": "PX00002728",
+    "total": "3715.99"
+   },
+   {
+    "vendor_name": "Fennowick Textiles Ltd",
+    "invoice_number": "F05314",
+    "total": "974.38"
+   }
+  ],
+  "pages": 2
+ },
+ {
+  "id": "DX12",
+  "file": "DX12.pdf",
+  "split": "dev",
+  "layout": "L07",
+  "layout_group": "seen",
+  "medium": "pdf",
+  "doc_type": "invoice",
+  "starts": [
+   1,
+   2,
+   3
+  ],
+  "parts": [
+   {
+    "vendor_name": "Kestrelby Couriers Pte. Ltd.",
+    "invoice_number": "KC009234",
+    "total": "1468.85"
+   },
+   {
+    "vendor_name": "Nordquarl Stahlbau GmbH",
+    "invoice_number": "RE-2026-8560",
+    "total": "436.91"
+   },
+   {
+    "vendor_name": "Cobbleray Plumbing Parts Pte. Ltd.",
+    "invoice_number": "CPP/2026/05004",
+    "total": "2639.73"
+   }
+  ],
+  "pages": 3
+ }
+]

@@ -37,6 +37,40 @@ class PurchaseOrder(Base):
     data: Mapped[dict[str, Any]]
 
 
+class GoodsReceipt(Base):
+    __tablename__ = "goods_receipts"
+    number: Mapped[str] = mapped_column(String(40), primary_key=True)
+    po_number: Mapped[str] = mapped_column(String(40), index=True)
+    data: Mapped[dict[str, Any]]
+
+
+class Account(Base):
+    """An account of the general ledger that a line can be booked to."""
+
+    __tablename__ = "accounts"
+    number: Mapped[str] = mapped_column(String(20), primary_key=True)
+    name: Mapped[str] = mapped_column(String(80))
+
+
+class Booked(Base):
+    """How often people booked an item of a vendor to an account. See coding.py."""
+
+    __tablename__ = "booked"
+    vendor_id: Mapped[str] = mapped_column(String(20), primary_key=True)
+    item: Mapped[str] = mapped_column(String(120), primary_key=True)  # the description without spaces and punctuation
+    account: Mapped[str] = mapped_column(String(20), primary_key=True)
+    description: Mapped[str] = mapped_column(String(300))
+    uses: Mapped[int] = mapped_column(default=0)
+
+
+class Rules(Base):
+    """The company's own rules, one row. See data/company.json."""
+
+    __tablename__ = "rules"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    data: Mapped[dict[str, Any]]
+
+
 class Invoice(Base):
     __tablename__ = "invoices"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -45,14 +79,21 @@ class Invoice(Base):
     filename: Mapped[str] = mapped_column(String(200))
     sha256: Mapped[str] = mapped_column(String(64), index=True)
     status: Mapped[str] = mapped_column(String(20), default="received", index=True)
+    # A file with several invoices is taken apart. Each part points back to the file it came from.
+    parent_id: Mapped[int | None] = mapped_column(ForeignKey("invoices.id", ondelete="SET NULL"), index=True)
+    part: Mapped[str | None] = mapped_column(String(40))
+    checked_at: Mapped[str | None] = mapped_column(String(40))
     error: Mapped[str | None] = mapped_column(String(400))
     extractor: Mapped[str | None] = mapped_column(String(80))
     document: Mapped[dict[str, Any] | None]
     extraction: Mapped[dict[str, Any] | None]
     checks: Mapped[list[Any] | None]
+    coding: Mapped[list[Any] | None]  # one entry per line, see coding.Suggestion
+    matching: Mapped[list[Any] | None]  # the purchase order item by item, see orders.compare
     usage: Mapped[dict[str, Any] | None]
     vendor_id: Mapped[str | None] = mapped_column(String(20))
     number: Mapped[str | None] = mapped_column(String(80))
+    po_number: Mapped[str | None] = mapped_column(String(80), index=True)
     issue_date: Mapped[str | None] = mapped_column(String(10))
     total: Mapped[str | None] = mapped_column(String(30))
     currency: Mapped[str | None] = mapped_column(String(3))
