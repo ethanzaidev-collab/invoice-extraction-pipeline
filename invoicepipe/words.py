@@ -8,6 +8,7 @@ Positions are fractions of the page (origin top left).
 
 from __future__ import annotations
 
+import ctypes
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
@@ -75,19 +76,42 @@ def _round(word: dict[str, Any]) -> dict[str, Any]:
     return {k: round(v, 5) if isinstance(v, float) else v for k, v in word.items()}
 
 
+# The colour a word is printed in: red, green, blue and opacity, each 0 to 255. Opacity 0 is text that is
+# not painted at all. None where the file does not say.
+Ink = tuple[int, int, int, int] | None
+
+
+def _ink(text_page: pdfium.PdfTextPage, index: int, slots: tuple) -> Ink:
+    thing = pdfium_c.FPDFText_GetTextObject(text_page, index)
+    mode = pdfium_c.FPDFTextObj_GetTextRenderMode(thing) if thing else 0
+    if mode in (3, 7):  # neither filled nor outlined
+        return 0, 0, 0, 0
+    ask = pdfium_c.FPDFText_GetStrokeColor if mode in (1, 5) else pdfium_c.FPDFText_GetFillColor
+    if not ask(text_page, index, *slots):
+        return None
+    red, green, blue, opacity = (int(s.value) for s in slots)
+    return red, green, blue, opacity
+
+
 def layer_words(page: pdfium.PdfPage) -> list[Word]:
     """Words of a page's text layer, split at spaces and at gaps, in reading order."""
+    return [word for word, _ in layer_words_and_ink(page)]
+
+
+def layer_words_and_ink(page: pdfium.PdfPage) -> list[tuple[Word, Ink]]:
+    """The words of the text layer, each with the colour it is printed in. A change of colour ends a word."""
     width, height = page.get_size()
     text_page = page.get_textpage()
     count = text_page.count_chars()
-    words: list[Word] = []
-    current: list[tuple[str, float, float, float, float]] = []
+    words: list[tuple[Word, Ink]] = []
+    current: list[tuple[str, float, float, float, float, Ink]] = []
+    slots = tuple(ctypes.c_uint() for _ in range(4))
 
     def flush() -> None:
         if current:
             text = "".join(c[0] for c in current)
-            words.append(Word(0, 0, text, min(c[1] for c in current) / width, 1 - max(c[4] for c in current) / height,
-                              max(c[3] for c in current) / width, 1 - min(c[2] for c in current) / height))
+            words.append((Word(0, 0, text, min(c[1] for c in current) / width, 1 - max(c[4] for c in current) / height,
+                               max(c[3] for c in current) / width, 1 - min(c[2] for c in current) / height), current[0][5]))
             current.clear()
 
     for index in range(count):
@@ -101,12 +125,15 @@ def layer_words(page: pdfium.PdfPage) -> list[Word]:
             continue
         # The loose box spans the font's full height, so words of one line share a band.
         left, bottom, right, top = text_page.get_charbox(index, loose=True)
+        ink = _ink(text_page, index, slots)
         if current:
             last = current[-1]
             size = max(top - bottom, 1.0)
             if abs(bottom - last[2]) > size * 0.5 or left - last[3] > size * 0.17 or last[1] - left > size * 0.5:
                 flush()
-        current.append((char, left, bottom, right, top))
+            elif ink != last[5] and ink is not None and last[5] is not None:
+                flush()  # otherwise one visible letter would vouch for a word of invisible ones
+        current.append((char, left, bottom, right, top, ink))
     flush()
     text_page.close()
     return words

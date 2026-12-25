@@ -23,9 +23,10 @@ import numpy as np
 import pypdfium2 as pdfium
 import pypdfium2.raw as pdfium_c
 from PIL import Image, ImageOps
+from rapidfuzz import fuzz
 
 from invoicepipe import einvoice
-from invoicepipe.words import Document, PageInfo, Word, layer_words, number_lines
+from invoicepipe.words import Document, Ink, PageInfo, Word, layer_words_and_ink, number_lines
 
 DPI = 170
 MAX_PIXELS = 24_000_000
@@ -33,6 +34,8 @@ MAX_SIDE_POINTS = 4000
 MOST_WORDS = 40_000  # twenty full pages of text have about 15,000
 MOST_LETTERS = 300  # in one word: enough for a payment link
 SMALLEST_READABLE = 3.2  # points, height of the character cell
+PALEST = 2.0  # contrast of ink against what surrounds it, counted as WCAG does. On white that is a grey of #b7. Below it a reader overlooks the text
+SHOWN = 70  # of 100: how much of a word the picture of the page has to show
 
 
 class Unreadable(Exception):
@@ -309,33 +312,112 @@ def split_hidden(words: list[Word], grey: np.ndarray, height_points: float) -> t
     return seen, hidden
 
 
-def compare_with_picture(words: list[Word], image: np.ndarray, threads: int) -> list[tuple[Word, str]]:
+def _luminance(colour) -> float:
+    part = np.asarray(colour, dtype=float) / 255
+    part = np.where(part <= 0.03928, part / 12.92, ((part + 0.055) / 1.055) ** 2.4)
+    return float(0.2126 * part[0] + 0.7152 * part[1] + 0.0722 * part[2])
+
+
+def _contrast(one, other) -> float:
+    lighter, darker = sorted((_luminance(one), _luminance(other)), reverse=True)
+    return (lighter + 0.05) / (darker + 0.05)
+
+
+def split_pale(words: list[tuple[Word, Ink]], image: np.ndarray) -> tuple[list[Word], list[tuple[Word, str]]]:
+    """Set aside words printed in nearly the colour of what is around them.
+
+    The colour comes from the file and not from the picture, so white letters across a ruled line
+    or on top of other text are found too, and thin grey print is not mistaken for pale print.
+    Text that is not painted at all is left for the comparison with the picture: the text layer
+    of a scanned page is of that kind, and it is honest when it says what the picture shows.
+    """
+    rows, columns = image.shape[:2]
+    seen: list[Word] = []
+    pale: list[tuple[Word, str]] = []
+    for word, ink in words:
+        if ink is not None and ink[3] > 0:
+            tall = word.height * rows
+            x0, x1 = int(max(word.x0 * columns - 0.4 * tall, 0)), int(min(word.x1 * columns + 0.4 * tall, columns)) + 1
+            y0, y1 = int(max(word.y0 * rows - 0.15 * tall, 0)), int(min(word.y1 * rows + 0.15 * tall, rows)) + 1
+            ground = np.median(image[y0:y1, x0:x1].reshape(-1, 3), axis=0)[::-1]  # most of a word's box is not ink
+            printed = ink[3] / 255 * np.asarray(ink[:3], dtype=float) + (1 - ink[3] / 255) * ground
+            if _contrast(printed, ground) < PALEST:
+                pale.append((word, "almost the colour of the background"))
+                continue
+        seen.append(word)
+    return seen, pale
+
+
+def _beside(word: Word, seen: list[Word]) -> str:
+    """What the reading of the whole page has at the place of a word."""
+    middle = (word.y0 + word.y1) / 2
+    near = [s for s in seen if abs((s.y0 + s.y1) / 2 - middle) < word.height * 0.7 and s.x1 > word.x0 - 0.01 and s.x0 < word.x1 + 0.01]
+    return "".join(s.text for s in sorted(near, key=lambda s: s.x0))
+
+
+def _closer_looks(words: list[Word], image: np.ndarray, threads: int) -> list[list[str]]:
+    """Each word read again on its own, in three sizes."""
+    height, width = image.shape[:2]
+    crops = []
+    for word in words:
+        pad = word.height * 0.25
+        y0, y1 = int(max(word.y0 - pad, 0) * height), int(min(word.y1 + pad, 1) * height)
+        x0, x1 = int(max(word.x0 - pad, 0) * width), int(min(word.x1 + pad, 1) * width)
+        crop = image[y0:max(y1, y0 + 2), x0:max(x1, x0 + 2)]
+        crops += [cv2.resize(crop, None, fx=x, fy=y, interpolation=cv2.INTER_CUBIC) for x, y in ((1, 1), (2.2, 1.6), (2.4, 2.4))]
+    texts = [text for text, _ in recognise(crops, threads)]
+    return [texts[i:i + 3] for i in range(0, len(texts), 3)]
+
+
+def compare_with_picture(words: list[Word], image: np.ndarray, threads: int, seen: list[Word] | None = None) -> list[tuple[Word, str]]:
     """Words with digits whose picture says something else than the text behind it.
 
     The page picture is read once. Where that reading does not contain the word's digits, the
     word is looked at again on its own before it is reported, so a slip of the OCR engine does
     not become an accusation.
     """
-    seen = picture_words(image, threads)
-    height, width = image.shape[:2]
+    seen = picture_words(image, threads) if seen is None else seen
     out: list[tuple[Word, str]] = []
     for word in words:
         digits = re.sub(r"\D", "", word.text)
         if len(digits) < 2:
             continue
-        middle = (word.y0 + word.y1) / 2
-        near = [s for s in seen if abs((s.y0 + s.y1) / 2 - middle) < word.height * 0.7 and s.x1 > word.x0 - 0.01 and s.x0 < word.x1 + 0.01]
-        reading = "".join(s.text for s in sorted(near, key=lambda s: s.x0))
+        reading = _beside(word, seen)
         if digits in re.sub(r"\D", "", reading):
             continue
-        pad = word.height * 0.25
-        y0, y1 = int(max(word.y0 - pad, 0) * height), int(min(word.y1 + pad, 1) * height)
-        x0, x1 = int(max(word.x0 - pad, 0) * width), int(min(word.x1 + pad, 1) * width)
-        crop = image[y0:y1, x0:x1]
-        larger = [cv2.resize(crop, None, fx=x, fy=y, interpolation=cv2.INTER_CUBIC) for x, y in ((1, 1), (2.2, 1.6), (2.4, 2.4))]
-        readings = [reading, *(text for text, _ in recognise(larger, threads))]
+        readings = [reading, *_closer_looks([word], image, threads)[0]]
         if not any(digits in re.sub(r"\D", "", r) for r in readings):
             out.append((word, max(readings[1:], key=len).strip()[:60]))
+    return out
+
+
+_ALIKE = str.maketrans("01L582", "OIISBZ")  # shapes the engine takes for one another
+
+
+def _letters(text: str) -> str:
+    return _key(text).translate(_ALIKE)
+
+
+def not_shown(words: list[Word], image: np.ndarray, threads: int, seen: list[Word]) -> list[tuple[Word, str]]:
+    """Words without a number in them that the picture of the page does not show.
+
+    This is what finds text under a picture, text cut away, text that is not painted but sits on
+    a ruled line, and a name in the text layer that differs from the printed one. A word counts as
+    shown when the reading of the page has it at its place, or most of it: the engine may get a
+    letter wrong. Words of one or two letters are not judged.
+    """
+    doubtful: list[tuple[Word, str]] = []
+    for word in words:
+        wanted = _letters(word.text)
+        if len(wanted) < 3 or len(re.sub(r"\D", "", word.text)) >= 2:
+            continue
+        reading = _letters(_beside(word, seen))
+        if wanted not in reading and fuzz.partial_ratio(wanted, reading) < SHOWN:
+            doubtful.append((word, wanted))
+    out: list[tuple[Word, str]] = []
+    for (word, wanted), looks in zip(doubtful, _closer_looks([w for w, _ in doubtful], image, threads), strict=True):
+        if not any(wanted in _letters(look) or fuzz.ratio(wanted, _letters(look)) >= SHOWN for look in looks):
+            out.append((word, "covered or never painted"))
     return out
 
 
@@ -473,8 +555,23 @@ def read(data: bytes, limits: Limits, pages_dir: Path | None = None) -> Document
                 scale = min(DPI / 72, (MAX_PIXELS / (width * height)) ** 0.5)
                 image = page.render(scale=scale, rev_byteorder=False, prefer_bgrx=False).to_numpy()
                 image = np.ascontiguousarray(image[:, :, :3] if image.ndim == 3 else cv2.cvtColor(image, cv2.COLOR_GRAY2BGR))
-                layer = [] if _is_picture_page(page) else layer_words(page)
-                seen, unseen = split_hidden(layer, cv2.cvtColor(image, cv2.COLOR_BGR2GRAY), height) if layer else ([], [])
+                layer = [] if _is_picture_page(page) else layer_words_and_ink(page)
+                inks = {id(word): ink for word, ink in layer}
+                seen, unseen = split_hidden([word for word, _ in layer], cv2.cvtColor(image, cv2.COLOR_BGR2GRAY), height) if layer else ([], [])
+                seen, pale = split_pale([(word, inks[id(word)]) for word in seen], image)
+                unseen += pale
+                differing: list[tuple[Word, str]] = []
+                if sum(len(w.text) for w in seen) >= 25:
+                    read_again = picture_words(image, limits.ocr_threads)
+                    for word, reading in compare_with_picture(seen, image, limits.ocr_threads, read_again):
+                        # Another number at that place is a text layer that lies. No number there is text nobody can see.
+                        if len(re.sub(r"\D", "", reading)) >= 2:
+                            differing.append((word, reading))
+                        else:
+                            unseen.append((word, "covered or never painted"))
+                    unseen += not_shown(seen, image, limits.ocr_threads, read_again)
+                    gone = {id(word) for word, _ in unseen}
+                    seen = [word for word in seen if id(word) not in gone]
                 for word, _ in unseen:
                     word.page, word.text = index, word.text[:MOST_LETTERS]
                 hidden += unseen
@@ -482,7 +579,7 @@ def read(data: bytes, limits: Limits, pages_dir: Path | None = None) -> Document
                     read_picture(index, image, (width, height))
                     continue
                 finish_page(index, image, seen, PageInfo(index, width, height, "text"))
-                mismatches += compare_with_picture(seen, image, limits.ocr_threads)
+                mismatches += differing
 
     doc.words = number_lines(words)
     doc.hidden = _phrases(hidden)
