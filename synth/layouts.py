@@ -35,7 +35,7 @@ class Page:
         if name in self.inv.layer:
             # The figure people see is a picture. The text behind it is transparent and says something else.
             self.pictures[name] = text
-            inner = f'<span class="pic"><img src="@@{name}@@"><i>{escape(self.inv.layer[name])}</i></span>'
+            inner = f'<span class="pic"><i>{escape(self.inv.layer[name])}</i><img src="@@{name}@@"></span>'
         return f'<a href="{MARK}{name}~{self.seen[name]}">{inner}</a>'
 
     def money(self, name: str, value: Decimal, symbol: bool = True) -> str:
@@ -361,7 +361,7 @@ def l14(p: Page) -> tuple[str, str]:
 LAYOUTS = {f"L{i:02d}": fn for i, fn in enumerate((l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14), 1)}
 
 BASE = """*{box-sizing:border-box} a{color:inherit;text-decoration:none} table{border-collapse:collapse} .r{text-align:right!important;white-space:nowrap} .c{text-align:center}
-tr{break-inside:avoid} td{vertical-align:top} .sums{break-inside:avoid} .pic{position:relative;display:inline-block} .pic img{height:1.05em;vertical-align:-0.18em} .pic i{position:absolute;right:0;top:0;color:transparent;font-style:normal;white-space:nowrap}"""
+tr{break-inside:avoid} td{vertical-align:top} .sums{break-inside:avoid} .pic{position:relative;display:inline-block;white-space:nowrap} .pic img{position:absolute;right:0;top:50%;height:1.28em;transform:translateY(-50%)} .pic i{color:transparent;font-style:normal}"""
 
 
 def html(inv: Invoice) -> tuple[str, dict[str, str]]:

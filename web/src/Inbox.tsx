@@ -96,7 +96,7 @@ export function Inbox({ me }: { me: Me }) {
 
 function List({ rows }: { rows: Summary[] }) {
   return (
-    <table className="list">
+    <table className="list invoices">
       <thead><tr><th>Received</th><th>Vendor</th><th>Number</th><th>Dated</th><th className="num">Total</th><th>Where it stands</th></tr></thead>
       <tbody>
         {rows.map((row) => (

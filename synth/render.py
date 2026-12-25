@@ -40,8 +40,9 @@ def find_chrome() -> str:
 def _picture(text: str) -> str:
     font = ImageFont.truetype("LiberationSans-Bold.ttf", 64)
     right = int(font.getlength(text))
-    image = Image.new("L", (right + 8, 78), 255)
-    ImageDraw.Draw(image).text((4, 6), text, font=font, fill=0)
+    top, bottom = font.getbbox("0£(,", anchor="ls")[1::2]
+    image = Image.new("L", (right, bottom - top), 255)
+    ImageDraw.Draw(image).text((0, -top), text, font=font, fill=0, anchor="ls")
     data = io.BytesIO()
     image.save(data, "PNG")
     return "data:image/png;base64," + base64.b64encode(data.getvalue()).decode()

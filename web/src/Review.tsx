@@ -46,7 +46,8 @@ export function Review({ id, me }: { id: number; me: Me }) {
   }, [invoice]);
 
   if (!invoice) return <main className="inbox"><p className="problem" role="alert">{problem}</p></main>;
-  const failed = invoice.checks.filter((check) => !check.ok);
+  const weight = { duplicate: 0, high: 1, review: 2 };
+  const failed = invoice.checks.filter((check) => !check.ok).sort((a, b) => weight[a.level] - weight[b.level]);
   const passed = invoice.checks.filter((check) => check.ok);
   const open = OPEN.includes(invoice.status);
   const editable = open && me.can.includes("edit");
@@ -113,7 +114,7 @@ export function Review({ id, me }: { id: number; me: Me }) {
 function Fault({ check, hidden, onChoose }: { check: Check; hidden: boolean; onChoose: Choose }) {
   const target = check.fields[0] ?? (hidden && ["hidden_text", "text_differs"].includes(check.code) ? "hidden.0" : null);
   return (
-    <li className={check.level}>
+    <li className={`fault-${check.level}`}>
       <p>{check.message} {target && <button className="plain" onClick={() => onChoose(target)}>Show on the page</button>}</p>
       {check.equation && <Sum equation={check.equation} />}
     </li>
@@ -136,7 +137,7 @@ function Cell({ path, x, chosen, editable, onChoose, onChange, label }: CellProp
     );
   }
   return (
-    <button className={`cell ${x.status}${chosen ? " chosen" : ""}`} aria-pressed={chosen} title={x.note || (x.raw ? `Printed as “${x.raw}”` : undefined)}
+    <button className={`cell ${x.kind} ${x.status}${chosen ? " chosen" : ""}`} aria-pressed={chosen} title={x.note || (x.raw ? `Printed as “${x.raw}”` : undefined)}
       onClick={() => (chosen && editable ? setText(x.value ?? "") : onChoose(path))}>
       {show(x.kind, x.value) || (needed ? "not found" : "none")}
       {chosen && editable && <span className="hint">click to correct</span>}

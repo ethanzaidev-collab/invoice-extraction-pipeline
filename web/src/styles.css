@@ -22,7 +22,7 @@ button:hover:not(:disabled) { background: var(--faint); }
 button:disabled { color: var(--soft); border-color: var(--rule); cursor: default; }
 button.act { background: var(--ink); color: #fff; }
 button.act:hover:not(:disabled) { background: #345160; }
-button.act:disabled { background: var(--rule); border-color: var(--rule); color: #fff; }
+button.act:disabled { background: var(--faint); border-color: var(--rule); color: var(--soft); }
 button.plain { border: 0; background: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 input, textarea { background: var(--paper); border: 1px solid var(--soft); border-radius: 3px; padding: 6px 9px; }
@@ -64,9 +64,17 @@ input, textarea { background: var(--paper); border: 1px solid var(--soft); borde
 .list .ref, .list .date { white-space: nowrap; }
 .list .code { font-family: var(--figures); white-space: nowrap; }
 .num { text-align: right !important; }
-.list .num { font-family: var(--figures); white-space: nowrap; }
+.list td.num { font-family: var(--figures); white-space: nowrap; }
+/* The three lists stand under each other, so their columns have to line up. */
+.invoices { table-layout: fixed; }
+.invoices th:nth-child(1) { width: 6.2rem; }
+.invoices th:nth-child(2) { width: 22%; }
+.invoices th:nth-child(3) { width: 10.6rem; }
+.invoices th:nth-child(4) { width: 8.2rem; }
+.invoices th:nth-child(5) { width: 11rem; }
 .list .cur, .aside { color: var(--soft); }
-.list .why { width: 40%; overflow-wrap: anywhere; }
+.list .why { overflow-wrap: anywhere; }
+.list.log .why { width: 45%; }
 .tag { font-weight: 700; margin-right: 8px; }
 .tag.needs_review, .tag.failed { color: var(--amber); }
 .tag.high_risk { color: var(--red); }
@@ -89,7 +97,7 @@ input, textarea { background: var(--paper); border: 1px solid var(--soft); borde
 .stands.high_risk { color: var(--red); font-weight: 700; }
 .faults { display: grid; gap: 10px; }
 .faults li { background: var(--amber-wash); border-left: 5px solid #c98a1b; padding: 11px 16px 12px; overflow-wrap: anywhere; }
-.faults li.high, .faults li.duplicate { background: var(--red-wash); border-left-color: var(--red); }
+.faults .fault-high, .faults .fault-duplicate { background: var(--red-wash); border-left-color: var(--red); }
 
 /* Sums, set as on paper */
 .sum { font-family: var(--figures); margin-top: 8px; }
@@ -109,7 +117,9 @@ input, textarea { background: var(--paper); border: 1px solid var(--soft); borde
 .field dd { margin: 0; }
 .note { display: block; color: var(--amber); font-size: 0.9375rem; padding: 0 8px 4px; overflow-wrap: anywhere; }
 .cell { font-family: var(--figures); background: none; border: 0; border-radius: 0; padding: 3px 8px; text-align: inherit; box-shadow: inset 3px 0 0 transparent; overflow-wrap: anywhere; }
-.cell.confirmed { box-shadow: inset 3px 0 0 #9db4dd; }
+.cell.text, .cell.date { font-family: var(--text); }
+/* In the list of fields the blue edge says "read from the page". In tables only exceptions are marked. */
+.fields .cell.confirmed { box-shadow: inset 3px 0 0 #9db4dd; }
 .cell.unconfirmed, .cell.doubtful { box-shadow: inset 3px 0 0 #d99a2b; background: var(--amber-wash); }
 .cell.corrected { box-shadow: inset 3px 0 0 var(--ink); }
 .cell.missing { color: var(--soft); font-family: var(--text); }
@@ -149,6 +159,7 @@ input, textarea { background: var(--paper); border: 1px solid var(--soft); borde
   .bar { flex-wrap: wrap; padding-inline: 16px; gap: 6px 16px; }
   .bar .mode { order: 5; width: 100%; }
   .inbox { padding-inline: 16px; }
+  .invoices { display: block; }
   .list thead { display: none; }
   .list tr { display: grid; grid-template-columns: auto 1fr auto; padding: 10px 14px; gap: 2px 12px; border-bottom: 1px solid var(--rule); }
   .list td { padding: 0; border: 0; }

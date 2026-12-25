@@ -157,7 +157,8 @@ def straighten(image: np.ndarray, turn: int, tilt: float) -> np.ndarray:
     if tilt:
         height, width = image.shape[:2]
         matrix = cv2.getRotationMatrix2D((width / 2, height / 2), tilt, 1.0)
-        image = cv2.warpAffine(image, matrix, (width, height), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        paper = [int(v) for v in np.percentile(image[::8, ::8].reshape(-1, 3), 75, axis=0)]  # fills the corners
+        image = cv2.warpAffine(image, matrix, (width, height), flags=cv2.INTER_CUBIC, borderValue=paper)
     return image
 
 
