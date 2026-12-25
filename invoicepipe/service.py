@@ -532,6 +532,13 @@ class Service:
                 return "This invoice is on its way to the ledger. The ledger may hold it already, so it has to be kept. Send to the ledger again first."
         return None
 
+    def _release(self, session: Session, invoice: Invoice) -> None:
+        """Withdraw an invoice from the line for the ledger, or refuse because something holds it."""
+        session.execute(delete(Export).where(Export.invoice_id == invoice.id, Export.target == "ledger", Export.state.in_(("queued", "refused"))))
+        # Looked at after the write and not before: a try that started a moment ago has marked its row, and none can start now.
+        if reason := self.held_by(session, invoice):
+            raise Refused(reason)
+
     def take_back(self, user: User, invoice_id: int, note: str, version: int | None = None) -> None:
         """Open an accepted invoice again, as long as nothing has taken it over. It then waits for a person."""
         need(user, "take_back")
@@ -546,13 +553,11 @@ class Service:
                 raise Refused("Only an accepted invoice can be taken back.")
             if version is not None and version != invoice.version:
                 raise Refused("Somebody else changed this invoice in the meantime. Reload it and look again.")
-            if reason := self.held_by(session, invoice):
-                raise Refused(reason)
+            self._release(session, invoice)
             was = invoice.status
             if was == "approved":
                 self._forget(session, invoice)
-            for table in (Export, Accepted):  # the export is one that the ledger refused or never got
-                session.execute(delete(table).where(table.invoice_id == invoice_id))
+            session.execute(delete(Accepted).where(Accepted.invoice_id == invoice_id))
             invoice.status = "needs_review"  # so that it does not count as accepted while it is checked again
             session.flush()
             route = self._check(session, invoice, Extraction.from_json(invoice.extraction))
@@ -570,8 +575,7 @@ class Service:
                 raise Refused("There is no such invoice.", 404)
             if invoice.status == "reading":
                 raise Refused("The file is being read. Try again in a moment.")
-            if reason := self.held_by(session, invoice):
-                raise Refused(reason)
+            self._release(session, invoice)
             ref = invoice.ref
             for table in (Edit, Export, Accepted):
                 session.execute(delete(table).where(table.invoice_id == invoice_id))

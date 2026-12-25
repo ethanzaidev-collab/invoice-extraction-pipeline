@@ -594,3 +594,29 @@ def test_a_lost_file_can_be_made_again(service, people, receive):
     for action in (lambda: earlier_files(service, people["reviewer"]), lambda: file_again(service, people["reviewer"], files[0]["id"])):
         with pytest.raises(Refused, match="role"):
             action()
+
+
+def test_taking_back_and_a_try_for_the_ledger_cannot_both_win(service, people, receive, monkeypatch):
+    """Both go by the same row. Taking back writes first and looks afterwards, so a try that marked the row a moment ago is seen."""
+    number, _ = receive("S-01")
+    send_to_ledger(service, people["manager"], Picky("R-0001", refused=True))
+    looked, look = [], service.held_by
+
+    def held_by(session, invoice):
+        looked.append(session.scalars(select(Export.state).where(Export.invoice_id == invoice.id)).all())
+        return look(session, invoice)
+
+    monkeypatch.setattr(service, "held_by", held_by)
+    service.take_back(people["manager"], number, NOTE)
+    assert looked == [[]], "the row was withdrawn before anybody asked whether the invoice is held"
+
+    again, _ = receive("S-02")
+    send_to_ledger(service, people["manager"], Picky("R-0002", refused=True))
+    with service.sessions.begin() as session:
+        session.scalars(select(Export).where(Export.invoice_id == again)).one().state = "sending"  # a try is under way
+    for action in (lambda: service.take_back(people["manager"], again, NOTE), lambda: service.erase(people["manager"], again)):
+        with pytest.raises(Refused, match="may hold it already"):
+            action()
+    with service.sessions() as session:
+        assert session.scalar(select(Export.state).where(Export.invoice_id == again)) == "sending"  # the refusal put nothing away
+    assert get(service, again).status == "ready"
