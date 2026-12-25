@@ -21,9 +21,14 @@ def _digest(previous: str, at: str, user: str, action: str, ref: str | None, det
 
 def write(session: Session, user: str, action: str, ref: str | None = None, **detail: Any) -> None:
     """Add an entry to the current transaction: what happened is stored with its record or not at all."""
-    if session.get_bind().dialect.name == "postgresql":
+    kind = session.get_bind().dialect.name
+    if kind == "postgresql":
         session.execute(text("SELECT pg_advisory_xact_lock(823001)"))
     session.flush()
+    if kind == "sqlite":
+        # SQLite takes its write lock with the first statement that writes. An entry that is the first thing in its
+        # transaction, such as a sign-in, would otherwise read the last hash while somebody else is still adding one.
+        session.execute(text("UPDATE audit SET id = id WHERE id < 0"))
     last = session.scalars(select(Audit).order_by(Audit.id.desc()).limit(1)).first()
     previous, at = last.hash if last else START, now()
     detail = json.loads(json.dumps(detail, default=str))

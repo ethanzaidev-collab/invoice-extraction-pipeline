@@ -40,7 +40,8 @@ export function Inbox({ me, rows, view, reload, reader = "" }: { me: Me; rows: S
   const toLedger = () =>
     send<{ sent: string[]; waiting: number; problem: string | null }>("POST", "/api/exports/ledger").then((result) => {
       const sent = result.sent.length ? `${plural(result.sent.length, "invoice")} sent to the ledger.` : "Nothing new to send: the ledger already has every accepted invoice.";
-      setMessage(result.problem ? `${result.problem} ${plural(result.waiting, "invoice")} will be sent next time.` : sent);
+      const done = result.sent.length ? `${plural(result.sent.length, "invoice")} sent to the ledger. ` : "";
+      setMessage(result.problem ? `${done}${result.problem} ${plural(result.waiting, "invoice")} not sent. The next export tries again.` : sent);
       return reload();
     }, (error: Error) => setMessage(error.message));
   const toCsv = () =>

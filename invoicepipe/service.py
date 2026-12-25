@@ -21,7 +21,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import delete, func, or_, select
+from sqlalchemy import delete, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -111,6 +111,13 @@ class Service:
 
     def read(self, invoice_id: int) -> tuple[Document, Extracted] | str:
         """The slow half: open the file in the sandbox and ask the extractor. Returns an error text on failure."""
+        try:
+            return self._read(invoice_id)
+        except Exception:  # a full disk, a database that is busy: this file fails, the others go on
+            log.exception("could not read invoice %s", invoice_id)
+            return "The file could not be read. Try again."
+
+    def _read(self, invoice_id: int) -> tuple[Document, Extracted] | str:
         with self.sessions.begin() as session:
             invoice = session.get(Invoice, invoice_id)
             if invoice is None or invoice.status not in ("received", "reading"):
@@ -148,8 +155,8 @@ class Service:
         doc, found = result
         with _deciding, self.sessions.begin() as session:
             invoice = session.get(Invoice, invoice_id)
-            if invoice is None:
-                return "gone"
+            if invoice is None or invoice.status not in ("received", "reading"):
+                return "gone"  # decided already, by this process or by another one
             by = found.by or self.extractor.name
             invoice.document, invoice.extractor, invoice.usage = doc.to_json(), by, found.usage or None
             invoice.error, invoice.checked_at = None, now()
@@ -193,21 +200,25 @@ class Service:
         the order they came in, so the first copy of an invoice is always the original."""
         with ThreadPoolExecutor(readers, thread_name_prefix="read") as pool:
             while not stop.is_set():
-                batch = self.waiting()
-                if not batch:
-                    stop.wait(0.4)
-                    continue
-                for invoice_id, result in zip(batch, pool.map(self.read, batch), strict=True):
-                    try:
-                        self.decide(invoice_id, result)
-                    except Exception:
-                        log.exception("could not decide invoice %s", invoice_id)
-                        self._fail(invoice_id, "The invoice could not be checked.")
+                try:
+                    batch = self.waiting()
+                    if not batch:
+                        stop.wait(0.4)
+                        continue
+                    for invoice_id, result in zip(batch, pool.map(self.read, batch), strict=True):
+                        try:
+                            self.decide(invoice_id, result)
+                        except Exception:
+                            log.exception("could not decide invoice %s", invoice_id)
+                            self._fail(invoice_id, "The invoice could not be checked.")
+                except Exception:  # the database may be out of reach for a moment. Whatever was being read is picked up again
+                    log.exception("the worker stumbled and goes on")
+                    stop.wait(2)
 
     def _fail(self, invoice_id: int, message: str) -> str:
         with self.sessions.begin() as session:
             invoice = session.get(Invoice, invoice_id)
-            if invoice is None:
+            if invoice is None or invoice.status not in ("received", "reading"):
                 return "gone"
             invoice.status, invoice.error = "failed", message[:400]
             audit.write(session, SYSTEM, "failed", invoice.ref, reason=message[:200])
@@ -334,8 +345,12 @@ class Service:
                 raise Refused("This value cannot be empty.", 422)
             else:
                 new = None
-            if new == old and target.status in ("confirmed", "corrected"):
+            if new == old and (new is None or target.status in ("confirmed", "corrected")):
                 return
+            if target.status == "unconfirmed" and old is not None:
+                # Nobody read this value from the page. Whoever types one stands behind it, also when it is the same,
+                # and no later value "puts the first one back". See _authors.
+                old = f"{old} (not confirmed)"
             target.value, target.status, target.note = new, "corrected" if new is not None else "missing", f"Entered by {user.name}." if new is not None else ""
             session.add(Edit(invoice_id=invoice.id, user=user.email, path=path, old=old, new=new))
             route = self._check(session, invoice, extraction)
@@ -500,8 +515,9 @@ class Service:
                 raise Refused("There is no such invoice.", 404)
             if invoice.status == "reading":
                 raise Refused("The file is being read. Try again in a moment.")
-            if session.scalar(select(func.count()).select_from(Export).where(Export.invoice_id == invoice_id, Export.target == "ledger")):
-                raise Refused("This invoice was sent to the ledger and has to be kept.")
+            sent = session.scalar(select(Export.state).where(Export.invoice_id == invoice_id, Export.target == "ledger"))
+            if sent:
+                raise Refused("This invoice was sent to the ledger and has to be kept." if sent == "done" else "This invoice is on its way to the ledger. The ledger may hold it already, so it has to be kept.")
             ref = invoice.ref
             for table in (Edit, Export, Accepted):
                 session.execute(delete(table).where(table.invoice_id == invoice_id))

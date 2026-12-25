@@ -314,3 +314,167 @@ def test_a_missing_line_can_be_added_and_an_extra_one_removed(service, people, s
 @pytest.mark.parametrize(("name", "shown"), [("../../etc/passwd", "passwd"), ("C:\\x\\bill.pdf", "bill.pdf"), ("a\u202efdp.exe", "afdp.exe"), ("", "unnamed file"), ("x" * 500, "x" * 120), ("a\r\nb.pdf", "ab.pdf")])
 def test_file_names_are_cleaned_for_display(name, shown):
     assert safe_name(name) == shown
+
+
+def test_the_worker_outlives_a_file_it_cannot_open(service, people, samples, monkeypatch):
+    """A full disk while one file is opened used to end the thread, and every later upload stayed at "reading"."""
+    import time
+
+    from conftest import DATA
+
+    import invoicepipe.service as module
+
+    monkeypatch.setattr(module, "read_file", lambda *a, **k: (_ for _ in ()).throw(OSError(28, "No space left on device")))
+    data = (DATA / "samples" / samples["S-01"]["file"]).read_bytes()
+    numbers = [service.upload(people["clerk"], "a.pdf", data + salt) for salt in (b"", b"\n")]
+    stop = threading.Event()
+    worker = threading.Thread(target=service.work, args=(stop,), daemon=True)
+    worker.start()
+    try:
+        for _ in range(100):
+            if all(get(service, n).status == "failed" for n in numbers):
+                break
+            time.sleep(0.1)
+        assert worker.is_alive() and [get(service, n).status for n in numbers] == ["failed", "failed"]
+        assert "could not be read" in get(service, numbers[0]).error
+    finally:
+        stop.set()
+        worker.join(5)
+
+
+def test_the_worker_outlives_a_database_that_is_out_of_reach(service, monkeypatch):
+    import time
+
+    calls = []
+    monkeypatch.setattr(service, "waiting", lambda: calls.append(1) or (_ for _ in ()).throw(RuntimeError("database is locked")))
+    stop = threading.Event()
+    worker = threading.Thread(target=service.work, args=(stop,), daemon=True)
+    worker.start()
+    time.sleep(0.3)
+    alive = worker.is_alive()
+    stop.set()
+    worker.join(5)
+    assert alive and calls and not worker.is_alive()
+
+
+def test_an_invoice_is_decided_once(service, people, receive, readings):
+    """A second decision used to find the first one's acceptance and call the invoice a copy of itself."""
+    import copy
+
+    from invoicepipe.extract import Extracted
+    from invoicepipe.words import Document
+
+    number, route = receive("S-01")
+    doc, answer = readings["S-01"]
+    assert route == "ready"
+    assert service.decide(number, (Document.from_json(copy.deepcopy(doc)), Extracted(copy.deepcopy(answer)))) == "gone"
+    assert service.decide(number, "The file could not be read.") == "gone"
+    assert get(service, number).status == "ready"
+
+
+def test_entries_written_at_the_same_moment_stay_one_chain(service):
+    """A sign-in writes nothing before its entry. On SQLite two of them used to read the same last hash."""
+    failures = []
+
+    def sign_in():
+        try:
+            for _ in range(25):
+                with service.sessions.begin() as session:
+                    audit.write(session, "somebody", "signed in")
+        except Exception as error:
+            failures.append(error)
+
+    threads = [threading.Thread(target=sign_in) for _ in range(6)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    with service.sessions() as session:
+        assert not failures and audit.verify(session) is None
+        assert len([e for e in session.scalars(select(Audit)) if e.action == "signed in"]) == 150
+
+
+def test_standing_behind_a_value_nobody_read_counts_as_changing_it(service, people, samples, readings):
+    """Typing the same value over one the page does not show made it "entered by a person" without an author."""
+    import copy
+
+    from conftest import DATA
+
+    from invoicepipe.extract import Extracted
+    from invoicepipe.words import Document
+
+    doc, answer = readings["S-01"]
+    claim = copy.deepcopy(answer)
+    claim["fields"]["total"]["words"] = []  # a total with no place on the page
+    number = service.upload(people["clerk"], "a.pdf", (DATA / "samples" / samples["S-01"]["file"]).read_bytes())
+    assert service.decide(number, (Document.from_json(copy.deepcopy(doc)), Extracted(claim))) == "needs_review"
+    total = get(service, number).total
+    service.correct(people["reviewer"], number, "total", total, 1)
+    after = get(service, number)
+    assert after.extraction["fields"]["total"]["status"] == "corrected" and all(c["ok"] for c in after.checks)
+    with pytest.raises(Refused, match="somebody else"):
+        service.approve(people["reviewer"], number, "", 2)
+    service.correct(people["manager"], number, "total", total, 2)  # nothing changes, and nobody takes it over
+    assert get(service, number).version == 2
+    service.approve(people["manager"], number, "", 2)
+    assert get(service, number).status == "approved"
+
+
+class Picky(FakeLedger):
+    """Cannot take one of the bills, the way QuickBooks cannot take a number of more than 21 characters."""
+
+    def __init__(self, refuses: str, only_this: bool = True):
+        super().__init__()
+        self.refuses, self.only_this = refuses, only_this
+
+    def send(self, bill, key):
+        if bill["reference"] == self.refuses:
+            self.calls += 1
+            raise LedgerError(f"The ledger cannot take {bill['invoice_number']}.", only_this=self.only_this)
+        return super().send(bill, key)
+
+
+def test_one_bill_the_ledger_cannot_take_does_not_hold_up_the_rest(service, people, receive):
+    first, _ = receive("S-01")
+    receive("S-02")
+    receive("S-04")
+    ledger = Picky("R-0001")
+    result = send_to_ledger(service, people["manager"], ledger)
+    assert result["sent"] == ["R-0002", "R-0003"] and result["waiting"] == 1 and "cannot take" in result["problem"]
+    again = send_to_ledger(service, people["manager"], ledger)
+    assert again["sent"] == [] and again["waiting"] == 1 and len(ledger.bills) == 2
+    with pytest.raises(Refused, match="on its way to the ledger"):
+        service.erase(people["manager"], first)
+    ledger.refuses = ""  # the setup file was put right
+    assert send_to_ledger(service, people["manager"], ledger) == {"sent": ["R-0001"], "waiting": 0, "problem": None}
+
+
+def test_a_ledger_that_is_down_is_not_asked_again_for_every_bill(service, people, receive):
+    receive("S-01")
+    receive("S-02")
+    ledger = Picky("R-0001", only_this=False)
+    result = send_to_ledger(service, people["manager"], ledger)
+    assert result["sent"] == [] and result["waiting"] == 2 and ledger.calls == 1
+
+
+def test_a_tax_amount_accepted_without_a_rate_is_exported(service, people, samples, readings):
+    """The record used to say 0.00 for the tax while the total contained it."""
+    import copy
+    from decimal import Decimal
+
+    from conftest import DATA
+
+    from invoicepipe.export import record
+    from invoicepipe.extract import Extracted
+    from invoicepipe.words import Document
+
+    doc, answer = readings["S-01"]
+    no_rate = copy.deepcopy(answer)
+    no_rate["taxes"] = []
+    number = service.upload(people["clerk"], "a.pdf", (DATA / "samples" / samples["S-01"]["file"]).read_bytes())
+    assert service.decide(number, (Document.from_json(copy.deepcopy(doc)), Extracted(no_rate))) == "needs_review"
+    assert [c["code"] for c in get(service, number).checks if not c["ok"]] == ["tax_math"]
+    service.approve(people["manager"], number, NOTE, 1)
+    bill = record(get(service, number))
+    assert Decimal(bill["tax_total"]) > 0 and bill["taxes"] == []
+    assert Decimal(bill["subtotal"]) + Decimal(bill["shipping"] or 0) - Decimal(bill["discount"] or 0) + Decimal(bill["tax_total"]) == Decimal(bill["total"])

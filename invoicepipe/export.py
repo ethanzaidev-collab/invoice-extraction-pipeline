@@ -31,7 +31,8 @@ def record(invoice: Invoice) -> dict[str, Any]:
     fields = {name: x.value for name, x in ext.fields.items()}
     return {
         "reference": invoice.ref, "vendor_id": invoice.vendor_id, "document_type": ext.doc_type, **fields,
-        "tax_total": f"{sum((t['amount'].number for t in ext.taxes if t['amount'].number is not None), Decimal(0)):.2f}",
+        # The sum of the tax rows. Where a person accepted a tax amount without a rate, there are none, and the printed amount stands.
+        "tax_total": f"{sum(taxes, Decimal(0)):.2f}" if (taxes := [t["amount"].number for t in ext.taxes if t["amount"].number is not None]) else fields["tax_total"] or "0.00",
         "lines": [{**{name: x.value for name, x in line.items()}, "account": code["account"]} for line, code in zip(ext.lines, invoice.coding or [], strict=True)],
         "taxes": [{name: x.value for name, x in tax.items()} for tax in ext.taxes],
         "accepted_by": invoice.decided_by or "all checks passed", "accepted_at": invoice.decided_at,
@@ -39,7 +40,11 @@ def record(invoice: Invoice) -> dict[str, Any]:
 
 
 class LedgerError(Exception):
-    pass
+    """The ledger did not take a bill. ``only_this`` says that the fault lies with this one bill, so the next can be tried."""
+
+    def __init__(self, message: str, only_this: bool = False):
+        super().__init__(message)
+        self.only_this = only_this
 
 
 class Ledger(Protocol):
@@ -59,7 +64,7 @@ class DemoLedger:
         except httpx.HTTPError as error:
             raise LedgerError("The ledger did not answer.") from error
         if answer.status_code not in (200, 201):
-            raise LedgerError(f"The ledger refused the bill ({answer.status_code}).")
+            raise LedgerError(f"The ledger refused {bill.get('invoice_number')} ({answer.status_code}).", only_this=400 <= answer.status_code < 500 and answer.status_code not in (401, 403, 429))
         return str(answer.json()["id"])
 
 
@@ -129,7 +134,7 @@ def send_to_ledger(service: Service, user: User, ledger: Ledger) -> dict[str, An
             session.add(Export(invoice_id=invoice.id, target="ledger", key=f"invoicepipe-{invoice.ref}-{invoice.sha256[:16]}", user=user.email))
     with service.sessions() as session:
         waiting = list(session.scalars(select(Export).where(Export.target == "ledger", Export.state == "sending").order_by(Export.id)))
-    sent, problem = [], None
+    sent, problems = [], []
     for item in waiting:
         with service.sessions() as session:
             invoice = session.get(Invoice, item.invoice_id)
@@ -137,7 +142,9 @@ def send_to_ledger(service: Service, user: User, ledger: Ledger) -> dict[str, An
         try:
             remote = ledger.send(bill, item.key)
         except LedgerError as error:
-            problem = str(error)
+            problems.append(str(error))
+            if error.only_this:  # one bill that the ledger cannot take must not hold up all that come after it
+                continue
             break
         with service.sessions.begin() as session:
             stored = session.get(Export, item.id, with_for_update=True)
@@ -145,4 +152,5 @@ def send_to_ledger(service: Service, user: User, ledger: Ledger) -> dict[str, An
                 stored.state, stored.remote_id, stored.at = "done", remote, now()
                 audit.write(session, user.email, "exported", ref, target="ledger", bill=remote)
                 sent.append(ref)
-    return {"sent": sent, "waiting": len(waiting) - len(sent) if problem else 0, "problem": problem}
+    problem = problems[0] + (f" And {len(problems) - 1} more of that kind." if len(problems) > 1 else "") if problems else None
+    return {"sent": sent, "waiting": len(waiting) - len(sent), "problem": problem}

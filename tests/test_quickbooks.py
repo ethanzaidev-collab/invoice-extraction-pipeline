@@ -204,3 +204,32 @@ def test_exporting_through_the_service(service, people, receive):
     assert send_to_ledger(service, people["manager"], ledger)["sent"] == ["R-0001", "R-0002"]
     assert send_to_ledger(service, people["manager"], ledger)["sent"] == []
     assert [r.url.path.rsplit("/", 1)[1] for r in stand_in.requests] == ["bill", "vendorcredit"]
+
+
+def test_tax_without_a_rate_is_a_line_of_its_own(clean):
+    from invoicepipe.quickbooks import to_quickbooks
+
+    bill = next(record(t) for t in clean if len(t["taxes"]) == 1 and t["doc_type"] == "invoice")
+    _, with_rate = to_quickbooks(bill, SETUP)
+    _, without = to_quickbooks({**bill, "taxes": [], "tax_total": bill["taxes"][0]["amount"]}, SETUP)  # as export.record gives it
+    assert [x["Amount"] for x in without["Line"]] == [x["Amount"] for x in with_rate["Line"]]
+    assert without["Line"][-1]["Description"] == "Tax"
+
+
+@pytest.mark.parametrize(("change", "only_this"), [({"invoice_number": "X" * 22}, True), ({"vendor_id": "V99"}, True), ({"total": "1.00"}, True)])
+def test_a_fault_of_one_bill_is_told_apart_from_a_ledger_that_is_down(change, only_this, clean):
+    with pytest.raises(LedgerError) as caught:
+        connected(StandIn()).send({**record(clean[0]), **change}, "k")
+    assert caught.value.only_this is only_this
+
+
+@pytest.mark.parametrize(("answer", "only_this"), [
+    (httpx.Response(401), False), (httpx.Response(429), False), (httpx.Response(503), False), (httpx.Response(200, text="<html>"), False),
+    (httpx.Response(403, json={"fault": {"error": [{"message": "ApplicationAuthorizationFailed"}]}}), False),
+    (httpx.Response(400, json={"Fault": {"Error": [{"Message": "Duplicate Document Number Error"}]}}), True),
+    (httpx.Response(200, json={"Bill": {"Id": "9", "TotalAmt": 1.0}}), True),
+])
+def test_only_an_answer_about_this_bill_lets_the_next_one_through(answer, only_this, clean):
+    with pytest.raises(LedgerError) as caught:
+        connected(lambda _: answer).send(record(clean[0]), "k")
+    assert caught.value.only_this is only_this
