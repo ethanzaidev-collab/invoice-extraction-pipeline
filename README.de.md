@@ -6,11 +6,13 @@ Macht aus Rechnungen als PDF oder Scan geprüfte Buchungen. Jeder Wert verweist 
 
 *Dies ist ein persönliches Demoprojekt mit synthetischen Daten.* Die Unternehmen, Bankverbindungen und Rechnungen sind erfunden und werden vom Code in diesem Repository erzeugt.
 
+Bei Kundenprojekten ist die Projektsprache Englisch. Schriftliche Unterlagen kann ich auch auf Deutsch liefern.
+
 ## Demo
 
-[![Eine Rechnung, deren Bankverbindung nicht die hinterlegte ist: Die Stelle ist im Original markiert, beide Konten stehen nebeneinander](docs/images/demo-changed-account.jpg)](docs/demo.mp4)
+[![Eine Rechnung, deren Bankverbindung nicht die hinterlegte ist: Die Stelle ist im Original markiert, beide Konten stehen nebeneinander](docs/images/demo-changed-account.jpg)](docs/demo.de.mp4)
 
-**[Demo ansehen (1 min 57 s)](docs/demo.mp4).** Zehn Beispieldateien werden in der laufenden Anwendung verarbeitet, live gelesen von gpt-6.2-sol über ein ChatGPT-Abonnement. Die einzige Bearbeitung: Die Wartezeiten auf das Modell werden schneller abgespielt. Danach wurde jeder gespeicherte Wert mit den bekannten Sollwerten verglichen. Das Modell gab einen Wert falsch an, und eine Prüfung hielt diese Rechnung auf. Einzelheiten stehen im [Skript](docs/demo_video_script.md). Bedienoberfläche und Texte im Video sind auf Englisch.
+**[Demo ansehen (1 min 57 s)](docs/demo.de.mp4).** Zehn Beispieldateien werden in der laufenden Anwendung verarbeitet, live gelesen von gpt-6.2-sol über ein ChatGPT-Abonnement. Die einzige Bearbeitung: Die Wartezeiten auf das Modell werden schneller abgespielt. Danach wurde jeder gespeicherte Wert mit den bekannten Sollwerten verglichen. Das Modell gab einen Wert falsch an, und eine Prüfung hielt diese Rechnung auf. Einzelheiten stehen im [Skript](docs/demo_video_script.md). Die Untertitel im Video sind auf Deutsch, die Bedienoberfläche ist auf Englisch. Es gibt auch die [englische Fassung](docs/demo.mp4).
 
 | Was durchläuft und was auf einen Menschen wartet | Eine falsche Summe, im Original markiert | Das Protokoll |
 |---|---|---|

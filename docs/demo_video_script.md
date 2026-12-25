@@ -31,6 +31,16 @@ Times are approximate.
 
 The accuracy on the last screen was measured with another model than the one in the film. The caption names it for that reason.
 
+## German captions
+
+`docs/demo.de.mp4` is the same film with German captions and a German end card. Nothing was recorded again: `tools/demo/german.py` finds the captions in the finished film and draws German ones over the bar. The app on the screen is untouched and stays English. Some German captions say less than the English ones, because the time to read them is the same.
+
+```bash
+python tools/demo/german.py docs/demo.mp4 docs/demo.de.mp4
+```
+
+It also needs `numpy` and `opencv-python-headless`, and the font in `web/node_modules`.
+
 ## Recording it again
 
 ```bash

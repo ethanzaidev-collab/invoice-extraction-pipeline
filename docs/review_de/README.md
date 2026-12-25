@@ -22,4 +22,10 @@ Another session looked only for grammar, spelling and unnatural wording: [63 fin
 - **62:** the proposal would have changed the meaning. The caption is about the sum.
 - **63:** "Vorversion" is the word KoSIT itself uses. It now stands in quotation marks.
 
+## Captions of the film
+
+The [first draft](captions_first_draft.de.md) of the German captions, the end card and the sentence on the project language went through the same two steps: [back translation](captions_back_translation.md) and [proofreading](captions_proofreading.md), again by two new sessions. All six findings were taken up. The line on the end card was then shortened further, because it has to fit on one line. After the back translation "neue" became "unbekannte", since the invoices were unseen and not newly made.
+
+## Afterwards
+
 The corrected texts were read against the English once more by the session that wrote them, not by a new one.

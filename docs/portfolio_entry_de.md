@@ -26,10 +26,12 @@ Rechnungen kommen als PDF, Scan oder E-Rechnung. Ein KI-Modell zeigt nur, wo ein
 
 Dies ist ein persönliches Demoprojekt mit synthetischen Daten. Es werden keine Kundendaten verwendet.
 
+Projektsprache ist Englisch. Schriftliche Unterlagen kann ich auch auf Deutsch liefern.
+
 ## Bildunterschriften
 
 1. `docs/images/demo-cover-4x3.jpg`: Eine geänderte Bankverbindung. Das Konto auf dieser Rechnung ist nicht das hinterlegte Konto des Lieferanten. Die Rechnung wird deshalb mit hohem Risiko eingestuft und kann nicht ohne manuelle Prüfung durchlaufen. Die Stelle ist im Original markiert.
-2. `docs/demo.mp4`: Zehn Beispieldateien werden in der laufenden Anwendung verarbeitet, live gelesen von einem Sprachmodell. Nur die Wartezeiten auf das Modell sind verkürzt.
+2. `docs/demo.de.mp4` (Untertitel auf Deutsch, Bedienoberfläche auf Englisch): Zehn Beispieldateien werden in der laufenden Anwendung verarbeitet, live gelesen von einem Sprachmodell. Nur die Wartezeiten auf das Modell sind verkürzt.
 3. `docs/images/demo-list.jpg`: Was jede Prüfung besteht, läuft durch. Ein Mensch sieht nur die Probleme, die gefährlichen zuerst.
 4. `docs/images/demo-wrong-sum.jpg`: Die Teilbeträge dieser Rechnung ergeben nicht den Gesamtbetrag. Der Rechenweg wird angezeigt, und die Stelle ist im Original markiert.
 5. `docs/images/demo-log.jpg`: Jeder Upload, jede Prüfung, Korrektur, Freigabe und jeder Export steht in einem Protokoll, das spätere Änderungen sichtbar macht.

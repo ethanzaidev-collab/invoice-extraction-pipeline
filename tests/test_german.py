@@ -1,5 +1,6 @@
 """The German texts carry the same figures as the English ones, line by line, and every known limit."""
 
+import importlib.util
 import re
 from pathlib import Path
 
@@ -114,3 +115,18 @@ def test_both_languages_say_that_it_is_a_demo_and_link_to_each_other():
     assert "persönliches Demoprojekt mit synthetischen Daten" in sections(de)[""]
     assert "persönliches Demoprojekt mit synthetischen Daten" in read("docs/portfolio_entry_de.md")
     assert "](README.de.md)" in sections(en)[""] and "](README.md)" in sections(de)[""]
+
+
+def test_the_german_film_has_a_caption_for_each_english_one():
+    spec = importlib.util.spec_from_file_location("german_film", ROOT / "tools" / "demo" / "german.py")
+    film = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(film)
+    english = re.findall(r'await caption\("(.*)"\)', read("tools/demo/record.py"))
+    assert len(film.CAPTIONS) == len(english) > 10
+    for number, (de, en) in enumerate(zip(film.CAPTIONS, english, strict=True)):
+        if number == 1:  # shortened, it is on the screen for a second and a half
+            assert not figures(de, "de")
+        else:
+            assert figures(de, "de") == figures(en, "en"), de
+    assert "gpt-6.2-sol" in film.CARD and "gpt-6.2-sol" in sections(read("README.md"))["Demo"]
+    assert "](docs/demo.de.mp4)" in read("README.de.md") and (ROOT / "docs" / "demo.de.mp4").exists()
