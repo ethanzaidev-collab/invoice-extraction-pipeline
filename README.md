@@ -139,7 +139,7 @@ AS_OF_DATE=2026-12-22 python -m invoicepipe serve
 
 Open http://127.0.0.1:8230, choose a person, and drop the files from `data/samples/` on the page. No key is needed. The demo ledger runs at http://127.0.0.1:8231.
 
-For a language model, copy `.env.example` to `.env` and put in one key. For QuickBooks, copy `quickbooks.example.json`, fill in your own ids and set `LEDGER=quickbooks`.
+For a language model, copy `.env.example` to `.env` and put in one key, or use your own ChatGPT plan (below). For QuickBooks, copy `quickbooks.example.json`, fill in your own ids and set `LEDGER=quickbooks`.
 
 The company's own rules are in `data/company.json`: how far a price may differ from the order, above which amount nothing passes without a person, how much a reviewer may approve in each currency, and whether a changed invoice needs a second person. They are read when the database is created, so delete `var/` after a change.
 
@@ -158,8 +158,17 @@ The company's own rules are in `data/company.json`: how far a price may differ f
 | S-14 | An e-invoice whose data names another bank account than its page |
 | S-16 | A statement of account. It is not booked |
 | S-17 | Three invoices in one PDF. They are taken apart, and all three pass |
-| S-18 | A second invoice for the order of S-01. It bills four sheets that were billed before |
+| S-18 | A second invoice for the order of S-01. It bills two items that S-01 already billed in full |
 | S-19 | One item was never bought before, so a person chooses its account |
+
+### On your own ChatGPT plan
+
+```bash
+python -m invoicepipe chatgpt login      # opens the browser; you sign in and approve there
+LLM_PROVIDER=chatgpt AS_OF_DATE=2026-12-22 python -m invoicepipe serve
+```
+
+This is OpenAI's Sign in with ChatGPT for open-source apps on your own computer. Each invoice counts against your plan instead of an API bill. Under [OpenAI's terms](https://openai.com/policies/sign-in-with-chatgpt-terms/) a sign-in serves only the person who signed in, so the app refuses this mode when `ALLOWED_HOSTS` opens it to others, never picks it by itself, and does not run measurements with it. A team needs an API key. The sign-in is kept in `.chatgpt/`, readable by you only and ignored by git; `python -m invoicepipe chatgpt logout` withdraws it.
 
 ## Tests
 
@@ -195,7 +204,7 @@ Each value's position is recorded by Chrome itself: the generator wraps the valu
 - **Demo accounts.** Four fictional people with a published password, no limit on attempts, and a session that lasts twelve hours even after signing out if somebody copied the cookie. The server listens on this computer only. A real installation needs the company's own sign-in.
 - **The log shows changes, not everything.** Altering or removing an entry breaks the chain. Somebody who can write to the database could still cut off the newest entries or write the whole chain again. Keeping the last hash somewhere else would close that.
 - **QuickBooks has not been tried for real.** The adapter follows Intuit's schema file and error descriptions, checked by a contract test. It books tax as an expense line, which fits companies that do not reclaim it, and needs an access token that you renew yourself. The ledger in the demo is a stand-in kept in memory.
-- **The connections to Claude and GPT have not been used for real.** They are tested with replies written after the providers' documentation. The blind run used the same prompt, in separate sessions instead of the paid interface.
+- **The connections to Claude and GPT, and the ChatGPT sign-in, have not been used for real.** They are tested with replies written after the providers' documentation. The blind run used the same prompt, in separate sessions instead of the paid interface.
 - **An account number that wraps onto the next line** is masked up to the line break. What follows the break can be sent.
 
 ## Project layout

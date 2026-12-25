@@ -23,7 +23,7 @@ from invoicepipe.checks import label
 from invoicepipe.config import ROOT, Settings
 from invoicepipe.db import Account, Audit, Edit, Export, Invoice, User, connect
 from invoicepipe.export import Ledger, export_file, get_ledger, send_to_ledger
-from invoicepipe.extract import get_extractor
+from invoicepipe.extract import choose_provider, get_extractor
 from invoicepipe.ground import Extraction
 from invoicepipe.seed import DEMO_USERS, seed
 from invoicepipe.service import PERMISSIONS, Refused, Service, need, summary
@@ -146,7 +146,8 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
     @app.get("/api/demo")
     def demo() -> dict[str, Any]:
         users = [{"email": e, "name": n, "role": r} for e, n, r in DEMO_USERS]
-        return {"extractor": service.extractor.name, "offline": service.extractor.offline, "masks": sorted(settings.masks), "ledger": settings.ledger, "buyer": settings.buyer_name, "users": users}
+        reader = {"extractor": service.extractor.name, "offline": service.extractor.offline, "plan": choose_provider() == "chatgpt"}
+        return {**reader, "masks": sorted(settings.masks), "ledger": settings.ledger, "buyer": settings.buyer_name, "users": users}
 
     @app.post("/api/session")
     def sign_in(body: SignIn, response: Response) -> dict[str, Any]:

@@ -12,6 +12,7 @@ __pycache__/
 *.pyc
 var/
 quickbooks.json
+.chatgpt/
 eval/live_run_*.json
 web/dist/
 .pytest_cache/

@@ -31,11 +31,11 @@ class Extractor(Protocol):
 
 
 def choose_provider() -> str:
-    """LLM_PROVIDER if it is set, else the provider whose key is there, else the offline rules."""
+    """LLM_PROVIDER if it is set, else the provider whose key is there, else the offline rules. A ChatGPT plan is somebody's own, so it is never picked unasked."""
     provider = (os.environ.get("LLM_PROVIDER") or "").strip().lower()
     if provider:
-        if provider not in ("anthropic", "openai", "offline"):
-            raise SystemExit(f"LLM_PROVIDER is {provider!r}. Use anthropic, openai or offline.")
+        if provider not in ("anthropic", "openai", "chatgpt", "offline"):
+            raise SystemExit(f"LLM_PROVIDER is {provider!r}. Use anthropic, openai, chatgpt or offline.")
         return provider
     if os.environ.get("ANTHROPIC_API_KEY"):
         return "anthropic"
@@ -48,6 +48,6 @@ def get_extractor(settings: Settings) -> Extractor:
         from invoicepipe.extract.offline import OfflineExtractor
 
         return OfflineExtractor(settings.buyer_name)
-    from invoicepipe.extract.llm import AnthropicExtractor, OpenAIExtractor
+    from invoicepipe.extract.llm import AnthropicExtractor, ChatGPTPlanExtractor, OpenAIExtractor
 
-    return (AnthropicExtractor if provider == "anthropic" else OpenAIExtractor)(settings)
+    return {"anthropic": AnthropicExtractor, "openai": OpenAIExtractor, "chatgpt": ChatGPTPlanExtractor}[provider](settings)

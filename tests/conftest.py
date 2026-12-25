@@ -22,6 +22,7 @@ from invoicepipe.words import Document  # noqa: E402
 for name in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "LLM_MODEL", "LLM_EFFORT", "MASK_BEFORE_SENDING", "LEDGER", "BUYER_NAME", "AS_OF_DATE", "DATABASE_URL"):
     os.environ.pop(name, None)
 os.environ["LLM_PROVIDER"] = "offline"
+os.environ["CHATGPT_HOME"] = str(ROOT / "tests" / "nobody-is-signed-in")  # the person running them may be
 
 DATA = ROOT / "data"
 TODAY = "2026-12-22"

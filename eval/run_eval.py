@@ -18,7 +18,7 @@ from common import ROOT, load_readings
 from dotenv import load_dotenv
 
 from invoicepipe.config import Settings
-from invoicepipe.extract import ExtractorError, get_extractor
+from invoicepipe.extract import ExtractorError, choose_provider, get_extractor
 from invoicepipe.words import Document
 
 
@@ -29,6 +29,8 @@ def main() -> None:
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     load_dotenv(ROOT / ".env")
+    if choose_provider() == "chatgpt":
+        raise SystemExit("A ChatGPT plan is for a person who reads invoices, not for hundreds of requests in a row. Use an API key.")
     extractor = get_extractor(Settings(masks=frozenset({"accounts", "emails", "phones"})))
     if extractor.offline:
         raise SystemExit("No model is set up. Put a key into .env, or use replay_eval.py --offline.")

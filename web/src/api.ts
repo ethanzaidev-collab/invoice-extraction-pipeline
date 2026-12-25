@@ -29,7 +29,7 @@ export interface Figures {
   reasons: { code: string; text: string; count: number }[]; oldest_waiting: string | null; seconds_to_check: number | null; minutes_to_decide: number | null;
   lines: number; lines_sure: number; lines_chosen: number;
 }
-export interface Demo { extractor: string; offline: boolean; masks: string[]; ledger: string; buyer: string; users: DemoUser[] }
+export interface Demo { extractor: string; offline: boolean; plan: boolean; masks: string[]; ledger: string; buyer: string; users: DemoUser[] }
 export interface LogEntry { id: number; at: string; user: string; action: string; invoice: string | null; result: Status | null; says: string }
 
 export class ApiError extends Error {

@@ -1,4 +1,5 @@
-"""python -m invoicepipe serve [--port 8230]   the app and the demo ledger, on this computer only"""
+"""python -m invoicepipe serve [--port 8230]   the app and the demo ledger, on this computer only
+python -m invoicepipe chatgpt login         read invoices on your own ChatGPT plan"""
 
 from __future__ import annotations
 
@@ -12,14 +13,21 @@ from invoicepipe.config import ROOT, Settings
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="python -m invoicepipe", description=__doc__)
+    parser = argparse.ArgumentParser(prog="python -m invoicepipe", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     serve = commands.add_parser("serve", help="start the app and the demo ledger")
     serve.add_argument("--port", type=int, default=8230)
     serve.add_argument("--ledger-port", type=int, default=8231)
+    plan = commands.add_parser("chatgpt", help="sign in with ChatGPT to use your own plan")
+    plan.add_argument("what", choices=("login", "status", "models", "logout"))
+    plan.add_argument("--new", action="store_true", help="register again instead of using the saved registration")
     args = parser.parse_args()
 
     load_dotenv(ROOT / ".env")
+    if args.command == "chatgpt":
+        from invoicepipe.chatgpt_plan import command
+
+        raise SystemExit(command(args.what, args.new))
 
     from invoicepipe.api import WEB, create_app
     from invoicepipe.ledger_app import create_app as create_ledger

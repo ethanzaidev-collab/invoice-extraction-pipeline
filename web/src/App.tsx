@@ -18,7 +18,7 @@ export function App() {
 
   useEffect(() => {
     get<Me | null>("/api/session").then(setMe, () => setMe(null));
-    get<Demo>("/api/demo").then(setDemo, () => setDemo({ extractor: "", offline: false, masks: [], ledger: "demo", buyer: "", users: [] }));
+    get<Demo>("/api/demo").then(setDemo, () => setDemo({ extractor: "", offline: false, plan: false, masks: [], ledger: "demo", buyer: "", users: [] }));
     const changed = () => { setRoute(readRoute()); window.scrollTo(0, 0); };
     window.addEventListener("hashchange", changed);
     return () => window.removeEventListener("hashchange", changed);
@@ -65,7 +65,7 @@ function Desk({ me, demo, route, onSignOut }: { me: Me; demo: Demo; route: strin
           {link("accuracy", "Accuracy", <Target size={18} strokeWidth={1.75} />)}
           {me.can.includes("audit") && link("log", "Activity log", <ScrollText size={18} strokeWidth={1.75} />)}
         </nav>
-        <p className="reader">{reader}</p>
+        <p className="reader">{reader}{demo.plan && <>. <a href="https://chatgpt.com/settings/usage" target="_blank" rel="noreferrer">Manage usage</a></>}</p>
         <div className="me" title={`${me.name}, ${me.role}`}>
           <span className="face">{initials(me.name)}</span>
           <div><b>{me.name}</b><span>{me.role}</span></div>
