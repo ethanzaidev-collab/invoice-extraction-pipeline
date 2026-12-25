@@ -1,5 +1,5 @@
-import "@fontsource-variable/atkinson-hyperlegible-next/index.css";
-import "@fontsource-variable/atkinson-hyperlegible-mono/index.css";
+import "@fontsource-variable/besley/index.css";
+import "@fontsource-variable/public-sans/index.css";
 import "./styles.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

@@ -14,9 +14,11 @@ export function Log() {
   if (!log) return null;
   return (
     <main className="inbox">
-      <h2>Activity log</h2>
-      <p className={log.problem ? "problem" : "none"}>{log.problem ?? "The log is whole: no entry was changed or removed."}</p>
-      <table className="list log">
+      <div className="band"><div>
+        <h1>Activity log</h1>
+        <p role={log.problem ? "alert" : undefined}>{log.problem ?? "The chain is whole: no entry was changed or taken out of it."}</p>
+      </div></div>
+      <table className="book log">
         <thead><tr><th>When</th><th>Who</th><th>What</th><th>Invoice</th><th>Details</th></tr></thead>
         <tbody>
           {log.entries.map((entry) => (

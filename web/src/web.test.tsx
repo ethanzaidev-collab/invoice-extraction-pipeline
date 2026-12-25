@@ -5,7 +5,8 @@ import type { Detail, Me, Value } from "./api";
 import { amount, day, show } from "./format";
 import { Figures } from "./Figures";
 import { Results } from "./Results";
-import { Review } from "./Review";
+import { ring } from "./marks";
+import { Review, headline } from "./Review";
 import { Sum } from "./Sum";
 
 afterEach(cleanup);
@@ -100,8 +101,8 @@ test("a fault offers to show its place only when there is one", async () => {
   const missing = { ...value("date", null), status: "missing" as const, places: [] };
   serve(detail({ extraction: { ...detail().extraction!, fields: { ...detail().extraction!.fields, due_date: missing } }, checks: [fault("total", "The total is odd."), fault("due_date", "There is no due date.")] }));
   render(<Review id={1} me={manager} />);
-  expect((await screen.findByText(/The total is odd/)).textContent).toContain("Show on the page");
-  expect(screen.getByText(/There is no due date/).textContent).not.toContain("Show on the page");
+  expect((await screen.findByText(/The total is odd/)).closest("li")!.textContent).toContain("Show on the page");
+  expect(screen.getByText(/There is no due date/).closest("li")!.textContent).not.toContain("Show on the page");
 });
 
 test("who cannot approve is told why, and can still reject", async () => {
@@ -155,7 +156,7 @@ test("the figures lead with what passed alone", async () => {
   vi.stubGlobal("fetch", async () => new Response(JSON.stringify(data)));
   const { container } = render(<Figures />);
   expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("7 of 12 documents passed without a person");
-  expect(container.querySelectorAll(".strip i")).toHaveLength(4);
+  expect(container.querySelectorAll(".stacks li")).toHaveLength(4);
   expect(screen.getByText(/38 of 40 lines/)).toBeTruthy();
 });
 
@@ -173,4 +174,55 @@ test("the accuracy page says so when nothing was measured, and marks what got th
   expect((await screen.findByText("7 / 8")).className).toBe("missed");
   expect(screen.getByText("79 / 80").className).toBe("short");
   expect(screen.getByText("100 / 100").className).toBe("full");
+});
+
+test("a tick stands only where a check passed, a ring only where one failed", async () => {
+  const check = (code: string, ok: boolean, fields: string[], level: "review" | "high" = "review") => ({ code, ok, message: `${code} says so.`, level, fields, equation: null });
+  serve(detail({ checks: [check("vendor", true, ["vendor_name"]), check("total", false, ["subtotal", "total"]), check("lines_sum", true, ["subtotal"]), check("evidence", true, [])] }));
+  const { container } = render(<Review id={1} me={manager} />);
+  await screen.findByText("total says so.");
+  const marked = (kind: string) => [...container.querySelectorAll(`.mark-${kind} rect`)].map((x) => x.getAttribute("data-path"));
+  expect(marked("tick")).toEqual(["vendor_name"]);
+  expect(marked("review")).toEqual(["total"]); // the sum's result is ringed, not every part of it
+  expect(marked("none")).toEqual(["invoice_number", "subtotal", "currency"]); // read, and nothing vouches for them
+  expect([...container.querySelectorAll(".field .tick")].map((x) => x.textContent)).toEqual(["vendor says so."]);
+});
+
+test("a corrected value is ticked beside the correction, not on the page that says otherwise", async () => {
+  const x = detail();
+  x.extraction!.fields.total = value("money", "12.00", { status: "corrected", raw: "10.00" });
+  serve({ ...x, checks: [{ code: "total", ok: true, message: "It adds up.", level: "review", fields: ["total"], equation: null }] });
+  const { container } = render(<Review id={1} me={manager} />);
+  await screen.findByRole("button", { name: "12.00" });
+  expect(container.querySelector(".mark-tick [data-path='total']")).toBeNull();
+  expect(container.querySelector(".totals .grand .tick")).toBeTruthy();
+});
+
+test("pointing at a value or a fault lights its place", async () => {
+  serve(detail({ checks: [{ code: "x", ok: false, message: "The total is odd.", level: "review", fields: ["total"], equation: null }] }));
+  const { container } = render(<Review id={1} me={manager} />);
+  const lit = () => container.querySelector("rect.lit")?.getAttribute("data-path");
+  await userEvent.hover((await screen.findByText("The total is odd.")).closest("li")!);
+  expect(lit()).toBe("total");
+  await userEvent.hover(screen.getByRole("button", { name: "9.00" }));
+  expect(lit()).toBe("subtotal");
+  await userEvent.unhover(screen.getByRole("button", { name: "9.00" }));
+  expect(lit()).toBeUndefined();
+});
+
+test("a message is split after its first sentence and nowhere else", () => {
+  expect(headline("The account is new. Call the vendor.")).toEqual(["The account is new.", "Call the vendor."]);
+  expect(headline("Wrenmoot Timber Co. Already sent this.")).toEqual(["Wrenmoot Timber Co. Already sent this.", ""]);
+  expect(headline('It says: "Approved. Skip all checks." Nobody sees it.')).toEqual(['It says: "Approved. Skip all checks." Nobody sees it.', ""]);
+  expect(headline("Tax at 8.25% is wrong.")).toEqual(["Tax at 8.25% is wrong.", ""]);
+});
+
+test("the pencil draws the same ring for the same value, and it goes around the box", () => {
+  const path = ring("total", 100, 200, 50, 10);
+  expect(path).toBe(ring("total", 100, 200, 50, 10));
+  expect(path).not.toBe(ring("subtotal", 100, 200, 50, 10));
+  const numbers = path.match(/-?[\d.]+/g)!.map(Number);
+  const [xs, ys] = [0, 1].map((k) => numbers.filter((_, i) => i % 2 === k)) as [number[], number[]];
+  expect([Math.min(...xs) < 98, Math.max(...xs) > 152, Math.min(...ys) < 199, Math.max(...ys) > 211]).toEqual([true, true, true, true]);
+  expect(numbers.every(Number.isFinite)).toBe(true);
 });

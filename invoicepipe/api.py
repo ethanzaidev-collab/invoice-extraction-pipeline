@@ -146,7 +146,7 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
     @app.get("/api/demo")
     def demo() -> dict[str, Any]:
         users = [{"email": e, "name": n, "role": r} for e, n, r in DEMO_USERS]
-        return {"extractor": service.extractor.name, "offline": service.extractor.offline, "masks": sorted(settings.masks), "ledger": settings.ledger, "users": users}
+        return {"extractor": service.extractor.name, "offline": service.extractor.offline, "masks": sorted(settings.masks), "ledger": settings.ledger, "buyer": settings.buyer_name, "users": users}
 
     @app.post("/api/session")
     def sign_in(body: SignIn, response: Response) -> dict[str, Any]:

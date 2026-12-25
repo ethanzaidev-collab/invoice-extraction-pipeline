@@ -3,6 +3,7 @@ import { type Demo, type DemoUser, type Me, get, send } from "./api";
 import { Figures } from "./Figures";
 import { Inbox } from "./Inbox";
 import { Log } from "./Log";
+import { Tick } from "./marks";
 import { Results } from "./Results";
 import { Review } from "./Review";
 
@@ -15,7 +16,7 @@ export function App() {
 
   useEffect(() => {
     get<Me | null>("/api/session").then(setMe, () => setMe(null));
-    get<Demo>("/api/demo").then(setDemo, () => setDemo({ extractor: "", offline: false, masks: [], ledger: "demo", users: [] }));
+    get<Demo>("/api/demo").then(setDemo, () => setDemo({ extractor: "", offline: false, masks: [], ledger: "demo", buyer: "", users: [] }));
     const changed = () => setRoute(readRoute());
     window.addEventListener("hashchange", changed);
     return () => window.removeEventListener("hashchange", changed);
@@ -32,13 +33,16 @@ export function App() {
 
   const opened = /^invoice\/(\d+)$/.exec(route);
   return (
-    <div className="app">
+    <div className={opened ? "app fixed" : "app"}>
       <header className="bar">
-        <a className="home" href="#/">Invoices</a>
-        {me.can.includes("audit") && <a href="#/log" aria-current={route === "log" ? "page" : undefined}>Activity log</a>}
+        <a className="home" href="#/"><Tick />{demo.buyer || "Invoices"}</a>
+        <nav>
+        <a href="#/" aria-current={route === "" ? "page" : undefined}>Invoices</a>
         <a href="#/figures" aria-current={route === "figures" ? "page" : undefined}>Figures</a>
         <a href="#/accuracy" aria-current={route === "accuracy" ? "page" : undefined}>Accuracy</a>
-        <span className="mode">{demo.offline ? "Offline mode: values are found by fixed rules for the sample layouts, not by a language model" : `Values are found by ${demo.extractor} and checked in code`}</span>
+        {me.can.includes("audit") && <a href="#/log" aria-current={route === "log" ? "page" : undefined}>Activity log</a>}
+        </nav>
+        <span className="mode" title={demo.offline ? "Offline mode: values are found by fixed rules for the sample layouts" : undefined}>{demo.offline ? "Read by fixed rules, no language model" : `Read by ${demo.extractor}, checked in code`}</span>
         <span className="who">{me.name}, {me.role}</span>
         <button className="plain" onClick={signOut}>Switch user</button>
       </header>
@@ -62,12 +66,13 @@ function SignIn({ users, onDone }: { users: DemoUser[]; onDone: (me: Me) => void
     send<Me>("POST", "/api/session", { email: address, password: word }).then(onDone, (error: Error) => setProblem(error.message));
   return (
     <main className="signin">
+      <div>
       <h1>Who is at the desk?</h1>
-      <p>This is a demo on synthetic invoices. Each person may do something different.</p>
+      <p>A demo on invented invoices. Each person may do something different.</p>
       <ul>
         {users.map((user) => (
           <li key={user.email}>
-            <button onClick={() => enter(user.email, "demo")}><strong>{user.name}</strong> {DOES[user.role]}</button>
+            <button onClick={() => enter(user.email, "demo")}><strong>{user.name}</strong><span>{user.role[0]!.toUpperCase() + user.role.slice(1)}, {DOES[user.role]}</span></button>
           </li>
         ))}
       </ul>
@@ -80,6 +85,7 @@ function SignIn({ users, onDone }: { users: DemoUser[]; onDone: (me: Me) => void
         </form>
       </details>
       {problem && <p className="problem" role="alert">{problem}</p>}
+      </div>
     </main>
   );
 }
