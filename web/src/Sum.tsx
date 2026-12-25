@@ -11,7 +11,7 @@ export function Sum({ equation }: { equation: Equation }) {
     return (
       <p className="product">
         {parts.map(([sign, value], i) => <span key={i}>{sign && <i>{sign}</i>}{amount(value)}</span>)}<i>=</i><span>{amount(result)}</span>
-        {!right && <span className="off">but {amount(printed)} is printed</span>}
+        {!right && <span className="off">but {amount(printed)} is stated</span>}
       </p>
     );
   }
@@ -23,7 +23,7 @@ export function Sum({ equation }: { equation: Equation }) {
           part ? <tr key={i}><td>{part[0]}</td><td>{amount(part[1])}</td><td /></tr> : <tr key={i}><td /><td className="more">{parts.length - 7} more</td><td /></tr>,
         )}
         <tr className="line"><td /><td>{amount(result)}</td><td>is what it adds up to</td></tr>
-        {!right && <tr className="off"><td /><td>{amount(printed)}</td><td>is printed, {amount(difference.replace("-", ""))} {difference.startsWith("-") ? "less" : "more"}</td></tr>}
+        {!right && <tr className="off"><td /><td>{amount(printed)}</td><td>is stated, {amount(difference.replace("-", ""))} {difference.startsWith("-") ? "less" : "more"}</td></tr>}
       </tbody>
     </table>
   );
