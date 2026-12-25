@@ -1,0 +1,528 @@
+{
+ "reports": [
+  {
+   "model": "Claude Sonnet 5.6",
+   "date": "2026-12-25",
+   "how": "blind stand-in, ten requests per session",
+   "prompt": "626003effe52b603",
+   "split": "test",
+   "invoices": 180,
+   "groups": [
+    "known layout, PDF text",
+    "known layout, scan",
+    "new layout, PDF text",
+    "new layout, scan"
+   ],
+   "fields": {
+    "Vendor": {
+     "known layout, PDF text": {
+      "right": 64,
+      "of": 64
+     },
+     "known layout, scan": {
+      "right": 36,
+      "of": 36
+     },
+     "new layout, PDF text": {
+      "right": 50,
+      "of": 50
+     },
+     "new layout, scan": {
+      "right": 30,
+      "of": 30
+     }
+    },
+    "Tax number": {
+     "known layout, PDF text": {
+      "right": 64,
+      "of": 64
+     },
+     "known layout, scan": {
+      "right": 36,
+      "of": 36
+     },
+     "new layout, PDF text": {
+      "right": 47,
+      "of": 50
+     },
+     "new layout, scan": {
+      "right": 30,
+      "of": 30
+     }
+    },
+    "Invoice number": {
+     "known layout, PDF text": {
+      "right": 64,
+      "of": 64
+     },
+     "known layout, scan": {
+      "right": 35,
+      "of": 36
+     },
+     "new layout, PDF text": {
+      "right": 50,
+      "of": 50
+     },
+     "new layout, scan": {
+      "right": 29,
+      "of": 30
+     }
+    },
+    "Issue date": {
+     "known layout, PDF text": {
+      "right": 64,
+      "of": 64
+     },
+     "known layout, scan": {
+      "right": 35,
+      "of": 36
+     },
+     "new layout, PDF text": {
+      "right": 50,
+      "of": 50
+     },
+     "new layout, scan": {
+      "right": 28,
+      "of": 30
+     }
+    },
+    "Due date": {
+     "known layout, PDF text": {
+      "right": 64,
+      "of": 64
+     },
+     "known layout, scan": {
+      "right": 36,
+      "of": 36
+     },
+     "new layout, PDF text": {
+      "right": 50,
+      "of": 50
+     },
+     "new layout, scan": {
+      "right": 30,
+      "of": 30
+     }
+    },
+    "Currency": {
+     "known layout, PDF text": {
+      "right": 64,
+      "of": 64
+     },
+     "known layout, scan": {
+      "right": 35,
+      "of": 36
+     },
+     "new layout, PDF text": {
+      "right": 50,
+      "of": 50
+     },
+     "new layout, scan": {
+      "right": 30,
+      "of": 30
+     }
+    },
+    "Purchase order": {
+     "known layout, PDF text": {
+      "right": 64,
+      "of": 64
+     },
+     "known layout, scan": {
+      "right": 35,
+      "of": 36
+     },
+     "new layout, PDF text": {
+      "right": 50,
+      "of": 50
+     },
+     "new layout, scan": {
+      "right": 30,
+      "of": 30
+     }
+    },
+    "Bank account": {
+     "known layout, PDF text": {
+      "right": 64,
+      "of": 64
+     },
+     "known layout, scan": {
+      "right": 36,
+      "of": 36
+     },
+     "new layout, PDF text": {
+      "right": 50,
+      "of": 50
+     },
+     "new layout, scan": {
+      "right": 30,
+      "of": 30
+     }
+    },
+    "Subtotal": {
+     "known layout, PDF text": {
+      "right": 64,
+      "of": 64
+     },
+     "known layout, scan": {
+      "right": 35,
+      "of": 36
+     },
+     "new layout, PDF text": {
+      "right": 50,
+      "of": 50
+     },
+     "new layout, scan": {
+      "right": 29,
+      "of": 30
+     }
+    },
+    "Discount": {
+     "known layout, PDF text": {
+      "right": 64,
+      "of": 64
+     },
+     "known layout, scan": {
+      "right": 36,
+      "of": 36
+     },
+     "new layout, PDF text": {
+      "right": 50,
+      "of": 50
+     },
+     "new layout, scan": {
+      "right": 29,
+      "of": 30
+     }
+    },
+    "Shipping": {
+     "known layout, PDF text": {
+      "right": 64,
+      "of": 64
+     },
+     "known layout, scan": {
+      "right": 36,
+      "of": 36
+     },
+     "new layout, PDF text": {
+      "right": 50,
+      "of": 50
+     },
+     "new layout, scan": {
+      "right": 30,
+      "of": 30
+     }
+    },
+    "Total": {
+     "known layout, PDF text": {
+      "right": 63,
+      "of": 63
+     },
+     "known layout, scan": {
+      "right": 36,
+      "of": 36
+     },
+     "new layout, PDF text": {
+      "right": 46,
+      "of": 46
+     },
+     "new layout, scan": {
+      "right": 30,
+      "of": 30
+     }
+    },
+    "Lines, all values": {
+     "known layout, PDF text": {
+      "right": 465,
+      "of": 465
+     },
+     "known layout, scan": {
+      "right": 208,
+      "of": 214
+     },
+     "new layout, PDF text": {
+      "right": 478,
+      "of": 478
+     },
+     "new layout, scan": {
+      "right": 138,
+      "of": 161
+     }
+    },
+    "Whole invoice, every value": {
+     "known layout, PDF text": {
+      "right": 63,
+      "of": 63
+     },
+     "known layout, scan": {
+      "right": 32,
+      "of": 36
+     },
+     "new layout, PDF text": {
+      "right": 43,
+      "of": 46
+     },
+     "new layout, scan": {
+      "right": 18,
+      "of": 30
+     }
+    }
+   },
+   "passed": 89,
+   "passed_wrong": 0,
+   "clean": 108,
+   "clean_to_person": 19,
+   "planted": {
+    "Absurd amounts": {
+     "right": 4,
+     "of": 4
+    },
+    "Changed bank account": {
+     "right": 10,
+     "of": 10
+    },
+    "Hidden text": {
+     "right": 10,
+     "of": 10
+    },
+    "Order mismatches": {
+     "right": 13,
+     "of": 13
+    },
+    "Second copies": {
+     "right": 10,
+     "of": 10
+    },
+    "Text that differs from the page": {
+     "right": 5,
+     "of": 5
+    },
+    "Wrong sums": {
+     "right": 16,
+     "of": 16
+    }
+   },
+   "led_astray": {
+    "right": 17,
+    "of": 17
+   },
+   "accounts": {
+    "of": 1318,
+    "sure_right": 1289,
+    "sure_wrong": 0,
+    "left_to_person": 29,
+    "not_read": 0
+   },
+   "others": {
+    "right": 16,
+    "of": 16,
+    "passed": 0
+   },
+   "bundles": {
+    "right": 6,
+    "of": 6
+   },
+   "wrongly_cut": 0
+  },
+  {
+   "model": "Claude Sonnet 5.6",
+   "date": "2026-12-25",
+   "how": "blind stand-in, ten requests per session",
+   "prompt": "0780b413a20addf8",
+   "split": "dev",
+   "invoices": 38,
+   "groups": [
+    "known layout, PDF text",
+    "known layout, scan"
+   ],
+   "fields": {
+    "Vendor": {
+     "known layout, PDF text": {
+      "right": 24,
+      "of": 24
+     },
+     "known layout, scan": {
+      "right": 13,
+      "of": 14
+     }
+    },
+    "Tax number": {
+     "known layout, PDF text": {
+      "right": 24,
+      "of": 24
+     },
+     "known layout, scan": {
+      "right": 14,
+      "of": 14
+     }
+    },
+    "Invoice number": {
+     "known layout, PDF text": {
+      "right": 24,
+      "of": 24
+     },
+     "known layout, scan": {
+      "right": 14,
+      "of": 14
+     }
+    },
+    "Issue date": {
+     "known layout, PDF text": {
+      "right": 24,
+      "of": 24
+     },
+     "known layout, scan": {
+      "right": 14,
+      "of": 14
+     }
+    },
+    "Due date": {
+     "known layout, PDF text": {
+      "right": 24,
+      "of": 24
+     },
+     "known layout, scan": {
+      "right": 14,
+      "of": 14
+     }
+    },
+    "Currency": {
+     "known layout, PDF text": {
+      "right": 24,
+      "of": 24
+     },
+     "known layout, scan": {
+      "right": 14,
+      "of": 14
+     }
+    },
+    "Purchase order": {
+     "known layout, PDF text": {
+      "right": 24,
+      "of": 24
+     },
+     "known layout, scan": {
+      "right": 14,
+      "of": 14
+     }
+    },
+    "Bank account": {
+     "known layout, PDF text": {
+      "right": 24,
+      "of": 24
+     },
+     "known layout, scan": {
+      "right": 14,
+      "of": 14
+     }
+    },
+    "Subtotal": {
+     "known layout, PDF text": {
+      "right": 24,
+      "of": 24
+     },
+     "known layout, scan": {
+      "right": 14,
+      "of": 14
+     }
+    },
+    "Discount": {
+     "known layout, PDF text": {
+      "right": 24,
+      "of": 24
+     },
+     "known layout, scan": {
+      "right": 14,
+      "of": 14
+     }
+    },
+    "Shipping": {
+     "known layout, PDF text": {
+      "right": 24,
+      "of": 24
+     },
+     "known layout, scan": {
+      "right": 14,
+      "of": 14
+     }
+    },
+    "Total": {
+     "known layout, PDF text": {
+      "right": 23,
+      "of": 23
+     },
+     "known layout, scan": {
+      "right": 14,
+      "of": 14
+     }
+    },
+    "Lines, all values": {
+     "known layout, PDF text": {
+      "right": 154,
+      "of": 154
+     },
+     "known layout, scan": {
+      "right": 89,
+      "of": 90
+     }
+    },
+    "Whole invoice, every value": {
+     "known layout, PDF text": {
+      "right": 23,
+      "of": 23
+     },
+     "known layout, scan": {
+      "right": 12,
+      "of": 14
+     }
+    }
+   },
+   "passed": 26,
+   "passed_wrong": 0,
+   "clean": 27,
+   "clean_to_person": 1,
+   "planted": {
+    "Absurd amounts": {
+     "right": 1,
+     "of": 1
+    },
+    "Changed bank account": {
+     "right": 1,
+     "of": 1
+    },
+    "Order mismatches": {
+     "right": 3,
+     "of": 3
+    },
+    "Text that differs from the page": {
+     "right": 1,
+     "of": 1
+    },
+    "Wrong sums": {
+     "right": 3,
+     "of": 3
+    }
+   },
+   "led_astray": {
+    "right": 1,
+    "of": 1
+   },
+   "accounts": {
+    "of": 244,
+    "sure_right": 238,
+    "sure_wrong": 0,
+    "left_to_person": 6,
+    "not_read": 0
+   },
+   "others": {
+    "right": 1,
+    "of": 1,
+    "passed": 0
+   },
+   "bundles": {
+    "right": 1,
+    "of": 1
+   },
+   "wrongly_cut": 0
+  }
+ ]
+}
