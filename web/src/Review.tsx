@@ -1,20 +1,15 @@
+import { ArrowLeft, ChevronDown, ChevronUp, CircleCheck, Info, Pencil, Trash2 } from "lucide-react";
 import { type FormEvent, createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { type Check, type Coding, type Detail, type Matched, type Me, type Value, get, send } from "./api";
+import { type Check, type Coding, type Detail, type Matched, type Me, type Summary, type Value, get, send } from "./api";
 import { amount, plural, show, time } from "./format";
-import { Ringed, Tick } from "./marks";
 import { type Spot, Pages } from "./Pages";
+import { Money, Pill, Sign, initials, waiting as inLine } from "./parts";
 import { Sum } from "./Sum";
-import { Thread } from "./Thread";
 import { Whole } from "./Whole";
 
-const HEADER = ["vendor_name", "invoice_number", "issue_date", "due_date", "po_number", "bank_account", "vendor_tax_id", "currency"];
+const HEADER = ["vendor_name", "invoice_number", "issue_date", "due_date", "po_number", "vendor_tax_id", "currency", "bank_account"];
 const OPTIONAL = new Set(["vendor_tax_id", "due_date", "po_number", "bank_account", "discount", "shipping"]);
 const OPEN = ["needs_review", "high_risk", "duplicate"];
-const STANDS: Record<string, string> = {
-  received: "Waiting to be read.", reading: "Being read.", ready: "Passed every check. No person was needed.", needs_review: "A person has to look at this.",
-  high_risk: "Decide this one on its own, not in passing.", duplicate: "Already received. It will not be booked again.", failed: "This file could not be read.",
-  split: "This file held several invoices. Each of them went its own way.",
-};
 const KINDS: Record<string, string> = {
   invoice: "Invoice", credit_note: "Credit note", statement: "Statement of account", reminder: "Payment reminder", quote: "Quote or pro forma",
   order_confirmation: "Order confirmation", delivery_note: "Delivery note", other: "Something else",
@@ -22,166 +17,46 @@ const KINDS: Record<string, string> = {
 const BOOKABLE = ["invoice", "credit_note"];
 
 type Choose = (path: string) => void;
+/** Which value somebody points at, and which values a passed check vouches for. */
+const Desk = createContext<{ look: (path: string | null) => void; lit: string | null; proof: Map<string, string> }>({ look: () => undefined, lit: null, proof: new Map() });
 
-/** What somebody is looking at: a place on the page, and the words beside it that the thread leads to. */
-interface Look { path: string; anchor: string }
-const Desk = createContext<{ look: (at: Look | null) => void; proof: Map<string, string> }>({ look: () => undefined, proof: new Map() });
-
-/** The one figure a failed sum speaks about. Ringing all its parts would hide it. */
+/** The one figure a failed sum speaks about. Marking all its parts would hide it. */
 const RESULT: Record<string, (path: string) => boolean> = {
   total: (path) => path === "total", lines_sum: (path) => path === "subtotal", tax_sum: (path) => path === "tax_total",
   tax_math: (path) => path.endsWith(".amount"), line_math: (path) => path.endsWith(".amount"), lines: () => false,
 };
+const blamed = (check: Check) => (["hidden_text", "text_differs"].includes(check.code) ? [...check.fields, "hidden.0"] : check.fields).filter(RESULT[check.code] ?? (() => true));
 
-export function Review({ id, me }: { id: number; me: Me }) {
-  const [invoice, setInvoice] = useState<Detail | null>(null);
-  const [problem, setProblem] = useState("");
-  const [pinned, setPinned] = useState<Look | null>(null);
-  const [hover, setHover] = useState<Look | null>(null);
-  const chosen = pinned?.path ?? null;
-  const setChosen = useCallback((path: string) => setPinned({ path, anchor: path }), []);
+/** What stands beside a marked place on the page. */
+function flag(check: Check, titles: Record<string, string>): string | undefined {
+  if (check.equation && Number(check.equation.difference) !== 0) return `Adds up to ${amount(check.equation.result)}`;
+  if (check.code === "bank_account") return "Not the account on file";
+  if (check.code === "text_differs") return `The file says ${check.compare?.[0]?.[1] ?? "something else"}`;
+  if (check.code === "einvoice_differs" && check.compare?.length) return `The data says ${check.compare[0]![1]}`;
+  if (["evidence", "account_missing", "account_unsure", "large_amount"].includes(check.code)) return undefined;
+  return titles[check.code];
+}
 
-  const load = useCallback(() => get<Detail>(`/api/invoices/${id}`).then(setInvoice, (error: Error) => setProblem(error.message)), [id]);
-  useEffect(() => { void load(); }, [load]);
-  const waiting = invoice?.status === "received" || invoice?.status === "reading";
-  useEffect(() => {
-    if (!waiting) return;
-    const timer = setInterval(load, 900);
-    return () => clearInterval(timer);
-  }, [waiting, load]);
+const LETTER = 0.0115; // the width of a letter of a flag, as a share of the page
 
-  const run = (action: Promise<unknown>) => action.then(() => setProblem(""), (error: Error) => setProblem(error.message)).then(load);
-
-  /** Which values a passed check vouches for, and what it says. */
-  const proof = useMemo(() => {
-    const out = new Map<string, string>();
-    for (const check of invoice?.checks ?? []) if (check.ok) for (const path of check.fields) if (!path.endsWith(".account")) out.set(path, [out.get(path), check.message].filter(Boolean).join(" "));
-    for (const check of invoice?.checks ?? []) if (!check.ok) for (const path of check.fields) out.delete(path);
-    return out;
-  }, [invoice]);
-
-  const spots = useMemo<Spot[]>(() => {
-    if (!invoice?.extraction) return [];
-    const blamed = new Map<string, "review" | "high">();
-    for (const check of invoice.checks) {
-      if (check.ok) continue;
-      for (const path of check.fields.filter(RESULT[check.code] ?? (() => true))) if (blamed.get(path) !== "high") blamed.set(path, check.level === "high" ? "high" : "review");
-    }
-    const { fields, lines, taxes } = invoice.extraction;
-    const row = (table: string, rows: Record<string, Value>[]) => rows.flatMap((cells, i) => Object.entries(cells).map(([k, x]): [string, Value] => [`${table}.${i}.${k}`, x]));
-    const all: [string, Value][] = [...Object.entries(fields), ...row("lines", lines), ...row("taxes", taxes)];
-    // "1.794,30 €": where the sign stands apart behind the amount, the tick keeps clear of it.
-    const sign = (path: string, x: Value) => x.kind === "money" && !path.startsWith("lines.") && fields.currency?.value === "EUR" && !x.raw.includes("€");
-    // The tax total and a single tax are often the same words. One mark is enough.
-    const said = new Set<string>();
-    const mark = (path: string, x: Value): Spot["mark"] => {
-      if (blamed.has(path)) return blamed.get(path)!;
-      const words = JSON.stringify(x.places);
-      if (x.status === "corrected") return "none"; // what was proven is the correction, not what the page says
-      if (!proof.has(path) || /\.(quantity|unit_price|rate|tax_rate|base|description)$/.test(path) || said.has(words)) return "none";
-      said.add(words);
-      return "tick";
-    };
-    return [
-      ...all.flatMap(([path, x]) => { const m = mark(path, x); return x.places.map((place, i) => ({ path, label: invoice.labels[path] ?? path, place, mark: m, last: i === x.places.length - 1, clear: sign(path, x) ? 1 : 0 })); }),
-      ...invoice.hidden.map((item, i): Spot => ({ path: `hidden.${i}`, label: item.text, place: item, mark: "high", last: true })),
-    ];
-  }, [invoice, proof]);
-  const desk = useMemo(() => ({ look: setHover, proof }), [proof]);
-
-  if (!invoice) return <main className="inbox"><p className="problem" role="alert">{problem}</p></main>;
-  const weight = { duplicate: 0, high: 1, review: 2 };
-  const failed = invoice.checks.filter((check) => !check.ok).sort((a, b) => weight[a.level] - weight[b.level]);
-  const passed = invoice.checks.filter((check) => check.ok);
-  const open = OPEN.includes(invoice.status);
-  const editable = open && me.can.includes("edit");
-  const change = (path: string, value: string) => run(send("PATCH", `/api/invoices/${id}`, { path, value, version: invoice.version }));
-  const rows = (table: "lines" | "taxes", index: number | null) => run(send("POST", `/api/invoices/${id}/rows`, { table, index, version: invoice.version }));
-  const { extraction } = invoice;
-  const bookable = !extraction || BOOKABLE.includes(extraction.doc_type);
-
-  const look = hover ?? pinned;
-  const total = extraction?.fields.total?.value;
-  return (
-    <Desk.Provider value={desk}>
-    <main className="review">
-      <Pages invoice={invoice} spots={spots} chosen={chosen} lit={hover?.path ?? null} onChoose={setChosen} onHover={(path) => setHover(path ? { path, anchor: path } : null)} />
-      <div className="side">
-        <div className="scroll">
-        <header>
-          <a className="back" href="#/">All invoices</a>
-          <div className="title">
-            <h1>{extraction?.fields.vendor_name?.value ?? invoice.filename}</h1>
-            {bookable && total && <p className="sumtotal">{amount(total)} <span>{extraction?.fields.currency?.value}</span></p>}
-          </div>
-          <p className={`stands ${invoice.status}`}>
-            {invoice.status === "high_risk" && <Ringed>High risk</Ringed>}
-            {invoice.status === "ready" && <Tick />}
-            {invoice.status === "approved" && <><Tick />{`Approved by ${invoice.decided_by}, ${time(invoice.decided_at)}. ${invoice.decision_note ? `“${invoice.decision_note}”` : ""}`}</>}
-            {invoice.status === "rejected" && `Rejected by ${invoice.decided_by}, ${time(invoice.decided_at)}. “${invoice.decision_note}”`}
-            {STANDS[invoice.status]} {invoice.status === "failed" && invoice.reason}
-          </p>
-          {invoice.parent && <p className="none">This is {invoice.part} of the file received as <a href={`#/invoice/${invoice.parent.id}`}>{invoice.parent.ref}</a>.</p>}
-          {!invoice.parent && invoice.part && <p className="none">This was {invoice.part} of a file that has been deleted.</p>}
-        </header>
-        {problem && <p className="problem" role="alert">{problem}</p>}
-        {failed.length > 0 && (
-          <section aria-label="Checks that failed">
-            <ul className="faults">{failed.map((check, i) => <Fault key={i} index={i} check={check} spots={spots} onPin={setPinned} />)}</ul>
-          </section>
-        )}
-        {invoice.parts.length > 0 && (
-          <ul className="parts">{invoice.parts.map((part) => <li key={part.id}><a href={`#/invoice/${part.id}`}>{part.vendor ?? "Not read yet"}</a> {part.part}{part.number && `, ${part.number}`}</li>)}</ul>
-        )}
-        {extraction && invoice.status !== "split" && (
-          <>
-            <section>
-              <dl className="fields">
-                {HEADER.map((name) => {
-                  const x = extraction.fields[name];
-                  return x && (bookable || x.value !== null) && <Row key={name} path={name} label={invoice.labels[name] ?? name} x={x} chosen={chosen === name} editable={editable} onChoose={setChosen} onChange={change} />;
-                })}
-                <div className="field">
-                  <dt>Read as</dt>
-                  <dd>{editable ? (
-                    <select className="pick" aria-label="Type of document" value={extraction.doc_type} onChange={(e) => change("doc_type", e.target.value)}>
-                      {Object.entries(KINDS).map(([kind, name]) => <option key={kind} value={kind}>{name}</option>)}
-                    </select>
-                  ) : <span className="cell text">{KINDS[extraction.doc_type] ?? extraction.doc_type}</span>}</dd>
-                </div>
-              </dl>
-            </section>
-            {invoice.matching && <Order number={invoice.po_number} rows={invoice.matching} />}
-            {bookable && <Lines invoice={invoice} chosen={chosen} editable={editable} onChoose={setChosen} onChange={change} onRows={rows} />}
-            {bookable && <Totals invoice={invoice} chosen={chosen} editable={editable} onChoose={setChosen} onChange={change} onRows={rows} />}
-          </>
-        )}
-        {invoice.status === "failed" && me.can.includes("upload") && <p><button className="act" onClick={() => run(send("POST", `/api/invoices/${id}/retry`))}>Try again</button></p>}
-        {open && !me.can.includes("approve") && <p className="none">A reviewer or manager decides about this invoice.</p>}
-        {passed.length > 0 && (
-          <details className="passed">
-            <summary>{plural(passed.length, "check")} passed</summary>
-            <ul>{passed.map((check, i) => <li key={i}><Tick /><div>{check.message}{check.equation && <Sum equation={check.equation} />}</div></li>)}</ul>
-          </details>
-        )}
-        {invoice.edits.length > 0 && (
-          <section>
-            <h2>Changes</h2>
-            <ul className="edits">{invoice.edits.map((edit, i) => <li key={i}>{edit.user}, {time(edit.at)}: {edit.field} from <b>{edit.old ?? "nothing"}</b> to <b>{edit.new ?? "nothing"}</b></li>)}</ul>
-          </section>
-        )}
-        <footer>
-          <p>{invoice.ref}, file {invoice.filename}, uploaded by {invoice.uploaded_by}, {time(invoice.created_at)}. Values found by {invoice.extractor ?? "nobody yet"}{invoice.usage?.input_tokens ? `, ${amount(String(invoice.usage.input_tokens))} tokens read and ${amount(String(invoice.usage.output_tokens ?? 0))} written` : ""}.
-            {invoice.exports.map((item) => ` ${item.target === "ledger" ? `In the ledger as ${item.remote_id}` : `In a ${item.target.toUpperCase()} file`}, ${time(item.at)}.`)}</p>
-          {me.can.includes("delete") && !invoice.exports.some((item) => item.target === "ledger") && !waiting && <Erase id={id} what={invoice.status === "split" ? "file" : "invoice"} onProblem={setProblem} />}
-        </footer>
-        </div>
-        {open && me.can.includes("approve") && invoice.status !== "duplicate" && <Decide key={invoice.version} invoice={invoice} failed={failed} run={run} />}
-      </div>
-      <Thread path={look?.path ?? null} anchor={look?.anchor ?? null} />
-    </main>
-    </Desk.Provider>
-  );
+/** A flag stands beside its value. Where it would cover another one, it moves to the margin, and flags in the margin keep their distance. */
+export function placed(spots: Spot[]): Spot[] {
+  let last = -1;
+  const holds = (a: Spot, b: Spot) => a.place.page === b.place.page && a.place.x0 <= b.place.x0 + 0.002 && a.place.y0 <= b.place.y0 + 0.002 && a.place.x1 >= b.place.x1 - 0.002 && a.place.y1 >= b.place.y1 - 0.002;
+  // Two values can come from the same print, a subtotal and the base of a tax for one. The place is marked once.
+  spots = spots.map((spot, i) => (spot.tone === "read" && spots.some((other, j) => i !== j && holds(other, spot) && (j < i || !holds(spot, other))) ? { ...spot, twice: true } : spot));
+  // Two faults at one place: the worse one speaks, the other is told beside the page.
+  const meet = (a: Spot, b: Spot) => a.place.page === b.place.page && a.place.x0 < b.place.x1 && b.place.x0 < a.place.x1 && a.place.y0 < b.place.y1 && b.place.y0 < a.place.y1;
+  spots = spots.map((spot) => (spot.flag && spot.tone === "amber" && spots.some((other) => other.flag && other.tone === "red" && meet(spot, other)) ? { ...spot, flag: undefined } : spot));
+  return [...spots].sort((a, b) => a.place.page - b.place.page || a.place.y0 - b.place.y0).map((spot) => {
+    if (!spot.flag) return spot;
+    const { x1, y0, y1, page } = spot.place;
+    const end = x1 + 0.05 + spot.flag.length * LETTER;
+    const covers = end > 0.97 || spots.some((other) => other.path !== spot.path && other.place.page === page && other.place.y0 < y1 + 0.008 && other.place.y1 > y0 - 0.008 && other.place.x0 > x1 && other.place.x0 < end);
+    if (!covers) return spot;
+    last = Math.max(page + (y0 + y1) / 2, last + 0.07);
+    return { ...spot, margin: last - page };
+  });
 }
 
 /** The first sentence says what is wrong, the rest what follows from it. A full stop after "Co." or inside a quotation ends nothing. */
@@ -193,29 +68,186 @@ export function headline(message: string): [string, string] {
   return [message, ""];
 }
 
+export function Review({ id, me, rows = [], onChanged }: { id: number; me: Me; rows?: Summary[]; onChanged?: () => unknown }) {
+  const [invoice, setInvoice] = useState<Detail | null>(null);
+  const [problem, setProblem] = useState("");
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [hover, setHover] = useState<string | null>(null);
 
-function Fault({ check, index, spots, onPin }: { check: Check; index: number; spots: Spot[]; onPin: (at: Look) => void }) {
-  const { look } = useContext(Desk);
-  const about = ["hidden_text", "text_differs"].includes(check.code) ? [...check.fields, "hidden.0"] : check.fields;
-  const first = about.filter(RESULT[check.code] ?? (() => true));
-  const target = [...first, ...about].find((path) => spots.some((spot) => spot.path === path)); // a missing value has no place to show
-  const [head, rest] = headline(check.message);
-  const at = target ? { path: target, anchor: `fault-${index}` } : null;
+  const load = useCallback(() => get<Detail>(`/api/invoices/${id}`).then(setInvoice, (error: Error) => setProblem(error.message)), [id]);
+  useEffect(() => { void load(); }, [load]);
+  const unread = invoice?.status === "received" || invoice?.status === "reading";
+  useEffect(() => {
+    if (!unread) return;
+    const timer = setInterval(load, 900);
+    return () => clearInterval(timer);
+  }, [unread, load]);
+
+  const run = (action: Promise<unknown>) => action.then(() => setProblem(""), (error: Error) => setProblem(error.message)).then(load).then(() => onChanged?.());
+
+  const proof = useMemo(() => {
+    const out = new Map<string, string>();
+    for (const check of invoice?.checks ?? []) if (check.ok) for (const path of check.fields) if (!path.endsWith(".account")) out.set(path, [out.get(path), check.message].filter(Boolean).join(" "));
+    for (const check of invoice?.checks ?? []) if (!check.ok) for (const path of check.fields) out.delete(path);
+    return out;
+  }, [invoice]);
+
+  const spots = useMemo<Spot[]>(() => {
+    if (!invoice?.extraction) return [];
+    const tones = new Map<string, "amber" | "red">();
+    const flags = new Map<string, string>();
+    for (const check of [...invoice.checks].sort((a, b) => Number(b.level === "high") - Number(a.level === "high"))) {
+      if (check.ok) continue;
+      const paths = [...(check.places?.length ? ["against.0"] : []), ...blamed(check)];
+      for (const path of paths) if (tones.get(path) !== "red") tones.set(path, check.level === "review" ? "amber" : "red");
+      const [first, says] = [paths[0], flag(check, invoice.titles)];
+      if (first && says && !flags.has(first)) flags.set(first, says);
+    }
+    const { fields, lines, taxes } = invoice.extraction;
+    const table = (name: string, cells: Record<string, Value>[]) => cells.flatMap((row, i) => Object.entries(row).map(([k, x]): [string, Value] => [`${name}.${i}.${k}`, x]));
+    const all: [string, Value][] = [...Object.entries(fields), ...table("lines", lines), ...table("taxes", taxes)];
+    return placed([
+      ...all.flatMap(([path, x]) => x.places.map((place, i): Spot => ({ path, label: invoice.labels[path] ?? path, place, tone: tones.get(path) ?? "read", flag: i === x.places.length - 1 ? (flags.get(path) ?? (x.status === "corrected" ? `Corrected to ${show(x.kind, x.value)}` : undefined)) : undefined }))),
+      ...invoice.hidden.map((item, i): Spot => ({ path: `hidden.${i}`, label: item.text, place: item, tone: "red", flag: item.kind === "hidden" ? "Text nobody can see" : flags.get("hidden.0") })),
+      ...invoice.checks.flatMap((check) => check.places ?? []).map((place, i): Spot => ({ path: "against.0", label: "The page says something else", place, tone: "red", flag: i === 0 ? flags.get("against.0") : undefined })),
+    ]);
+  }, [invoice]);
+  const desk = useMemo(() => ({ look: setHover, lit: hover, proof }), [hover, proof]);
+
+  if (!invoice) return <main className="page">{problem && <p className="problem" role="alert">{problem}</p>}</main>;
+  const weight = { duplicate: 0, high: 1, review: 2 };
+  const failed = invoice.checks.filter((check) => !check.ok).sort((a, b) => weight[a.level] - weight[b.level]);
+  const good = invoice.checks.filter((check) => check.ok);
+  const open = OPEN.includes(invoice.status);
+  const editable = open && me.can.includes("edit");
+  const change = (path: string, value: string) => run(send("PATCH", `/api/invoices/${id}`, { path, value, version: invoice.version }));
+  const alter = (table: "lines" | "taxes", index: number | null) => run(send("POST", `/api/invoices/${id}/rows`, { table, index, version: invoice.version }));
+  const { extraction } = invoice;
+  const bookable = !extraction || BOOKABLE.includes(extraction.doc_type);
+  const vendor = extraction?.fields.vendor_name?.value;
+  const queue = inLine(rows);
+  const place = queue.findIndex((row) => row.id === id);
+  const [before, after] = [queue[place - 1], place < 0 ? queue[0] : queue[place + 1]];
+  const shared = { invoice, chosen, editable, onChoose: setChosen, onChange: change };
+
   return (
-    <li className={`fault-${check.level}`} data-anchor={`fault-${index}`} onMouseEnter={() => look(at)} onMouseLeave={() => look(null)}>
-      <p className="says"><Whole text={head} /></p>
-      {rest && <p><Whole text={rest} /></p>}
+    <Desk.Provider value={desk}>
+      <main className="review">
+        <header className="strip">
+          <a className="icon" href={{ ready: "#/passed", approved: "#/passed", duplicate: "#/aside", rejected: "#/aside", split: "#/aside" }[invoice.status as string] ?? "#/"} aria-label="Back to the list" title="Back to the list"><ArrowLeft size={18} strokeWidth={1.9} /></a>
+          <h1>{vendor ?? invoice.filename}</h1>
+          <Pill status={invoice.status} />
+          <span className="fill" />
+          {place >= 0 && queue.length > 1 && (
+            <nav className="pager" aria-label="Waiting invoices">
+              <span>{place + 1} of {queue.length}</span>
+              <a className={before ? "icon framed" : "icon framed off"} href={before ? `#/invoice/${before.id}` : undefined} aria-label="Previous" title="Previous"><ChevronUp size={17} strokeWidth={1.9} /></a>
+              <a className={after ? "icon framed" : "icon framed off"} href={after ? `#/invoice/${after.id}` : undefined} aria-label="Next" title="Next"><ChevronDown size={17} strokeWidth={1.9} /></a>
+            </nav>
+          )}
+          {["approved", "rejected"].includes(invoice.status) && place < 0 && after && <a className="button main" href={`#/invoice/${after.id}`}>Next one waiting</a>}
+          {invoice.status === "failed" && me.can.includes("upload") && <button className="main" onClick={() => run(send("POST", `/api/invoices/${id}/retry`))}>Try again</button>}
+          {open && me.can.includes("approve") && invoice.status !== "duplicate" && <Decide key={invoice.version} invoice={invoice} run={run} />}
+        </header>
+        <Pages invoice={invoice} spots={spots} chosen={chosen} lit={hover} onChoose={setChosen} onHover={setHover} />
+        <div className="panel">
+          <section className="head">
+            <span className="face square">{invoice.parts.length || initials(vendor ?? "") || "?"}</span>
+            <div><h2>{vendor ?? (invoice.parts.length ? "Invoices in one file" : "No vendor found")}</h2><p>{[extraction?.fields.invoice_number?.value, invoice.part].filter(Boolean).join(", ") || invoice.ref}</p></div>
+            {bookable && extraction?.fields.total?.value && <p className="big"><Money value={extraction.fields.total.value} currency={extraction.fields.currency?.value} /></p>}
+          </section>
+          {problem && <p className="problem" role="alert">{problem}</p>}
+          <Standing invoice={invoice} me={me} open={open} />
+          {failed.length > 0 && <ul className="alerts" aria-label="Checks that failed">{failed.map((check, i) => <Alert key={i} check={check} title={invoice.titles[check.code] ?? ""} spots={spots} editable={editable} onChoose={setChosen} />)}</ul>}
+          {invoice.parts.length > 0 && (
+            <ul className="parts">{invoice.parts.map((part) => <li key={part.id}><a href={`#/invoice/${part.id}`}><span><b>{part.vendor ?? "Not read yet"}</b><small>{part.part}{part.number && `, ${part.number}`}</small></span><Pill status={part.status} /></a></li>)}</ul>
+          )}
+          {extraction && invoice.status !== "split" && (
+            <>
+              <dl className="facts">
+                {HEADER.map((name) => {
+                  const x = extraction.fields[name];
+                  return x && (bookable || x.value !== null) && <Fact key={name} path={name} label={invoice.labels[name] ?? name} x={x} chosen={chosen === name} editable={editable} onChoose={setChosen} onChange={change} />;
+                })}
+                <div>
+                  <dt>Read as</dt>
+                  <dd>{editable ? (
+                    <select aria-label="Type of document" value={extraction.doc_type} onChange={(e) => change("doc_type", e.target.value)}>
+                      {Object.entries(KINDS).map(([kind, name]) => <option key={kind} value={kind}>{name}</option>)}
+                    </select>
+                  ) : <span className="cell text">{KINDS[extraction.doc_type] ?? extraction.doc_type}</span>}</dd>
+                </div>
+              </dl>
+              {invoice.matching && invoice.status !== "duplicate" && <Order number={invoice.po_number} rows={invoice.matching} />}
+              {bookable && <Lines {...shared} onRows={alter} />}
+              {bookable && <Totals {...shared} onRows={alter} />}
+            </>
+          )}
+          {good.length > 0 && (
+            <details className="good">
+              <summary><CircleCheck size={18} strokeWidth={2} aria-hidden="true" />{failed.length ? `${good.length} of ${good.length + failed.length} checks passed` : `All ${good.length} checks passed`}</summary>
+              <ul>{good.map((check, i) => <li key={i}>{check.message}{check.equation && <Sum equation={check.equation} />}</li>)}</ul>
+            </details>
+          )}
+          {invoice.edits.length > 0 && (
+            <section>
+              <h3>Changes</h3>
+              <ul className="edits">{invoice.edits.map((edit, i) => <li key={i}>{edit.field} from <b>{edit.old ?? "nothing"}</b> to <b>{edit.new ?? "nothing"}</b><small>{edit.user}, {time(edit.at)}</small></li>)}</ul>
+            </section>
+          )}
+          <footer>
+            <p>{invoice.ref}, file {invoice.filename}, uploaded by {invoice.uploaded_by}, {time(invoice.created_at)}.{invoice.extractor && ` Values from ${invoice.extractor}`}{invoice.usage?.input_tokens ? `, ${amount(String(invoice.usage.input_tokens))} tokens read and ${amount(String(invoice.usage.output_tokens ?? 0))} written` : ""}{invoice.extractor && "."}
+              {invoice.exports.map((item) => ` ${item.target === "ledger" ? `In the ledger as ${item.remote_id}` : `In a ${item.target.toUpperCase()} file`}, ${time(item.at)}.`)}</p>
+            {me.can.includes("delete") && !invoice.exports.some((item) => item.target === "ledger") && !unread && <Erase id={id} what={invoice.status === "split" ? "file" : "invoice"} onProblem={setProblem} onDone={onChanged} />}
+          </footer>
+        </div>
+      </main>
+    </Desk.Provider>
+  );
+}
+
+/** Where the invoice stands, when the checks alone do not say it. */
+function Standing({ invoice, me, open }: { invoice: Detail; me: Me; open: boolean }) {
+  const says: React.ReactNode[] = [];
+  const note = invoice.decision_note ? ` “${invoice.decision_note}”` : "";
+  if (invoice.status === "approved") says.push(`Approved by ${invoice.decided_by}, ${time(invoice.decided_at)}.${note}`);
+  if (invoice.status === "rejected") says.push(`Rejected by ${invoice.decided_by}, ${time(invoice.decided_at)}.${note}`);
+  if (invoice.status === "received" || invoice.status === "reading") says.push("This file is being read.");
+  if (invoice.status === "failed") says.push(`This file could not be read. ${invoice.reason ?? ""}`);
+  if (invoice.status === "split") says.push("This file held several invoices. Each of them went its own way.");
+  if (invoice.status === "duplicate") says.push("It will not be booked again.");
+  if (invoice.parent) says.push(<>This is {invoice.part} of the file received as <a href={`#/invoice/${invoice.parent.id}`}>{invoice.parent.ref}</a>.</>);
+  if (!invoice.parent && invoice.part) says.push(`This was ${invoice.part} of a file that has been deleted.`);
+  if (open && invoice.obstacle && invoice.status !== "duplicate") says.push(<b>{invoice.obstacle}</b>);
+  if (open && !me.can.includes("approve")) says.push("A reviewer or manager decides about this invoice.");
+  return says.length ? <div className="standing"><Info size={17} strokeWidth={1.9} aria-hidden="true" /><div>{says.map((text, i) => <p key={i}>{text}</p>)}</div></div> : null;
+}
+
+function Alert({ check, title, spots, editable, onChoose }: { check: Check; title: string; spots: Spot[]; editable: boolean; onChoose: Choose }) {
+  const { look } = useContext(Desk);
+  const target = [...(check.places?.length ? ["against.0"] : []), ...blamed(check), ...check.fields].find((path) => spots.some((spot) => spot.path === path)); // a missing value has no place to show
+  const line = check.fields.find((path) => path.endsWith(".account"))?.split(".")[1];
+  const [head, rest] = headline(check.message);
+  const plain = (text: string) => text.replace(/\W/g, "").toLowerCase();
+  const name = title || head.replace(/\.$/, "");
+  const text = check.compare?.length || plain(head) === plain(name) ? rest : check.message;
+  return (
+    <li className={`alert ${check.level === "review" ? "amber" : "red"}`} onMouseEnter={() => look(target ?? null)} onMouseLeave={() => look(null)}>
+      <h3><Sign code={check.code} tone={check.level === "review" ? "amber" : "red"} />{name}</h3>
+      {check.compare && check.compare.length > 0 && <dl className="compare">{check.compare.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>}
+      {text && <p><Whole text={text} /></p>}
       {check.equation && <Sum equation={check.equation} />}
-      {at && <button className="plain" onClick={() => onPin(at)}>Show on the page</button>}
+      {target && <button className="link" onClick={() => onChoose(target)}>Show on the page</button>}
+      {editable && line && <button className="link" onClick={() => document.querySelector<HTMLElement>(`[data-account="${line}"]`)?.focus()}>Choose an account</button>}
     </li>
   );
 }
 
 interface CellProps { path: string; x: Value; chosen: boolean; editable: boolean; onChoose: Choose; onChange: (path: string, value: string) => void }
 
-/** One value. Selecting it shows its place on the page; a second click opens it for correction. */
+/** One value. Pointing at it lights its place on the page, choosing it keeps the light on, and choosing it again opens it for correction. */
 function Cell({ path, x, chosen, editable, onChoose, onChange, label }: CellProps & { label: string }) {
-  const { look } = useContext(Desk);
+  const { look, lit } = useContext(Desk);
   const [text, setText] = useState<string | null>(null);
   const needed = !OPTIONAL.has(path);
   const save = (event: FormEvent) => { event.preventDefault(); if (text !== null) onChange(path, text); setText(null); };
@@ -223,31 +255,31 @@ function Cell({ path, x, chosen, editable, onChoose, onChange, label }: CellProp
     return (
       <form className="correct" onSubmit={save}>
         <input autoFocus aria-label={`${label}, corrected`} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Escape" && setText(null)} />
-        <button>Save</button>
+        <button className="main">Save</button>
       </form>
     );
   }
   return (
-    <button className={`cell ${x.kind} ${x.status}${chosen ? " chosen" : ""}`} data-anchor={path} aria-pressed={chosen} title={x.note || (x.raw ? `Printed as “${x.raw}”` : undefined)}
-      onMouseEnter={() => look(x.places.length ? { path, anchor: path } : null)} onMouseLeave={() => look(null)}
-      onClick={() => (chosen && editable ? setText(x.value ?? "") : onChoose(path))}>
+    <button className={`cell ${x.kind} ${x.status}${chosen ? " chosen" : lit === path ? " lit" : ""}`} aria-pressed={chosen} title={x.note || (x.raw ? `Printed as “${x.raw}”` : undefined)}
+      onMouseEnter={() => look(x.places.length ? path : null)} onMouseLeave={() => look(null)} onClick={() => (chosen && editable ? setText(x.value ?? "") : onChoose(path))}>
       {show(x.kind, x.value) || (needed ? "not found" : "none")}
-      {chosen && editable && <span className="hint">click to correct</span>}
+      {chosen && editable && <Pencil size={13} strokeWidth={2.2} aria-hidden="true" />}
     </button>
   );
 }
 
-/** A tick after a value that a check vouches for. Values without one were read, and no rule covers them. */
+/** Stands after a value that a check vouches for. A value without it was read, and no rule covers it. */
 function Proven({ path }: { path: string }) {
   const why = useContext(Desk).proof.get(path);
-  return why ? <Tick why={why} /> : null;
+  return why ? <span className="proven" title={why}><CircleCheck size={15} strokeWidth={2.1} aria-hidden="true" /></span> : null;
 }
 
-function Row(props: CellProps & { label: string }) {
+function Fact(props: CellProps & { label: string }) {
+  const { x, path, label, chosen, editable } = props;
   return (
-    <div className={`field ${props.path}`}>
-      <dt>{props.label}</dt>
-      <dd><Cell {...props} />{props.x.value !== null && <Proven path={props.path} />}{["unconfirmed", "doubtful", "corrected"].includes(props.x.status) && <span className="note">{props.x.note}</span>}</dd>
+    <div className={path}>
+      <dt>{label}{chosen && editable && <i>click again to correct</i>}</dt>
+      <dd><Cell {...props} />{x.value !== null && <Proven path={path} />}{["unconfirmed", "doubtful", "corrected"].includes(x.status) && <span className="note">{x.note}</span>}</dd>
     </div>
   );
 }
@@ -256,35 +288,34 @@ interface BlockProps { invoice: Detail; chosen: string | null; editable: boolean
 
 function Lines({ invoice, chosen, editable, onChoose, onChange, onRows }: BlockProps) {
   const lines = invoice.extraction!.lines;
-  const add = editable && <button className="plain" onClick={() => onRows("lines", null)}>Add a line</button>;
+  const add = editable && <button className="link" onClick={() => onRows("lines", null)}>Add a line</button>;
   if (!lines.length) return add ? <p>No line items were found. {add}</p> : null;
   const taxed = lines.some((line) => line.tax_rate?.value);
   const columns = ["description", "quantity", "unit_price", ...(taxed ? ["tax_rate"] : []), "amount"];
-  const names: Record<string, string> = { description: "Description", quantity: "Quantity", unit_price: "Price", tax_rate: "Tax", amount: "Amount" };
+  const names: Record<string, string> = { description: "Lines", quantity: "Qty", unit_price: "Price", tax_rate: "Tax", amount: "Amount" };
   return (
-    <div>
-    <table className="lines">
-      <thead><tr>{columns.map((c) => <th key={c} className={c === "description" ? undefined : "num"}>{names[c]}</th>)}<th className="mark" aria-label="Recalculated" />{editable && <th aria-label="Remove" />}</tr></thead>
-      <tbody>
-        {lines.map((line, i) => (
-          <tr key={i}>
-            {columns.map((c) => {
-              const path = `lines.${i}.${c}`;
-              return (
-                <td key={c} className={c === "description" ? undefined : "num"}>
-                  <Cell path={path} label={invoice.labels[path] ?? path} x={line[c]!} chosen={chosen === path} editable={editable} onChoose={onChoose} onChange={onChange} />
-                  {c === "description" && invoice.coding[i] && <Account line={i} code={invoice.coding[i]} accounts={invoice.accounts} editable={editable} onChange={onChange} />}
-                </td>
-              );
-            })}
-            <td className="mark"><Proven path={`lines.${i}.amount`} /></td>
-            {editable && <td className="remove"><button className="plain" aria-label={`Remove line ${i + 1}`} title="Remove this line" onClick={() => onRows("lines", i)}>×</button></td>}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-    {add && <p className="under">{add}</p>}
-    </div>
+    <section>
+      <table className="lines">
+        <thead><tr>{columns.map((c) => <th key={c} className={c === "description" ? undefined : "num"}>{names[c]}</th>)}<th className="mark" aria-label="Recalculated" /></tr></thead>
+        <tbody>
+          {lines.map((line, i) => (
+            <tr key={i}>
+              {columns.map((c) => {
+                const path = `lines.${i}.${c}`;
+                return (
+                  <td key={c} className={c === "description" ? undefined : "num"}>
+                    <Cell path={path} label={invoice.labels[path] ?? path} x={line[c]!} chosen={chosen === path} editable={editable} onChoose={onChoose} onChange={onChange} />
+                    {c === "description" && invoice.coding[i] && <Account line={i} code={invoice.coding[i]} accounts={invoice.accounts} editable={editable} onChange={onChange} />}
+                  </td>
+                );
+              })}
+              <td className="mark"><Proven path={`lines.${i}.amount`} />{editable && <button className="remove" aria-label={`Remove line ${i + 1}`} title="Remove this line" onClick={() => onRows("lines", i)}><Trash2 size={14} strokeWidth={1.9} aria-hidden="true" /></button>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {add && <p className="under">{add}</p>}
+    </section>
   );
 }
 
@@ -295,11 +326,11 @@ function Account({ line, code, accounts, editable, onChange }: { line: number; c
   if (!editable) return <span className={`booked ${state}`} title={code.why}>{code.account ? name(code.account) : "no account"}</span>;
   return (
     <span className={`booked ${state}`}>
-      <select aria-label={`Account of line ${line + 1}`} title={code.why} value={code.account ?? ""} onChange={(e) => onChange(`lines.${line}.account`, e.target.value)}>
+      <select data-account={line} aria-label={`Account of line ${line + 1}`} title={code.why} value={code.account ?? ""} onChange={(e) => onChange(`lines.${line}.account`, e.target.value)}>
         {code.account === null && <option value="" disabled>Choose an account</option>}
         {accounts.map((a) => <option key={a.number} value={a.number}>{a.number} {a.name}</option>)}
       </select>
-      {state === "guess" && <button className="plain" onClick={() => onChange(`lines.${line}.account`, code.account!)}>That is right</button>}
+      {state === "guess" && <button className="link" onClick={() => onChange(`lines.${line}.account`, code.account!)}>That is right</button>}
     </span>
   );
 }
@@ -310,16 +341,16 @@ function Order({ number, rows }: { number: string | null; rows: Matched[] }) {
   const rest = rows.length - here.length;
   return (
     <section>
-      <h2>Purchase order {number}</h2>
+      <h3>Purchase order {number}</h3>
       <table className="lines order">
-        <thead><tr><th>Item</th><th className="num">Ordered</th><th className="num">Received</th><th className="num">Billed before</th><th className="num">Now</th></tr></thead>
+        <thead><tr><th>Item</th><th className="num">Ordered</th><th className="num">Received</th><th className="num">Before</th><th className="num">Now</th></tr></thead>
         <tbody>{here.map((row, i) => (
           <tr key={i} className={row.ok ? undefined : "off"}>
             <td>{row.item}</td><td className="num">{amount(row.ordered)}</td><td className="num">{row.received === null ? "service" : amount(row.received)}</td><td className="num">{amount(row.before)}</td><td className="num">{amount(row.billed)}</td>
           </tr>
         ))}</tbody>
       </table>
-      {rest > 0 && <p className="none under">{plural(rest, "more item")} of this order {rest === 1 ? "is" : "are"} not on this invoice.</p>}
+      {rest > 0 && <p className="quiet under">{plural(rest, "more item")} of this order {rest === 1 ? "is" : "are"} not on this invoice.</p>}
     </section>
   );
 }
@@ -327,64 +358,64 @@ function Order({ number, rows }: { number: string | null; rows: Matched[] }) {
 function Totals({ invoice, chosen, editable, onChoose, onChange, onRows }: BlockProps) {
   const { fields, taxes } = invoice.extraction!;
   const wrong = invoice.checks.find((check) => check.code === "total" && !check.ok);
+  const cell = (path: string, label: string, x: Value) => <Cell path={path} label={label} x={x} chosen={chosen === path} editable={editable} onChoose={onChoose} onChange={onChange} />;
   const row = (path: string, label: string, x: Value | undefined, sign: string) =>
     x && (x.value !== null || editable || x.status === "unconfirmed" || ["subtotal", "total"].includes(path)) && (
       <tr key={path} className={path === "total" ? "grand" : undefined}>
-        <th>{label}</th><td className="sign">{sign}</td>
-        <td><Cell path={path} label={label} x={x} chosen={chosen === path} editable={editable} onChoose={onChoose} onChange={onChange} /></td>
-        <td className="mark">{x.value !== null && <Proven path={path} />}</td>
+        <th>{label}</th><td className="num">{x.value !== null && sign}{cell(path, label, x)}</td><td className="mark">{x.value !== null && <Proven path={path} />}</td>
       </tr>
     );
   return (
     <table className="totals">
       <tbody>
         {row("subtotal", "Subtotal", fields.subtotal, "")}
-        {row("discount", "Discount", fields.discount, "−")}
-        {row("shipping", "Shipping", fields.shipping, "+")}
+        {row("discount", "Discount", fields.discount, "− ")}
+        {row("shipping", "Shipping", fields.shipping, "")}
         {taxes.map((tax, i) => (
           <tr key={i}>
-            <th>Tax <Cell path={`taxes.${i}.rate`} label={`Tax ${i + 1} rate`} x={tax.rate!} chosen={chosen === `taxes.${i}.rate`} editable={editable} onChoose={onChoose} onChange={onChange} /></th>
-            <td className="sign">+</td>
-            <td><Cell path={`taxes.${i}.amount`} label={`Tax ${i + 1} amount`} x={tax.amount!} chosen={chosen === `taxes.${i}.amount`} editable={editable} onChoose={onChoose} onChange={onChange} /></td>
-            <td className="mark"><Proven path={`taxes.${i}.amount`} /></td>
-            {editable && <td className="remove"><button className="plain" aria-label={`Remove tax ${i + 1}`} title="Remove this tax" onClick={() => onRows("taxes", i)}>×</button></td>}
+            <th>Tax {cell(`taxes.${i}.rate`, `Tax ${i + 1} rate`, tax.rate!)}</th>
+            <td className="num">{cell(`taxes.${i}.amount`, `Tax ${i + 1} amount`, tax.amount!)}</td>
+            <td className="mark"><Proven path={`taxes.${i}.amount`} />{editable && <button className="remove" aria-label={`Remove tax ${i + 1}`} title="Remove this tax" onClick={() => onRows("taxes", i)}><Trash2 size={14} strokeWidth={1.9} aria-hidden="true" /></button>}</td>
           </tr>
         ))}
-        {editable && taxes.length < 4 && <tr><th><button className="plain" onClick={() => onRows("taxes", null)}>Add a tax rate</button></th></tr>}
-        {row("total", `Total in ${fields.currency?.value ?? "?"}`, fields.total, "")}
-        {wrong?.equation && <tr className="off"><th>Adds up to</th><td /><td><span className="cell">{amount(wrong.equation.result)}</span></td></tr>}
+        {editable && taxes.length < 4 && <tr><th colSpan={3}><button className="link" onClick={() => onRows("taxes", null)}>Add a tax rate</button></th></tr>}
+        {row("total", "Total", fields.total, "")}
+        {wrong?.equation && <tr className="off"><th>Adds up to</th><td className="num">{amount(wrong.equation.result)}</td><td /></tr>}
       </tbody>
     </table>
   );
 }
 
-function Decide({ invoice, failed, run }: { invoice: Detail; failed: Check[]; run: (action: Promise<unknown>) => Promise<unknown> }) {
+function Decide({ invoice, run }: { invoice: Detail; run: (action: Promise<unknown>) => Promise<unknown> }) {
+  const [asking, setAsking] = useState<"approve" | "reject" | null>(null);
   const [note, setNote] = useState("");
   const kind = invoice.extraction?.doc_type ?? "invoice";
   const decide = (what: string, why: string) => run(send("POST", `/api/invoices/${invoice.id}/${what}`, { note: why, version: invoice.version }));
-  if (!BOOKABLE.includes(kind)) {
-    return <section className="decide"><p className="none">Nothing will be booked.</p><button className="act" onClick={() => decide("reject", `Not an invoice: ${(KINDS[kind] ?? kind).toLowerCase()}`)}>Set aside</button></section>;
-  }
-  const high = failed.some((check) => check.level === "high");
-  const asks = invoice.needs_reason;
+  if (!BOOKABLE.includes(kind)) return <button className="main" onClick={() => decide("reject", `Not an invoice: ${(KINDS[kind] ?? kind).toLowerCase()}`)}>Set aside</button>;
+  const needs = invoice.needs_reason;
+  const least = asking === "reject" ? 3 : 10;
   return (
-    <section className="decide">
-      {invoice.obstacle && <p className="obstacle">{invoice.obstacle}</p>}
-      <label>{invoice.obstacle ? "Why is this invoice not all right?" : asks ? "Why is this invoice all right, or why not?" : "Note (optional)"}
-        <textarea rows={1} value={note} onChange={(e) => setNote(e.target.value)} placeholder={high && !invoice.obstacle ? "For example: called the vendor" : ""} />
-      </label>
-      {!invoice.obstacle && <button className="act" disabled={asks && note.trim().length < 10} onClick={() => decide("approve", note)}>{asks ? "Approve anyway" : "Approve"}</button>}
-      <button disabled={note.trim().length < 3} onClick={() => decide("reject", note)}>Reject</button>
-    </section>
+    <div className="decide">
+      <button aria-expanded={asking === "reject"} onClick={() => setAsking(asking === "reject" ? null : "reject")}>Reject</button>
+      {!invoice.obstacle && <button className="main" aria-expanded={needs ? asking === "approve" : undefined} onClick={() => (needs ? setAsking(asking === "approve" ? null : "approve") : void decide("approve", ""))}>{needs ? "Approve with a reason" : "Approve"}</button>}
+      {asking && (
+        <form className="ask" onKeyDown={(e) => e.key === "Escape" && setAsking(null)} onSubmit={(event) => { event.preventDefault(); void decide(asking, note); }}>
+          <label>{asking === "approve" ? "Why is this invoice all right?" : "Why is this invoice not all right?"}
+            <textarea autoFocus rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder={asking === "approve" ? "For example: called the vendor on the number we have on file" : ""} />
+          </label>
+          <div><button type="button" onClick={() => setAsking(null)}>Cancel</button><button className="main" disabled={note.trim().length < least}>{asking === "approve" ? "Approve anyway" : "Reject this invoice"}</button></div>
+        </form>
+      )}
+    </div>
   );
 }
 
-function Erase({ id, what, onProblem }: { id: number; what: string; onProblem: (text: string) => void }) {
+function Erase({ id, what, onProblem, onDone }: { id: number; what: string; onProblem: (text: string) => void; onDone?: () => unknown }) {
   const [sure, setSure] = useState(false);
-  if (!sure) return <button className="plain" onClick={() => setSure(true)}>Delete this {what}</button>;
+  if (!sure) return <button className="link" onClick={() => setSure(true)}>Delete this {what}</button>;
   return (
-    <p>This removes the file, the page pictures and everything read from them.{" "}
-      <button onClick={() => send("DELETE", `/api/invoices/${id}`).then(() => { window.location.hash = "#/"; }, (error: Error) => onProblem(error.message))}>Delete for good</button>{" "}
-      <button className="plain" onClick={() => setSure(false)}>Keep it</button></p>
+    <div className="erase"><p>This removes the file, the page pictures and everything read from them.</p>
+      <button onClick={() => send("DELETE", `/api/invoices/${id}`).then(() => { onDone?.(); window.location.hash = "#/"; }, (error: Error) => onProblem(error.message))}>Delete for good</button>
+      <button className="link" onClick={() => setSure(false)}>Keep it</button></div>
   );
 }

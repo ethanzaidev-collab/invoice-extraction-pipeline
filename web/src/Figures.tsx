@@ -1,65 +1,54 @@
 import { useEffect, useState } from "react";
-import { type Figures as Data, get } from "./api";
+import { type Figures as Data, type Summary, get } from "./api";
 import { plural, time } from "./format";
-import { ring, tick } from "./marks";
+import { NAMES, Stats, TONES } from "./parts";
 
-const PARTS: { key: "passed" | "approved" | "waiting" | "rejected" | "duplicates" | "failed"; text: string }[] = [
-  { key: "passed", text: "passed every check" }, { key: "approved", text: "approved by a person" }, { key: "waiting", text: "waiting for a person" },
-  { key: "duplicates", text: "received twice" }, { key: "rejected", text: "rejected" }, { key: "failed", text: "unreadable" },
-];
-
-const MOST_PAGES = 40;
-
-/** One document as a small page, marked the way the real one is. */
-function Leaf({ seed, kind }: { seed: string; kind: string }) {
-  return (
-    <svg className="leaf" viewBox="0 0 30 40">
-      <path className="paper" d="M1 1H29V39H1Z" /><path className="text" d="M6 8H16M6 17H24M6 22H24M6 27H24" />
-      {(kind === "passed" || kind === "approved") && <path className="pencil" d={tick(17.5, 35.5, 1.15)} />}
-      {kind === "waiting" && <path className="pencil" d={ring(seed, 13.5, 30.5, 10, 4, 0.62)} />}
-    </svg>
-  );
-}
+const MOST = 60;
+const ORDER = ["ready", "approved", "high_risk", "needs_review", "failed", "duplicate", "rejected"];
 
 /** What the system did so far and why invoices stopped. Counts, because a percentage of twelve invoices says little. */
-export function Figures() {
+export function Figures({ rows = [] }: { rows?: Summary[] }) {
   const [data, setData] = useState<Data | null>(null);
   const [problem, setProblem] = useState("");
-  useEffect(() => { get<Data>("/api/figures").then(setData, (error: Error) => setProblem(error.message)); }, []);
-  if (!data) return problem ? <main className="inbox"><p className="problem" role="alert">{problem}</p></main> : null;
-  if (!data.checked) return <main className="inbox"><div className="band"><div><h1>Figures</h1><p>Nothing has been checked yet. Add invoices first.</p></div></div></main>;
+  useEffect(() => { get<Data>("/api/figures").then(setData, (error: Error) => setProblem(error.message)); }, [rows]);
+  if (!data) return <main className="page">{problem && <p className="problem" role="alert">{problem}</p>}</main>;
+  if (!data.checked) return <main className="page"><header className="top"><h1>Figures</h1></header><p className="nothing">Nothing has been checked yet. Add invoices first.</p></main>;
   const most = data.reasons[0]?.count ?? 1;
+  const files = rows.filter((row) => ORDER.includes(row.status)).sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || b.id - a.id);
+  const facts = [
+    data.seconds_to_check !== null && ["Checked within", plural(Math.max(1, Math.round(data.seconds_to_check)), "second"), "for half of the invoices, counted from their arrival"],
+    data.minutes_to_decide !== null && ["Decided within", plural(Math.max(1, Math.round(data.minutes_to_decide)), "minute"), "for half of those that went to a person"],
+    data.oldest_waiting && ["Waiting longest", time(data.oldest_waiting), "is when the oldest open invoice arrived"],
+  ].filter(Boolean) as [string, string, string][];
   return (
-    <main className="inbox figures">
-      <div className="band tall">
-        <h1>{data.passed} of {plural(data.checked, "document")} passed without a person</h1>
-        <ul className="stacks">{PARTS.map(({ key, text }) => data[key] > 0 && (
-          <li key={key} className={key}>
-            <p><b>{data[key]}</b> {text}</p>
-            <div aria-hidden="true">{Array.from({ length: Math.min(data[key], MOST_PAGES) }, (_, i) => <Leaf key={i} seed={`${key}${i}`} kind={key} />)}{data[key] > MOST_PAGES && <span>and {data[key] - MOST_PAGES} more</span>}</div>
-          </li>
-        ))}</ul>
+    <main className="page figures">
+      <header className="top"><h1>{data.passed} of {plural(data.checked, "document")} passed without a person</h1></header>
+      <Stats items={[
+        { name: "Waiting for a person", value: data.waiting }, { name: "Approved by a person", value: data.approved },
+        { name: "Received twice", value: data.duplicates }, { name: "Lines with a known account", value: data.lines_sure, of: data.lines },
+      ]} />
+      {files.length > 0 && (
+        <section className="card">
+          <h2>Every document so far</h2>
+          <ul className="legend"><li className="green">passed or approved</li><li className="red">high risk</li><li className="amber">review</li><li className="plain">set aside</li></ul>
+          <ul className="wall">{files.slice(0, MOST).map((row) => <li key={row.id}><a className={TONES[row.status]} href={`#/invoice/${row.id}`} title={`${row.vendor ?? row.filename}: ${NAMES[row.status]}`}><img src={`/api/invoices/${row.id}/pages/1`} alt={`${row.vendor ?? row.filename}, ${NAMES[row.status]}`} loading="lazy" /></a></li>)}</ul>
+          {files.length > MOST && <p className="quiet">and {files.length - MOST} more</p>}
+        </section>
+      )}
+      <div className="pair">
+        <section className="card">
+          <h2>Why the others stopped</h2>
+          {data.reasons.length === 0 ? <p>None did.</p> : <ul className="reasons">{data.reasons.map((reason) => <li key={reason.code}><span>{reason.text}</span><i aria-hidden="true"><i style={{ width: `${(100 * reason.count) / most}%` }} /></i><b>{reason.count}</b></li>)}</ul>}
+          <p className="quiet">A document can stop for several reasons. What a person corrected later still counts here.</p>
+        </section>
+        <section className="card">
+          <h2>Time and accounts</h2>
+          <dl className="told">
+            {facts.map(([name, value, rest]) => <div key={name}><dt>{name}</dt><dd>{value}<small>{rest}</small></dd></div>)}
+            {data.lines > 0 && <div><dt>Accounts</dt><dd>{data.lines_sure} of {plural(data.lines, "line")}<small>got one from earlier bookings, and people chose {data.lines_chosen}</small></dd></div>}
+          </dl>
+        </section>
       </div>
-      <section>
-        <h2>Why the others stopped</h2>
-        {data.reasons.length === 0 ? <p>None did.</p> : (
-          <table className="reasons">
-            <tbody>{data.reasons.map((reason) => (
-              <tr key={reason.code}><td className="num">{reason.count}</td><th>{reason.text}</th><td className="much"><i style={{ width: `${(100 * reason.count) / most}%` }} /></td></tr>
-            ))}</tbody>
-          </table>
-        )}
-        <p className="none">A document can stop for several reasons. What a person corrected later still counts here.</p>
-      </section>
-      <section>
-        <h2>Time and accounts</h2>
-        <ul className="plainlist">
-          {data.seconds_to_check !== null && <li>Half of the invoices were checked within {plural(Math.max(1, Math.round(data.seconds_to_check)), "second")} of arriving.</li>}
-          {data.minutes_to_decide !== null && <li>Half of the decisions by people came within {plural(Math.max(1, Math.round(data.minutes_to_decide)), "minute")}.</li>}
-          {data.oldest_waiting && <li>The oldest invoice still waiting arrived {time(data.oldest_waiting)}.</li>}
-          {data.lines > 0 && <li>{data.lines_sure} of {plural(data.lines, "line")} got an account from earlier bookings. People chose {data.lines_chosen}.</li>}
-        </ul>
-      </section>
     </main>
   );
 }

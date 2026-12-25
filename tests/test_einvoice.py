@@ -117,6 +117,23 @@ def test_another_account_in_the_data_is_high_risk(tmp_path, world):
     assert route == "high_risk" and "einvoice_differs" in failed
 
 
+def test_the_account_on_the_page_is_shown_next_to_the_one_in_the_data(tmp_path, world):
+    from datetime import date
+
+    from synth.world import iban
+
+    inv, pdf = hybrid(tmp_path, account=iban("FAKE", "55500000000555"))
+    doc = read(pdf, Limits())
+    vendor = world.vendor(inv.vendor.id)
+    results = checks.run(ground(structured.answer(doc), doc, checks.hints_for(vendor)), doc, vendor, None, world.books(), "x", date(2026, 12, 22))
+    check = next(c for c in results if c.code == "einvoice_differs")
+    printed = inv.bank_account.replace(" ", "")
+    assert check.compare[0][1].endswith("0555") and check.compare[1] == ["On the page", f"{printed[:4]} … {printed[-4:]}"]
+    place = check.places[0]
+    on_it = [w.text for w in doc.words if w.page == place["page"] and place["x0"] - 1e-4 <= w.x0 and w.x1 <= place["x1"] + 1e-4 and abs(w.y0 - place["y0"]) < 0.005]
+    assert "".join(on_it).endswith(printed)
+
+
 def test_unusable_data_does_not_stop_the_invoice_but_sends_it_to_a_person(world):
     pdf = attach((DATA / "samples" / "S-02.pdf").read_bytes(), b"<?xml version='1.0'?><note>hello</note>")
     doc = read(pdf, Limits())

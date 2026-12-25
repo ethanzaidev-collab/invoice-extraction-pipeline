@@ -21,7 +21,7 @@ from invoicepipe import orders as order_book
 from invoicepipe import values as v
 from invoicepipe.accounts import account_like, find_accounts
 from invoicepipe.coding import Suggestion
-from invoicepipe.ground import Extraction, Hints, Value
+from invoicepipe.ground import Extraction, Hints, Value, places_of
 from invoicepipe.words import Document
 
 CENT = Decimal("0.01")
@@ -40,6 +40,8 @@ class Check:
     fields: list[str] = field(default_factory=list)
     # A sum as printed parts, for example [["", "1240.00"], ["+", "99.20"]] with result and printed.
     equation: dict[str, Any] | None = None
+    compare: list[list[str]] = field(default_factory=list)  # two things that should be the same, each with a name
+    places: list[dict[str, float]] = field(default_factory=list)  # what the page says instead, where that is not a value of the invoice
 
     def to_json(self) -> dict[str, Any]:
         return asdict(self)
@@ -171,11 +173,25 @@ def _einvoice(ext: Extraction, doc: Document) -> list[Check]:
         differ.append(name)
     if differ:
         what = "; ".join(f"{label(n).lower()} {data['fields'][n]}" for n in differ[:4])
-        out.append(Check("einvoice_differs", False, f"The data inside this file says something else than the page: {what}. In Germany, for one, the data counts and not the page.", "high", differ))
+        first = differ[0]
+        inside, printed, places = str(data["fields"][first]), "not there", []
+        if first == "bank_account":
+            inside = _ends(inside)
+            if others := [(words, number) for words, number in find_accounts(doc) if v.account_checksum_ok(number)]:
+                printed = _ends(others[0][1])
+                places = places_of(others[0][0])
+        out.append(Check("einvoice_differs", False, f"The data inside this file says something else than the page: {what}. In Germany, for one, the data counts and not the page.", "high", differ,
+                         compare=[[f"{label(first)} in the data", inside], ["On the page", printed]], places=places))
     elif not out:
         drawn = "The values come from the e-invoice itself, nothing had to be recognised." if data.get("places") else "The page and the e-invoice data inside the file say the same."
         out.append(Check("einvoice", True, drawn))
     return out
+
+
+def _ends(account: str) -> str:
+    """Enough of an account to tell two apart, and not enough to pay to."""
+    plain = v.normal_account(account)
+    return f"{plain[:4]} … {plain[-4:]}"
 
 
 def _same(name: str, a: str, b: str) -> bool:
@@ -337,7 +353,7 @@ def _evidence(ext: Extraction, sums: list[Check], reported: set[str]) -> list[Ch
     return out
 
 
-LABELS = {"vendor_name": "Vendor", "vendor_tax_id": "Tax number", "po_number": "Purchase order", "issue_date": "Issued", "due_date": "Due", "tax_total": "Total tax"}
+LABELS = {"doc_type": "Type of document", "vendor_name": "Vendor", "vendor_tax_id": "Tax number", "po_number": "Purchase order", "issue_date": "Issued", "due_date": "Due", "tax_total": "Total tax"}
 
 
 def label(path: str) -> str:
@@ -358,7 +374,8 @@ def _hidden(doc: Document) -> list[Check]:
     if hidden:
         out.append(Check("hidden_text", False, f'The file holds text that cannot be seen on the page ({hidden[0]["reason"]}): "{hidden[0]["text"][:140]}"', "high"))
     for item in other[:3]:
-        out.append(Check("text_differs", False, f'The text inside the file says "{item["text"][:40]}", but {item["reason"]}.', "high"))
+        shown = item["reason"].removeprefix("the page shows ")
+        out.append(Check("text_differs", False, f'The text inside the file says "{item["text"][:40]}", but {item["reason"]}.', "high", compare=[["Inside the file", item["text"][:40]], ["On the page", shown]]))
     if not doc.hidden:
         out.append(Check("hidden_text", True, "No hidden text."))
     return out
@@ -403,7 +420,8 @@ def _vendor(ext: Extraction, vendor: dict | None, similar: dict | None) -> list[
             message = f"The bank account is not the one on file, which ends in {vendor['bank_account'][-4:]}. Call the vendor on a known number before accepting it."
             if not v.account_checksum_ok(v.normal_account(account)):
                 message += " Its check digits are wrong too, so it may have been misread."
-            out.append(Check("bank_account", False, message, "high", ["bank_account"]))
+            out.append(Check("bank_account", False, message, "high", ["bank_account"],
+                             compare=[["On this invoice", _ends(account)], ["On file", f"ends in {vendor['bank_account'][-4:]}"]]))
     if f["currency"].value and f["currency"].value != vendor["currency"]:
         out.append(Check("currency", False, f"This vendor normally bills in {vendor['currency']}.", fields=["currency"]))
     number = f["invoice_number"].value

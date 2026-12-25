@@ -1,13 +1,15 @@
+import { Archive, ChartNoAxesColumn, CheckCheck, CircleCheck, Inbox as InboxIcon, LogOut, ScrollText, Target } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { type Demo, type DemoUser, type Me, get, send } from "./api";
+import { type Demo, type DemoUser, type Me, type Summary, get, send } from "./api";
 import { Figures } from "./Figures";
-import { Inbox } from "./Inbox";
+import { type View, Inbox } from "./Inbox";
 import { Log } from "./Log";
-import { Tick } from "./marks";
+import { aside, initials, passed, waiting, working } from "./parts";
 import { Results } from "./Results";
 import { Review } from "./Review";
 
 const readRoute = () => window.location.hash.replace(/^#\/?/, "");
+const VIEWS: Record<string, View> = { "": "open", passed: "passed", aside: "aside" };
 
 export function App() {
   const [me, setMe] = useState<Me | null | undefined>(undefined);
@@ -17,7 +19,7 @@ export function App() {
   useEffect(() => {
     get<Me | null>("/api/session").then(setMe, () => setMe(null));
     get<Demo>("/api/demo").then(setDemo, () => setDemo({ extractor: "", offline: false, masks: [], ledger: "demo", buyer: "", users: [] }));
-    const changed = () => setRoute(readRoute());
+    const changed = () => { setRoute(readRoute()); window.scrollTo(0, 0); };
     window.addEventListener("hashchange", changed);
     return () => window.removeEventListener("hashchange", changed);
   }, []);
@@ -30,32 +32,59 @@ export function App() {
 
   if (me === undefined || !demo) return null;
   if (me === null) return <SignIn users={demo.users} onDone={setMe} />;
+  return <Desk key={me.email} me={me} demo={demo} route={route} onSignOut={signOut} />;
+}
+
+function Desk({ me, demo, route, onSignOut }: { me: Me; demo: Demo; route: string; onSignOut: () => void }) {
+  const [rows, setRows] = useState<Summary[] | null>(null);
+  const [problem, setProblem] = useState("");
+  const reload = useCallback(() => get<Summary[]>("/api/invoices").then((found) => { setRows(found); setProblem(""); }, (error: Error) => setProblem(error.message)), []);
+  const busy = rows !== null && working(rows).length > 0;
+  useEffect(() => { void reload(); }, [reload]);
+  useEffect(() => {
+    if (!busy) return;
+    const timer = setInterval(reload, 900);
+    return () => clearInterval(timer);
+  }, [busy, reload]);
 
   const opened = /^invoice\/(\d+)$/.exec(route);
+  const link = (to: string, name: string, icon: React.ReactNode, count?: number) => (
+    <a href={`#/${to}`} aria-current={route === to ? "page" : undefined} title={name}>{icon}<span>{name}</span>{count !== undefined && <b>{count}</b>}</a>
+  );
+  const reader = demo.offline ? "Read by fixed rules, no language model" : `Read by ${demo.extractor}, checked in code`;
   return (
-    <div className={opened ? "app fixed" : "app"}>
-      <header className="bar">
-        <a className="home" href="#/"><Tick />{demo.buyer || "Invoices"}</a>
+    <div className={opened ? "app compact" : "app"}>
+      <aside className="side">
+        <a className="brand" href="#/" title={demo.buyer}><span className="logo"><CheckCheck size={17} strokeWidth={2.4} aria-hidden="true" /></span><span>{demo.buyer.replace(/ Inc\.?$/, "") || "Invoices"}</span></a>
         <nav>
-        <a href="#/" aria-current={route === "" ? "page" : undefined}>Invoices</a>
-        <a href="#/figures" aria-current={route === "figures" ? "page" : undefined}>Figures</a>
-        <a href="#/accuracy" aria-current={route === "accuracy" ? "page" : undefined}>Accuracy</a>
-        {me.can.includes("audit") && <a href="#/log" aria-current={route === "log" ? "page" : undefined}>Activity log</a>}
+          {link("", "Needs you", <InboxIcon size={18} strokeWidth={1.75} />, rows ? waiting(rows).length : undefined)}
+          {link("passed", "Passed", <CircleCheck size={18} strokeWidth={1.75} />, rows ? passed(rows).length : undefined)}
+          {link("aside", "Set aside", <Archive size={18} strokeWidth={1.75} />, rows ? aside(rows).length : undefined)}
+          <p>Insight</p>
+          {link("figures", "Figures", <ChartNoAxesColumn size={18} strokeWidth={1.75} />)}
+          {link("accuracy", "Accuracy", <Target size={18} strokeWidth={1.75} />)}
+          {me.can.includes("audit") && link("log", "Activity log", <ScrollText size={18} strokeWidth={1.75} />)}
         </nav>
-        <span className="mode" title={demo.offline ? "Offline mode: values are found by fixed rules for the sample layouts" : undefined}>{demo.offline ? "Read by fixed rules, no language model" : `Read by ${demo.extractor}, checked in code`}</span>
-        <span className="who">{me.name}, {me.role}</span>
-        <button className="plain" onClick={signOut}>Switch user</button>
-      </header>
-      {opened ? <Review key={opened[1]} id={Number(opened[1])} me={me} /> : route === "log" && me.can.includes("audit") ? <Log /> : route === "accuracy" ? <Results /> : route === "figures" ? <Figures /> : <Inbox me={me} />}
+        <p className="reader">{reader}</p>
+        <div className="me" title={`${me.name}, ${me.role}`}>
+          <span className="face">{initials(me.name)}</span>
+          <div><b>{me.name}</b><span>{me.role}</span></div>
+          <button className="quiet" onClick={onSignOut} aria-label="Switch user" title="Switch user"><LogOut size={17} strokeWidth={1.75} aria-hidden="true" /></button>
+        </div>
+      </aside>
+      {problem && !rows ? <main className="page"><p className="problem" role="alert">{problem}</p></main>
+        : opened ? <Review key={opened[1]} id={Number(opened[1])} me={me} rows={rows ?? []} onChanged={reload} />
+        : route === "log" && me.can.includes("audit") ? <Log /> : route === "accuracy" ? <Results /> : route === "figures" ? <Figures rows={rows ?? []} />
+        : <Inbox key={route} me={me} rows={rows} view={VIEWS[route] ?? "open"} reload={reload} reader={reader} />}
     </div>
   );
 }
 
 const DOES: Record<string, string> = {
-  clerk: "uploads invoices",
-  reviewer: "corrects, and approves up to a limit",
-  manager: "also decides large and high-risk cases, exports and deletes",
-  auditor: "reads everything, changes nothing",
+  clerk: "Uploads invoices",
+  reviewer: "Corrects, and approves up to a limit",
+  manager: "Also decides large and high-risk cases, exports and deletes",
+  auditor: "Reads everything, changes nothing",
 };
 
 function SignIn({ users, onDone }: { users: DemoUser[]; onDone: (me: Me) => void }) {
@@ -67,24 +96,25 @@ function SignIn({ users, onDone }: { users: DemoUser[]; onDone: (me: Me) => void
   return (
     <main className="signin">
       <div>
-      <h1>Who is at the desk?</h1>
-      <p>A demo on invented invoices. Each person may do something different.</p>
-      <ul>
-        {users.map((user) => (
-          <li key={user.email}>
-            <button onClick={() => enter(user.email, "demo")}><strong>{user.name}</strong><span>{user.role[0]!.toUpperCase() + user.role.slice(1)}, {DOES[user.role]}</span></button>
-          </li>
-        ))}
-      </ul>
-      <details>
-        <summary>Sign in with a password</summary>
-        <form onSubmit={(event) => { event.preventDefault(); void enter(email, password); }}>
-          <label>E-mail address<input value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" /></label>
-          <label>Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" /></label>
-          <button className="act">Sign in</button>
-        </form>
-      </details>
-      {problem && <p className="problem" role="alert">{problem}</p>}
+        <span className="logo"><CheckCheck size={22} strokeWidth={2.4} aria-hidden="true" /></span>
+        <h1>Who is at the desk?</h1>
+        <p>A demo on invented invoices. Each person may do something different.</p>
+        <ul>
+          {users.map((user) => (
+            <li key={user.email}>
+              <button onClick={() => enter(user.email, "demo")}><span className="face">{initials(user.name)}</span><span><strong>{user.name}</strong><small>{DOES[user.role]}</small></span><i>{user.role}</i></button>
+            </li>
+          ))}
+        </ul>
+        <details>
+          <summary>Sign in with a password</summary>
+          <form onSubmit={(event) => { event.preventDefault(); void enter(email, password); }}>
+            <label>E-mail address<input value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" /></label>
+            <label>Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" /></label>
+            <button className="main">Sign in</button>
+          </form>
+        </details>
+        {problem && <p className="problem" role="alert">{problem}</p>}
       </div>
     </main>
   );

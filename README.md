@@ -9,7 +9,7 @@ Turns PDF and scanned invoices into checked ledger entries. Every value points a
 ## What it does
 
 - **Reads PDFs, scanned PDFs, JPG and PNG.** Scans are turned upright, straightened and read on this computer by an OCR model that ships inside a pip package. No page leaves the machine for that.
-- **Shows where each value came from.** Point at a value, and a line leads to its place on the original. The page itself comes back marked the way an auditor would: a tick beside each figure a check vouches for, a ring around each one that failed.
+- **Shows where each value came from.** The original stands beside the values, and what was read from it is outlined. Point at a value and its place lights up. Where a check failed, a label on the page says what is wrong, such as "Adds up to 389.92" or "Not the account on file". A green tick stands beside each value that a check vouches for.
 - **Recalculates everything.** Quantity times price, the sum of the lines, tax against its rate, and the way from subtotal to total. A sum that fails is shown as a sum, with the printed figure and the difference.
 - **Compares with what the company knows.** Vendor file, bank account, earlier invoices, the usual size of an invoice and the usual form of its number.
 - **Matches three ways, item by item.** What was ordered, what arrived and what is billed, over all deliveries and all invoices of an order. It finds items nobody ordered, prices above the agreed ones, goods that have not arrived, and an order that is billed twice in two halves.

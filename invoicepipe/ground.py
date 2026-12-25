@@ -140,7 +140,7 @@ def _unglued(raw: str, answer: str) -> str | None:
     return None
 
 
-def _places(words: list[Word]) -> list[dict[str, float]]:
+def places_of(words: list[Word]) -> list[dict[str, float]]:
     boxes: dict[tuple[int, int], list[Word]] = {}
     for word in words:
         boxes.setdefault((word.page, word.line), []).append(word)
@@ -163,7 +163,7 @@ def ground_value(kind: str, item: Any, words: dict[int, Word], hints: Hints = Hi
         return Value(kind, guess, status="unconfirmed", note="No matching text was found on the page.")
     used = sorted({i: words[i] for i in cited}.values(), key=lambda w: w.id)
     raw = " ".join(w.text for w in used)
-    out = Value(kind, raw=raw, words=[w.id for w in used], places=_places(used))
+    out = Value(kind, raw=raw, words=[w.id for w in used], places=places_of(used))
     if len({w.page for w in used}) > 1 or (kind in ("money", "quantity", "rate") and len({w.line for w in used}) > 1):
         out.value, out.status, out.note = guess, "unconfirmed", "The cited words are not in one place."
         return out

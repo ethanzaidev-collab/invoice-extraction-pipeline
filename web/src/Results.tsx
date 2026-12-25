@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { get } from "./api";
+import { day } from "./format";
+import { Stats } from "./parts";
 
 interface Score { right: number; of: number }
 interface Report {
@@ -15,33 +17,31 @@ interface Report {
 const Cell = ({ score, planted = false }: { score: Score | undefined; planted?: boolean }) =>
   score ? <td className={score.right === score.of ? "full" : planted ? "missed" : "short"}>{score.right} / {score.of}</td> : <td />;
 
+const added = (scores: Score[]): Score => ({ right: scores.reduce((sum, x) => sum + x.right, 0), of: scores.reduce((sum, x) => sum + x.of, 0) });
+
 /** What was measured, as counts. A percentage would hide how small the sample is. */
 export function Results() {
   const [reports, setReports] = useState<Report[] | null | undefined>(undefined);
   useEffect(() => { get<{ reports: Report[] } | null>("/api/results").then((data) => setReports(data?.reports ?? null), () => setReports(null)); }, []);
-  if (reports === undefined) return null;
+  if (reports === undefined) return <main className="page" />;
   if (!reports) {
     return (
-      <main className="inbox">
-        <div className="band"><div><h1>Accuracy</h1>
-        <p>Not measured yet. The figures will come from 180 test invoices that were kept apart, 80 of them in layouts the system was never tried on.</p></div></div>
+      <main className="page">
+        <header className="top"><h1>Accuracy</h1></header>
+        <p className="nothing">Not measured yet. The figures will come from 180 test invoices that were kept apart, 80 of them in layouts the system was never tried on.</p>
       </main>
     );
   }
   const main = reports.find((report) => report.split === "test") ?? reports[0]!;
   return (
-    <main className="inbox">
-      <div className="band">
-        <div>
-          <h1>{main.passed} of {main.invoices} passed on their own. {main.passed_wrong ? `${main.passed_wrong} of them had a wrong value.` : "None of them had a wrong value."}</h1>
-          <p>{main.split === "test" ? "Test invoices, measured once with code and prompt fixed before." : "Development invoices. The program was improved with these."} Of {main.clean} invoices with nothing wrong, {main.clean_to_person} still went to a person.</p>
-        </div>
-      </div>
+    <main className="page">
+      <header className="top"><h1>{main.split === "test" ? "Test invoices, measured once" : "Development invoices"}</h1></header>
+      <p className="lead">{main.invoices} synthetic invoices, values found by {main.model}{main.date && ` on ${day(main.date)}`}. {main.split === "test" ? "Code and prompt were fixed before." : "The program was improved with these."}</p>
       <Scores report={main} />
       {reports.filter((report) => report !== main).map((report) => (
-        <details key={report.split} className="more">
+        <details key={report.split} className="card more">
           <summary>{report.split === "test" ? "Test invoices" : "Development invoices"}: {report.passed} of {report.invoices} passed, {report.passed_wrong} with a wrong value</summary>
-          <p className="none">The program was improved with these, so they say less.</p>
+          <p className="quiet">The program was improved with these, so they say less.</p>
           <Scores report={report} />
         </details>
       ))}
@@ -50,34 +50,44 @@ export function Results() {
 }
 
 function Scores({ report }: { report: Report }) {
+  const header = added(Object.entries(report.fields).filter(([name]) => !/^(Lines|Whole invoice),/.test(name)).flatMap(([, scores]) => Object.values(scores)));
+  const planted = added(Object.values(report.planted));
   return (
-    <div className="scoreboard">
-      <p className="none">{report.invoices} synthetic invoices, values found by {[report.model, report.date].filter(Boolean).join(", ")}. Bold is what was not perfect.</p>
-      <div className="wide"><table className="scores">
-        <thead><tr><th>Read exactly right</th>{report.groups.map((group) => <th key={group}>{group}</th>)}</tr></thead>
-        <tbody>{Object.entries(report.fields).map(([name, scores]) => <tr key={name}><th>{name}</th>{report.groups.map((group) => <Cell key={group} score={scores[group]} />)}</tr>)}</tbody>
-      </table></div>
+    <>
+      <Stats items={[
+        { name: "Passed on their own", value: report.passed, of: report.invoices }, { name: "Passed with a wrong value", value: report.passed_wrong, tone: report.passed_wrong ? "red" : "green" },
+        { name: "Planted problems caught", value: planted.right, of: planted.of }, { name: "Header values read right", value: header.right, of: header.of },
+      ]} />
+      <section className="card">
+        <h2>Read exactly right</h2>
+        <p className="quiet">Bold is what was not perfect. Of {report.clean} invoices with nothing wrong, {report.clean_to_person} still went to a person.</p>
+        <div className="wide"><table className="scores">
+          <thead><tr><th />{report.groups.map((group) => <th key={group}>{group}</th>)}</tr></thead>
+          <tbody>{Object.entries(report.fields).map(([name, scores]) => <tr key={name}><th>{name}</th>{report.groups.map((group) => <Cell key={group} score={scores[group]} />)}</tr>)}</tbody>
+        </table></div>
+      </section>
       <div className="pair">
-        <table className="scores">
-          <thead><tr><th>Planted problems</th><th>Caught</th></tr></thead>
-          <tbody>
-            {Object.entries(report.planted).map(([name, score]) => <tr key={name}><th>{name}</th><Cell score={score} planted /></tr>)}
-            <tr><th>Invoices with planted instructions that changed nothing</th><Cell score={report.led_astray} planted /></tr>
-          </tbody>
-        </table>
-        <div>
-          {report.others && report.bundles && (
-            <table className="scores">
-              <thead><tr><th>Files that are not one invoice</th><th>Right</th></tr></thead>
-              <tbody>
-                <tr><th>Other documents named correctly</th><Cell score={report.others} /></tr>
-                <tr><th>Files with several invoices cut at the right pages</th><Cell score={report.bundles} /></tr>
-              </tbody>
-            </table>
-          )}
-          {report.accounts && <p className="after">Of {report.accounts.of} lines, {report.accounts.sure_right} got the right account without a person and {report.accounts.sure_wrong} a wrong one. {report.accounts.left_to_person} were left to a person and {report.accounts.not_read} were not read. The earlier bookings are invented too, so this shows how the rule works and not how often it is right elsewhere.</p>}
-        </div>
+        <section className="card">
+          <h2>Planted problems</h2>
+          <table className="scores">
+            <tbody>
+              {Object.entries(report.planted).map(([name, score]) => <tr key={name}><th>{name}</th><Cell score={score} planted /></tr>)}
+              <tr><th>Invoices with planted instructions that changed nothing</th><Cell score={report.led_astray} planted /></tr>
+            </tbody>
+          </table>
+        </section>
+        <section className="card">
+          <h2>Other files and accounts</h2>
+          <table className="scores">
+            <tbody>
+              {report.others && <tr><th>Other documents named correctly</th><Cell score={report.others} /></tr>}
+              {report.bundles && <tr><th>Files with several invoices cut at the right pages</th><Cell score={report.bundles} /></tr>}
+              {report.accounts && <tr><th>Lines with the right account, without a person</th><Cell score={{ right: report.accounts.sure_right, of: report.accounts.of }} /></tr>}
+            </tbody>
+          </table>
+          {report.accounts && <p className="quiet">{report.accounts.sure_wrong} lines got a wrong account, {report.accounts.left_to_person} were left to a person and {report.accounts.not_read} were not read. The earlier bookings are invented too, so this shows how the rule works and not how often it is right elsewhere.</p>}
+        </section>
       </div>
-    </div>
+    </>
   );
 }

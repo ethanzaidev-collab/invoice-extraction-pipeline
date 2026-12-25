@@ -188,3 +188,42 @@ def test_every_check_has_a_reason_in_words():
     source = (Path(figures.__file__).parent / "checks.py").read_text() + (Path(figures.__file__).parent / "orders.py").read_text()
     codes = set(re.findall(r'(?:Check|Problem)\(\s*"([a-z_]+)"', source))
     assert len(codes) > 35 and codes - set(figures.REASONS) <= {"account"}
+
+
+def test_the_list_names_the_problem_and_a_changed_account_is_shown_next_to_the_known_one(service, people, receive):
+    from invoicepipe.db import Invoice
+    from invoicepipe.figures import REASONS
+    from invoicepipe.service import summary
+
+    with service.sessions() as session:
+        changed = session.get(Invoice, receive("S-07")[0])
+        fine = session.get(Invoice, receive("S-01")[0])
+        issue = summary(changed, [])["issue"]
+        assert (issue["code"], issue["title"]) == ("bank_account", REASONS["bank_account"]) and issue["detail"].startswith("On this invoice: ")
+        assert summary(session.get(Invoice, receive("S-05")[0]), [])["issue"]["detail"] == "389.92 by the parts, 383.92 is stated."
+        assert summary(fine, [])["issue"] is None
+        check = next(c for c in changed.checks if c["code"] == "bank_account")
+        here, known = check["compare"]
+        number = changed.extraction["fields"]["bank_account"]["value"]
+        assert here[1] == f"{number[:4]} … {number[-4:]}" and number not in str(check)
+        assert known[1].startswith("ends in ") and known[1][-4:] != number[-4:]
+
+
+def test_the_log_is_told_in_words():
+    from invoicepipe.figures import told
+
+    for action, detail, words in (
+        ("uploaded", {"file": "a.pdf", "bytes": 36538}, "a.pdf, 37 KB"),
+        ("checked", {"result": "high_risk", "extractor": "offline rules", "failed": ["bank_account", "total"]}, "The bank account has changed. The parts do not add up to the total. Values from offline rules."),
+        ("checked", {"result": "ready", "extractor": "x", "failed": [], "input_tokens": 5200, "output_tokens": 310}, "Values from x. 5,200 tokens read and 310 written."),
+        ("checked", {"result": "duplicate", "failed": ["duplicate"]}, "Received before."),
+        ("split", {"into": ["R-0002", "R-0003"]}, "Into R-0002, R-0003"),
+        ("corrected", {"field": "lines.1.unit_price", "old": "1.00", "new": "2.00"}, "Line 2 unit price, from 1.00 to 2.00"),
+        ("corrected", {"field": "due_date", "old": None, "new": "2026-12-01"}, "Due, from nothing to 2026-12-01"),
+        ("approved", {"note": "Called them", "despite": ["bank_account"]}, '"Called them" Although: The bank account has changed.'),
+        ("approved", {"note": "", "despite": []}, ""),
+        ("exported", {"target": "ledger", "bill": "BILL-1"}, "To the ledger, as BILL-1"),
+        ("exported", {"target": "csv", "invoices": ["R-0001"]}, "To a CSV file: R-0001"),
+        ("failed", {"reason": "It is locked."}, "It is locked."),
+    ):
+        assert told(action, detail) == words

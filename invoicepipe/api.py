@@ -204,6 +204,7 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
                 **summary(x, []), "version": x.version, "uploaded_by": names.get(x.uploaded_by, x.uploaded_by), "extractor": x.extractor, "usage": x.usage,
                 "decided_by": names.get(x.decided_by or "", x.decided_by), "decided_at": x.decided_at, "decision_note": x.decision_note,
                 "pages": document["pages"], "hidden": document["hidden"], "extraction": x.extraction, "checks": x.checks or [],
+                "titles": {c["code"]: figures.title(c["code"]) for c in x.checks or [] if not c["ok"]},
                 "labels": {path: label(path) for path, _ in Extraction.from_json(x.extraction).all()} if x.extraction else {},
                 "coding": x.coding or [], "accounts": [{"number": a.number, "name": a.name} for a in session.scalars(select(Account).order_by(Account.number))],
                 "matching": x.matching, "po_number": x.po_number,
@@ -265,7 +266,8 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
         need(user, "audit")
         with sessions() as session:
             entries = session.scalars(select(Audit).order_by(Audit.id.desc()).limit(300))
-            return {"problem": audit.verify(session), "entries": [{"id": e.id, "at": e.at, "user": e.user, "action": e.action, "invoice": e.invoice_ref, "detail": e.detail} for e in entries]}
+            told = lambda e: {"invoice": e.invoice_ref, "result": e.detail.get("result"), "says": figures.told(e.action, e.detail)}
+            return {"problem": audit.verify(session), "entries": [{"id": e.id, "at": e.at, "user": e.user, "action": e.action, **told(e)} for e in entries]}
 
     @app.get("/api/figures")
     def how_it_goes(_: Viewer) -> dict[str, Any]:

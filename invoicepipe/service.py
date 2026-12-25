@@ -29,6 +29,7 @@ from invoicepipe import audit, checks, coding, kinds, values
 from invoicepipe.config import Settings
 from invoicepipe.db import Accepted, Account, Booked, Edit, Export, GoodsReceipt, Invoice, PurchaseOrder, Rules, User, Vendor, now
 from invoicepipe.extract import Extracted, Extractor, ExtractorError, structured
+from invoicepipe.figures import title
 from invoicepipe.ground import FIELDS, LINE_FIELDS, MAX_LINES, TAX_FIELDS, Extraction, Value, canonical, ground
 from invoicepipe.orders import key
 from invoicepipe.reader import Unreadable, sniff
@@ -509,11 +510,23 @@ class Service:
         shutil.rmtree(self.folder(invoice_id), ignore_errors=True)
 
 
+def in_short(check: dict[str, Any]) -> str:
+    """The figures behind a failed check in one line, where it has figures. The title already says what is wrong."""
+    if check.get("compare"):
+        (first, here), (second, there) = check["compare"][:2]
+        return f"{first}: {here}. {second}: {there}."
+    equation = check.get("equation")
+    if equation and Decimal(equation["difference"]):
+        return f"{Decimal(equation['result']):,.2f} by the parts, {Decimal(equation['printed']):,.2f} is stated."
+    return check["message"]
+
+
 def summary(invoice: Invoice, exported: list[str]) -> dict[str, Any]:
     failed = [c for c in invoice.checks or [] if not c["ok"]]
-    vendor = (invoice.extraction or {}).get("fields", {}).get("vendor_name", {}).get("value")
+    read = lambda name: (invoice.extraction or {}).get("fields", {}).get(name, {}).get("value")
     worst = sorted(failed, key=lambda c: {"duplicate": 0, "high": 1}.get(c["level"], 2))
     return {"id": invoice.id, "ref": invoice.ref, "filename": invoice.filename, "created_at": invoice.created_at, "status": invoice.status,
-            "vendor": vendor, "number": invoice.number, "issue_date": invoice.issue_date, "total": invoice.total, "currency": invoice.currency,
+            "vendor": read("vendor_name"), "number": invoice.number, "issue_date": invoice.issue_date, "due_date": read("due_date"), "total": invoice.total, "currency": invoice.currency,
             "doc_type": (invoice.extraction or {}).get("doc_type"), "part": invoice.part, "reason": worst[0]["message"] if worst else invoice.error, "open_checks": len(failed),
+            "issue": {"code": worst[0]["code"], "title": title(worst[0]["code"]), "detail": in_short(worst[0])} if worst else None,
             "scanned": any(p["source"] == "ocr" for p in (invoice.document or {}).get("pages", [])), "exported": exported}

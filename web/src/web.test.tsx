@@ -1,12 +1,14 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import type { Detail, Me, Value } from "./api";
+import type { Detail, Me, Status, Summary, Value } from "./api";
 import { amount, day, show } from "./format";
 import { Figures } from "./Figures";
+import { Inbox } from "./Inbox";
+import { Log } from "./Log";
 import { Results } from "./Results";
-import { ring } from "./marks";
-import { Review, headline } from "./Review";
+import type { Spot } from "./Pages";
+import { Review, headline, placed } from "./Review";
 import { Sum } from "./Sum";
 
 afterEach(cleanup);
@@ -39,9 +41,9 @@ const value = (kind: string, text: string | null, extra: Partial<Value> = {}): V
 const EVIL = '<img src=x onerror="alert(1)"> [a](javascript:alert(1))';
 const ACCOUNTS = [{ number: "5010", name: "Timber" }, { number: "6100", name: "Freight" }];
 const detail = (extra: Partial<Detail> = {}): Detail => ({
-  id: 1, ref: "R-0001", filename: EVIL, created_at: "2026-12-22T10:00:00+00:00", status: "needs_review", vendor: EVIL, number: "1", issue_date: null, total: "10.00", currency: "USD",
+  id: 1, ref: "R-0001", filename: EVIL, created_at: "2026-12-22T10:00:00+00:00", status: "needs_review", vendor: EVIL, number: "1", issue_date: null, due_date: null, total: "10.00", currency: "USD",
   doc_type: "invoice", reason: null, open_checks: 1, scanned: false, exported: [], version: 4, uploaded_by: "Cora", extractor: "offline rules", usage: null, decided_by: null, decided_at: null, decision_note: null,
-  pages: [{ number: 0, width: 600, height: 800, source: "text", rotation: 0, skew: 0 }], hidden: [], labels: {}, edits: [], exports: [],
+  pages: [{ number: 0, width: 600, height: 800, source: "text", rotation: 0, skew: 0 }], hidden: [], titles: {}, issue: null, labels: {}, edits: [], exports: [],
   part: null, coding: [], accounts: ACCOUNTS, matching: null, po_number: null, parent: null, parts: [], obstacle: null, needs_reason: true,
   checks: [{ code: "total", ok: false, message: EVIL, level: "review", fields: ["total"], equation: null }],
   extraction: { doc_type: "invoice", lines: [], taxes: [], fields: { vendor_name: value("text", EVIL), invoice_number: value("id", "1"), subtotal: value("money", "9.00"), total: value("money", "10.00"), currency: value("currency", "USD") } },
@@ -71,7 +73,7 @@ test("choosing a value marks its place, choosing it again corrects it", async ()
   const { container } = render(<Review id={1} me={manager} />);
   const total = await screen.findByRole("button", { name: "10.00" });
   await userEvent.click(total);
-  expect(container.querySelector("rect.chosen")?.getAttribute("data-path")).toBe("total");
+  expect(container.querySelector(".box.chosen")?.getAttribute("data-path")).toBe("total");
   await userEvent.click(screen.getByRole("button", { name: /10\.00/ }));
   await userEvent.clear(screen.getByRole("textbox", { name: /corrected/ }));
   await userEvent.type(screen.getByRole("textbox", { name: /corrected/ }), "9.00{Enter}");
@@ -81,9 +83,11 @@ test("choosing a value marks its place, choosing it again corrects it", async ()
 test("approving against a failed check needs a reason", async () => {
   const calls = serve(detail());
   render(<Review id={1} me={manager} />);
-  const approve = await screen.findByRole("button", { name: "Approve anyway" });
-  expect((approve as HTMLButtonElement).disabled).toBe(true);
-  await userEvent.type(screen.getByRole("textbox"), "Agreed with the vendor");
+  await userEvent.click(await screen.findByRole("button", { name: "Approve with a reason" }));
+  const approve = screen.getByRole("button", { name: "Approve anyway" }) as HTMLButtonElement;
+  expect(approve.disabled).toBe(true);
+  await userEvent.type(screen.getByRole("textbox", { name: /all right/ }), "Agreed with the vendor");
+  expect(approve.disabled).toBe(false);
   await userEvent.click(approve);
   expect(calls[0]).toEqual({ method: "POST", path: "/api/invoices/1/approve", body: { note: "Agreed with the vendor", version: 4 } });
 });
@@ -110,8 +114,9 @@ test("who cannot approve is told why, and can still reject", async () => {
   render(<Review id={1} me={manager} />);
   expect(await screen.findByText(/somebody else has to approve/)).toBeTruthy();
   expect(screen.queryByRole("button", { name: /Approve/ })).toBeNull();
-  await userEvent.type(screen.getByRole("textbox"), "Not ours");
   await userEvent.click(screen.getByRole("button", { name: "Reject" }));
+  await userEvent.type(screen.getByRole("textbox"), "Not ours");
+  await userEvent.click(screen.getByRole("button", { name: "Reject this invoice" }));
   expect(calls).toEqual([{ method: "POST", path: "/api/invoices/1/reject", body: { note: "Not ours", version: 4 } }]);
 });
 
@@ -156,8 +161,8 @@ test("the figures lead with what passed alone", async () => {
   vi.stubGlobal("fetch", async () => new Response(JSON.stringify(data)));
   const { container } = render(<Figures />);
   expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("7 of 12 documents passed without a person");
-  expect(container.querySelectorAll(".stacks li")).toHaveLength(4);
-  expect(screen.getByText(/38 of 40 lines/)).toBeTruthy();
+  expect(container.querySelectorAll(".stats div")).toHaveLength(4);
+  expect(screen.getByText(/38 of 40 lines/, { selector: "dd" })).toBeTruthy();
 });
 
 test("the accuracy page says so when nothing was measured, and marks what got through", async () => {
@@ -176,33 +181,64 @@ test("the accuracy page says so when nothing was measured, and marks what got th
   expect(screen.getByText("100 / 100").className).toBe("full");
 });
 
-test("a tick stands only where a check passed, a ring only where one failed", async () => {
+test("a check mark stands only where a check passed, a warning only where one failed", async () => {
   const check = (code: string, ok: boolean, fields: string[], level: "review" | "high" = "review") => ({ code, ok, message: `${code} says so.`, level, fields, equation: null });
-  serve(detail({ checks: [check("vendor", true, ["vendor_name"]), check("total", false, ["subtotal", "total"]), check("lines_sum", true, ["subtotal"]), check("evidence", true, [])] }));
+  serve(detail({ titles: { total: "It does not add up" }, checks: [check("vendor", true, ["vendor_name"]), check("total", false, ["subtotal", "total"]), check("lines_sum", true, ["subtotal"]), check("evidence", true, [])] }));
   const { container } = render(<Review id={1} me={manager} />);
   await screen.findByText("total says so.");
-  const marked = (kind: string) => [...container.querySelectorAll(`.mark-${kind} rect`)].map((x) => x.getAttribute("data-path"));
-  expect(marked("tick")).toEqual(["vendor_name"]);
-  expect(marked("review")).toEqual(["total"]); // the sum's result is ringed, not every part of it
-  expect(marked("none")).toEqual(["invoice_number", "subtotal", "currency"]); // read, and nothing vouches for them
-  expect([...container.querySelectorAll(".field .tick")].map((x) => x.textContent)).toEqual(["vendor says so."]);
+  const marked = (tone: string) => [...container.querySelectorAll(`.box.${tone}`)].map((x) => x.getAttribute("data-path"));
+  expect(marked("amber")).toEqual(["total"]); // the figure the sum is about, not every part of it
+  expect(marked("red")).toEqual([]);
+  expect(marked("read")).toEqual(["vendor_name", "invoice_number", "subtotal", "currency"]);
+  expect([...container.querySelectorAll(".proven")].map((x) => x.getAttribute("title"))).toEqual(["vendor says so."]);
+  expect(container.querySelector(".flag")?.textContent).toBe("It does not add up");
 });
 
-test("a corrected value is ticked beside the correction, not on the page that says otherwise", async () => {
+test("a changed account is shown next to the known one", async () => {
   const x = detail();
-  x.extraction!.fields.total = value("money", "12.00", { status: "corrected", raw: "10.00" });
-  serve({ ...x, checks: [{ code: "total", ok: true, message: "It adds up.", level: "review", fields: ["total"], equation: null }] });
+  x.extraction!.fields.bank_account = value("account", "XX20FAKE25210218523889");
+  const message = "The bank account is not the one on file, which ends in 8008. Call the vendor.";
+  serve({ ...x, titles: { bank_account: "Another bank account" }, checks: [{ code: "bank_account", ok: false, message, level: "high", fields: ["bank_account"], equation: null, compare: [["On this invoice", "XX20 … 3889"], ["On file", "ends in 8008"]] }] });
   const { container } = render(<Review id={1} me={manager} />);
-  await screen.findByRole("button", { name: "12.00" });
-  expect(container.querySelector(".mark-tick [data-path='total']")).toBeNull();
-  expect(container.querySelector(".totals .grand .tick")).toBeTruthy();
+  const alert = (await screen.findByText("Another bank account")).closest("li")!;
+  expect(alert.className).toContain("red");
+  expect([...alert.querySelectorAll(".compare div")].map((pair) => pair.textContent)).toEqual(["On this invoiceXX20 … 3889", "On fileends in 8008"]);
+  expect(alert.textContent).toContain("Call the vendor.");
+  expect(container.querySelector(".flag.red")?.textContent).toBe("Not the account on file");
+});
+
+const row = (id: number, status: Status, extra: Partial<Summary> = {}): Summary => ({
+  id, ref: `R-000${id}`, filename: `${id}.pdf`, created_at: "", status, vendor: `Vendor ${id}`, number: `N-${id}`, issue_date: "2026-11-04", due_date: "2026-12-04", total: "1234.50", currency: "USD", doc_type: "invoice",
+  reason: "It is odd.", open_checks: 1, scanned: false, exported: [], part: null, issue: { code: "total", title: "Does not add up", detail: "It is odd." }, ...extra,
+});
+
+test("the dangerous ones stand first, and the list can be searched and narrowed", async () => {
+  const rows = [row(4, "needs_review"), row(3, "ready"), row(2, "high_risk", { total: "99.00" }), row(1, "duplicate")];
+  const { container } = render(<Inbox me={manager} rows={rows} view="open" reload={async () => undefined} />);
+  const names = () => [...container.querySelectorAll(".rows .who b")].map((x) => x.textContent);
+  expect(names()).toEqual(["Vendor 2", "Vendor 4"]);
+  await userEvent.type(screen.getByRole("searchbox"), "1,234 vendor");
+  expect(names()).toEqual(["Vendor 4"]);
+  await userEvent.clear(screen.getByRole("searchbox"));
+  await userEvent.click(screen.getByRole("button", { name: /High risk/ }));
+  expect(names()).toEqual(["Vendor 2"]);
+  await userEvent.type(screen.getByRole("searchbox"), "nobody");
+  expect(screen.getByText(/Nothing here matches/)).toBeTruthy();
+});
+
+test("the arrows go through the waiting invoices in the order of the list", async () => {
+  serve(detail({ id: 1 }));
+  render(<Review id={1} me={manager} rows={[row(9, "needs_review"), row(5, "high_risk"), row(1, "needs_review")]} />);
+  expect(await screen.findByText("3 of 3")).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Previous" }).getAttribute("href")).toBe("#/invoice/9");
+  expect(screen.queryByRole("link", { name: "Next" })).toBeNull(); // nothing comes after it
 });
 
 test("pointing at a value or a fault lights its place", async () => {
   serve(detail({ checks: [{ code: "x", ok: false, message: "The total is odd.", level: "review", fields: ["total"], equation: null }] }));
   const { container } = render(<Review id={1} me={manager} />);
-  const lit = () => container.querySelector("rect.lit")?.getAttribute("data-path");
-  await userEvent.hover((await screen.findByText("The total is odd.")).closest("li")!);
+  const lit = () => container.querySelector(".box.lit")?.getAttribute("data-path");
+  await userEvent.hover((await screen.findByText("The total is odd")).closest("li")!);
   expect(lit()).toBe("total");
   await userEvent.hover(screen.getByRole("button", { name: "9.00" }));
   expect(lit()).toBe("subtotal");
@@ -217,12 +253,35 @@ test("a message is split after its first sentence and nowhere else", () => {
   expect(headline("Tax at 8.25% is wrong.")).toEqual(["Tax at 8.25% is wrong.", ""]);
 });
 
-test("the pencil draws the same ring for the same value, and it goes around the box", () => {
-  const path = ring("total", 100, 200, 50, 10);
-  expect(path).toBe(ring("total", 100, 200, 50, 10));
-  expect(path).not.toBe(ring("subtotal", 100, 200, 50, 10));
-  const numbers = path.match(/-?[\d.]+/g)!.map(Number);
-  const [xs, ys] = [0, 1].map((k) => numbers.filter((_, i) => i % 2 === k)) as [number[], number[]];
-  expect([Math.min(...xs) < 98, Math.max(...xs) > 152, Math.min(...ys) < 199, Math.max(...ys) > 211]).toEqual([true, true, true, true]);
-  expect(numbers.every(Number.isFinite)).toBe(true);
+test("a flag that would cover another value moves to the margin, and two of them keep apart", () => {
+  const spot = (path: string, x0: number, x1: number, y: number, flag?: string): Spot => ({ path, label: path, place: { page: 0, x0, x1, y0: y, y1: y + 0.015 }, tone: "amber", flag });
+  const [account, quantity, price, total] = placed([spot("account", 0.1, 0.4, 0.1, "Not on file"), spot("quantity", 0.5, 0.52, 0.4, "More than ordered"), spot("price", 0.6, 0.7, 0.4), spot("total", 0.85, 0.95, 0.43, "Adds up to 5.00")]);
+  expect(account!.margin).toBeUndefined();
+  expect(price!.margin).toBeUndefined();
+  expect(quantity!.margin).toBeCloseTo(0.4075);
+  expect(total!.margin).toBeCloseTo(0.4775);
+  const worse = placed([spot("total", 0.8, 0.9, 0.4, "Adds up to 5.00"), { ...spot("hidden.0", 0.81, 0.9, 0.401, "The file says 9.00"), tone: "red" }]);
+  expect(worse.map((x) => x.flag)).toEqual([undefined, "The file says 9.00"]);
+});
+
+test("the page tells what a person made of its print, and what the data says against it", async () => {
+  const x = detail();
+  const place = (y0: number) => ({ page: 0, x0: 0.1, y0, x1: 0.4, y1: y0 + 0.02 });
+  x.extraction!.fields.total = { ...value("money", "12.00", { status: "corrected" }), places: [place(0.5)] };
+  serve({ ...x, titles: { einvoice_differs: "The data differs" }, checks: [{ code: "einvoice_differs", ok: false, message: "It differs.", level: "high", fields: ["bank_account"], equation: null, compare: [["In the data", "XX78 … 0555"], ["On the page", "XX63 … 5005"]], places: [place(0.8)] }] });
+  const { container } = render(<Review id={1} me={manager} />);
+  await screen.findByText("The data differs");
+  expect(container.querySelector(".flag.read")?.textContent).toBe("Corrected to 12.00");
+  expect(container.querySelector(".flag.red")?.textContent).toBe("The data says XX78 … 0555");
+  await userEvent.click(screen.getByRole("button", { name: "Show on the page" }));
+  expect(container.querySelector(".box.chosen")?.getAttribute("data-path")).toBe("against.0");
+});
+
+test("the log is told in words", async () => {
+  const entries = [{ id: 2, at: "", user: "system", action: "checked", invoice: "R-0001", result: "high_risk", says: EVIL }, { id: 1, at: "", user: "m", action: "signed in", invoice: null, result: null, says: "" }];
+  vi.stubGlobal("fetch", async () => new Response(JSON.stringify({ problem: null, entries })));
+  const { container } = render(<Log />);
+  expect((await screen.findByText("High risk")).className).toBe("pill red");
+  expect(screen.getByText("Signed in")).toBeTruthy();
+  expect(container.querySelector("img")).toBeNull();
 });
