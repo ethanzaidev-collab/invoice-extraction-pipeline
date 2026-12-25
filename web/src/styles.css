@@ -136,12 +136,27 @@ input, textarea { background: var(--paper); border: 1px solid var(--soft); borde
 .lines td { padding: 1px 0; border-bottom: 1px solid var(--faint); vertical-align: baseline; }
 .lines td:first-child .cell { font-family: var(--text); text-align: left; }
 .lines .num { white-space: nowrap; }
+.lines .remove, .totals .remove { width: 1.6rem; text-align: right; }
+.remove button { color: var(--soft); text-decoration: none; padding: 0 4px; }
+.remove button:hover { color: var(--red); }
+.under { padding: 8px 8px 0; }
 .totals { margin-left: auto; }
+.totals th .cell { padding: 0 2px; }
 .totals th { padding: 2px 6px 2px 0; }
 .totals td { text-align: right; padding: 1px 0; font-family: var(--figures); }
 .totals .sign { color: var(--soft); padding: 0 6px 0 26px; }
 .totals .grand > * { border-top: 2px solid var(--ink); font-weight: 700; color: var(--ink); }
 .totals .off .cell { padding-block: 0; }
+
+.scores { background: var(--paper); margin-top: 20px; }
+.scores + .scores { margin-top: 28px; }
+.scores th, .scores td { padding: 7px 18px 7px 14px; border-bottom: 1px solid var(--faint); }
+.scores td { font-family: var(--figures); text-align: right; white-space: nowrap; word-spacing: -0.35ch; }
+.scores thead th + th { text-align: right; }
+.scores td.full { color: var(--soft); }
+.scores td.short { font-weight: 700; }
+.scores td.missed { color: var(--red); font-weight: 700; }
+.scores tbody th { color: var(--ink); }
 
 .decide { display: grid; grid-template-columns: auto auto 1fr; gap: 12px; border-top: 1px solid var(--rule); padding-top: 18px; }
 .decide label { grid-column: 1 / -1; display: grid; gap: 5px; }

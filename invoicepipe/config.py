@@ -14,6 +14,14 @@ def _int(name: str, default: int) -> int:
     return int(os.environ.get(name) or default)
 
 
+def _masks(text: str) -> frozenset[str]:
+    """A misspelt name must not quietly send what was meant to be hidden."""
+    names = frozenset(x.strip().lower() for x in text.split(",") if x.strip() and x.strip().lower() not in ("off", "none"))
+    if unknown := names - {"accounts", "emails", "phones"}:
+        raise SystemExit(f"MASK_BEFORE_SENDING does not know {', '.join(sorted(unknown))}. Use accounts, emails, phones or off.")
+    return names
+
+
 @dataclass(frozen=True)
 class Settings:
     database_url: str = field(default_factory=lambda: os.environ.get("DATABASE_URL") or f"sqlite:///{ROOT / 'var' / 'invoices.db'}")
@@ -24,6 +32,10 @@ class Settings:
     ocr_threads: int = field(default_factory=lambda: _int("OCR_THREADS", 4))
     buyer_name: str = field(default_factory=lambda: os.environ.get("BUYER_NAME") or "Quillfennel Interiors Inc.")
     as_of: str = field(default_factory=lambda: os.environ.get("AS_OF_DATE") or "")
+    llm_model: str = field(default_factory=lambda: os.environ.get("LLM_MODEL") or "")
+    llm_effort: str = field(default_factory=lambda: os.environ.get("LLM_EFFORT") or "")
+    masks: frozenset[str] = field(default_factory=lambda: _masks(os.environ.get("MASK_BEFORE_SENDING", "accounts,emails,phones")))
+    ledger: str = field(default_factory=lambda: (os.environ.get("LEDGER") or "demo").strip().lower())
     ledger_url: str = field(default_factory=lambda: os.environ.get("LEDGER_URL") or "http://127.0.0.1:8231")
 
     @property

@@ -12,6 +12,8 @@ from dataclasses import dataclass
 from typing import Any
 
 from invoicepipe import values as v
+from invoicepipe.accounts import find_accounts
+from invoicepipe.extract import Extracted
 from invoicepipe.words import Document, Word
 
 SUFFIX = {"inc.", "inc", "ltd", "ltd.", "llc", "gmbh", "co.", "ag"}
@@ -84,18 +86,19 @@ def _item(words: list[Word] | None, value: str | None = None) -> dict[str, Any] 
 
 class OfflineExtractor:
     name = "offline rules"
+    offline = True
 
     def __init__(self, buyer_name: str):
         self.buyer = buyer_name.casefold()
 
-    def extract(self, doc: Document) -> dict[str, Any]:
+    def extract(self, doc: Document) -> Extracted:
         _page_ratio.clear()
         _page_ratio.update({p.number: p.height / p.width for p in doc.pages})
         rows: dict[int, list[Word]] = {}
         for word in doc.words:
             rows.setdefault(word.line, []).append(word)
         lines = [Line(row) for row in rows.values()]
-        fields: dict[str, Any] = {"vendor_name": self._vendor(lines), "bank_account": self._account(lines, doc), "po_number": self._order(doc)}
+        fields: dict[str, Any] = {"vendor_name": self._vendor(lines), "bank_account": self._account(doc), "po_number": self._order(doc)}
         table_end, items, left = self._table(lines)
         for name in ("invoice_number", "issue_date", "due_date", "vendor_tax_id"):
             fields[name] = self._labelled(name, lines)
@@ -105,7 +108,7 @@ class OfflineExtractor:
         fields["currency"] = self._currency(doc)
         if fields.get("tax_total") is None and len(taxes) == 1:
             fields["tax_total"] = taxes[0]["amount"]
-        return {"doc_type": "credit_note" if credit else "invoice", "fields": {k: x for k, x in fields.items() if x}, "lines": items, "taxes": taxes}
+        return Extracted({"doc_type": "credit_note" if credit else "invoice", "fields": {k: x for k, x in fields.items() if x}, "lines": items, "taxes": taxes})
 
     def _vendor(self, lines: list[Line]) -> dict | None:
         found: list[tuple[float, list[Word]]] = []
@@ -124,28 +127,9 @@ class OfflineExtractor:
         _, name = max(found, key=lambda x: x[0])
         return _item(name, _text(name).rstrip(","))
 
-    def _account(self, lines: list[Line], doc: Document) -> dict | None:
-        for index, line in enumerate(lines):
-            for start, word in enumerate(line.words):
-                if not re.search(r"(?:^|[a-z:])[A-Z]{2}\d{2}$", word.text):
-                    continue
-                part = [word]
-                for later in line.words[start + 1 :]:
-                    if not re.fullmatch(r"[A-Z0-9]{1,4}\.?", later.text) or later.x0 - part[-1].x1 > 2 * word.height:
-                        break
-                    part.append(later)
-                for below in lines[index + 1 : index + 5]:  # narrow columns wrap the number
-                    if below.words[0].y0 - part[-1].y0 > 2.4 * word.height:
-                        break
-                    rest = [w for w in below.words if abs(w.x0 - word.x0) < 0.12 and re.fullmatch(r"[A-Z0-9]{2,4}", w.text) and w.page == word.page]
-                    if len(_text(part).replace(" ", "")) >= 22:
-                        break
-                    if rest and rest[0].x0 - word.x0 < 0.01:
-                        part += rest
-                account = re.sub(r"[^A-Z0-9]", "", re.sub(r"^.*(?=[A-Z]{2}\d{2}$)", "", part[0].text) + "".join(w.text for w in part[1:]))
-                if len(account) >= 14:
-                    return _item(part, account)
-        return None
+    def _account(self, doc: Document) -> dict | None:
+        found = find_accounts(doc)
+        return _item(*found[0]) if found else None
 
     def _order(self, doc: Document) -> dict | None:
         for word in doc.words:

@@ -169,11 +169,11 @@ def build(spec: Spec) -> Invoice:
     discount = cents(subtotal * percent / 100) if spec.discount else None
     shipping = _price(rng, "12", "95") * sign if spec.shipping else None
 
-    # Discount and shipping are taxed at the main rate.
+    # Discount and shipping are taxed at the main rate, or at the only rate there is.
     bases: dict[Decimal, Decimal] = {}
     for line in lines:
         bases[line.tax_rate] = bases.get(line.tax_rate, Decimal(0)) + line.amount
-    main = Decimal(vendor.tax_rates[0])
+    main = Decimal(vendor.tax_rates[0]) if Decimal(vendor.tax_rates[0]) in bases else next(iter(bases))
     if discount or shipping:
         bases[main] = bases.get(main, Decimal(0)) - (discount or 0) + (shipping or 0)
     taxes = tuple(Tax(r, bases[r], cents(bases[r] * r / 100)) for r in sorted(bases, reverse=True))

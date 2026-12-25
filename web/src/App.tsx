@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { type DemoUser, type Me, get, send } from "./api";
+import { type Demo, type DemoUser, type Me, get, send } from "./api";
 import { Inbox } from "./Inbox";
 import { Log } from "./Log";
+import { Results } from "./Results";
 import { Review } from "./Review";
 
 const readRoute = () => window.location.hash.replace(/^#\/?/, "");
@@ -9,11 +10,11 @@ const readRoute = () => window.location.hash.replace(/^#\/?/, "");
 export function App() {
   const [me, setMe] = useState<Me | null | undefined>(undefined);
   const [route, setRoute] = useState(readRoute);
-  const [demo, setDemo] = useState<{ extractor: string; users: DemoUser[] } | null>(null);
+  const [demo, setDemo] = useState<Demo | null>(null);
 
   useEffect(() => {
     get<Me | null>("/api/session").then(setMe, () => setMe(null));
-    get<{ extractor: string; users: DemoUser[] }>("/api/demo").then(setDemo, () => setDemo({ extractor: "", users: [] }));
+    get<Demo>("/api/demo").then(setDemo, () => setDemo({ extractor: "", offline: false, masks: [], ledger: "demo", users: [] }));
     const changed = () => setRoute(readRoute());
     window.addEventListener("hashchange", changed);
     return () => window.removeEventListener("hashchange", changed);
@@ -34,11 +35,12 @@ export function App() {
       <header className="bar">
         <a className="home" href="#/">Invoices</a>
         {me.can.includes("audit") && <a href="#/log" aria-current={route === "log" ? "page" : undefined}>Activity log</a>}
-        {demo.extractor.startsWith("offline") && <span className="mode">Offline mode: values are found by fixed rules for the sample layouts, not by a language model</span>}
+        <a href="#/accuracy" aria-current={route === "accuracy" ? "page" : undefined}>Accuracy</a>
+        <span className="mode">{demo.offline ? "Offline mode: values are found by fixed rules for the sample layouts, not by a language model" : `Values are found by ${demo.extractor} and checked in code`}</span>
         <span className="who">{me.name}, {me.role}</span>
         <button className="plain" onClick={signOut}>Switch user</button>
       </header>
-      {opened ? <Review key={opened[1]} id={Number(opened[1])} me={me} /> : route === "log" && me.can.includes("audit") ? <Log /> : <Inbox me={me} />}
+      {opened ? <Review key={opened[1]} id={Number(opened[1])} me={me} /> : route === "log" && me.can.includes("audit") ? <Log /> : route === "accuracy" ? <Results /> : <Inbox me={me} />}
     </div>
   );
 }

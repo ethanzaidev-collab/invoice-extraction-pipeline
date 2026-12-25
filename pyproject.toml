@@ -30,4 +30,6 @@ filterwarnings = ["error::DeprecationWarning:invoicepipe", "error::DeprecationWa
 [tool.ruff.lint.per-file-ignores]
 "synth/layouts.py" = ["E501"]  # HTML
 "invoicepipe/ledger_app.py" = ["E501"]
+"invoicepipe/extract/prompt.py" = ["E501"]  # one rule per line reads better
 "tests/*" = ["S"]
+"tools/*" = ["S310", "S314"]  # fetches one pinned file from Intuit's repository

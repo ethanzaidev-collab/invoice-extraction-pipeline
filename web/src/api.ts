@@ -13,12 +13,13 @@ export interface Check { code: string; ok: boolean; message: string; level: "rev
 export interface Page { number: number; width: number; height: number; source: string; rotation: number; skew: number }
 export interface Hidden extends Place { kind: "hidden" | "mismatch"; text: string; reason: string }
 export interface Detail extends Summary {
-  version: number; uploaded_by: string; extractor: string | null; decided_by: string | null; decided_at: string | null; decision_note: string | null;
+  version: number; uploaded_by: string; extractor: string | null; usage: { input_tokens?: number; output_tokens?: number; seconds?: number } | null; decided_by: string | null; decided_at: string | null; decision_note: string | null;
   pages: Page[]; hidden: Hidden[]; checks: Check[]; labels: Record<string, string>;
   extraction: { doc_type: string; fields: Record<string, Value>; lines: Record<string, Value>[]; taxes: Record<string, Value>[] } | null;
   edits: { at: string; user: string; field: string; old: string | null; new: string | null }[];
   exports: { target: string; at: string; remote_id: string | null }[];
 }
+export interface Demo { extractor: string; offline: boolean; masks: string[]; ledger: string; users: DemoUser[] }
 export interface LogEntry { id: number; at: string; user: string; action: string; invoice: string | null; detail: Record<string, unknown> }
 
 export class ApiError extends Error {

@@ -214,7 +214,7 @@ def vendors(invoices: list[Invoice]) -> list[dict]:
         history = [_plain(cents(low + (high - low) * Decimal(rng.randrange(0, 101)) / 100)) for _ in range(11)] + [_plain(cents(high))]
         numbers = [v.number_format.format(n=rng.randrange(101, 9899), year=2026, yy="26", month=rng.randrange(1, 8)) for _ in range(4)]
         out.append({"id": v.id, "name": v.name, "country": v.country, "currency": v.currency, "tax_id": v.tax_id,
-                    "bank_account": v.bank_account, "email": f"billing@{v.domain}", "terms_days": v.terms_days, "past_totals": history, "past_numbers": numbers})
+                    "bank_account": v.bank_account, "email": f"billing@{v.domain}", "terms_days": v.terms_days, "past_totals": history, "past_numbers": numbers, "past_credit_numbers": [f"CN-{n}" for n in numbers[:2]]})
     return out
 
 

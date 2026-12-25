@@ -6,8 +6,9 @@ import argparse
 import threading
 
 import uvicorn
+from dotenv import load_dotenv
 
-from invoicepipe.config import Settings
+from invoicepipe.config import ROOT, Settings
 
 
 def main() -> None:
@@ -18,6 +19,8 @@ def main() -> None:
     serve.add_argument("--ledger-port", type=int, default=8231)
     args = parser.parse_args()
 
+    load_dotenv(ROOT / ".env")
+
     from invoicepipe.api import WEB, create_app
     from invoicepipe.ledger_app import create_app as create_ledger
 
@@ -26,6 +29,7 @@ def main() -> None:
     app = create_app(Settings(ledger_url=f"http://127.0.0.1:{args.ledger_port}"))
     if not WEB.is_dir():
         print("The web page is not built yet. Run: npm --prefix web ci && npm --prefix web run build")
+    print(f"Values are found by: {app.state.service.extractor.name}")
     print(f"Invoice pipeline: http://127.0.0.1:{args.port}   Demo ledger: http://127.0.0.1:{args.ledger_port}")
     uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning")
 

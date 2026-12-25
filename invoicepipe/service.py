@@ -26,8 +26,8 @@ from sqlalchemy.orm import Session, sessionmaker
 from invoicepipe import audit, checks, values
 from invoicepipe.config import Settings
 from invoicepipe.db import Accepted, Edit, Export, Invoice, PurchaseOrder, User, Vendor, now
-from invoicepipe.extract import Extractor
-from invoicepipe.ground import FIELDS, LINE_FIELDS, TAX_FIELDS, Extraction, canonical, ground
+from invoicepipe.extract import Extracted, Extractor, ExtractorError
+from invoicepipe.ground import FIELDS, LINE_FIELDS, MAX_LINES, TAX_FIELDS, Extraction, Value, canonical, ground
 from invoicepipe.reader import Unreadable, sniff
 from invoicepipe.sandbox import read_file
 from invoicepipe.words import Document
@@ -102,7 +102,7 @@ class Service:
         """Read, extract, check and route one invoice."""
         return self.decide(invoice_id, self.read(invoice_id))
 
-    def read(self, invoice_id: int) -> tuple[Document, Any] | str:
+    def read(self, invoice_id: int) -> tuple[Document, Extracted] | str:
         """The slow half: open the file in the sandbox and ask the extractor. Returns an error text on failure."""
         with self.sessions.begin() as session:
             invoice = session.get(Invoice, invoice_id)
@@ -119,29 +119,32 @@ class Service:
             return str(error)
         try:
             return doc, self.extractor.extract(doc)
+        except ExtractorError as error:
+            return str(error)
         except Exception:  # an extractor may fail in any way; the invoice then goes to a person
             log.exception("extractor failed on invoice %s", invoice_id)
             return "The extractor stopped with an error."
 
-    def decide(self, invoice_id: int, result: tuple[Document, Any] | str) -> str:
+    def decide(self, invoice_id: int, result: tuple[Document, Extracted] | str) -> str:
         """The careful half: ground the answer, run the checks, set the status."""
         if isinstance(result, str):
             return "gone" if result == "gone" else self._fail(invoice_id, result)
-        doc, answer = result
+        doc, found = result
         with _deciding, self.sessions.begin() as session:
             invoice = session.get(Invoice, invoice_id)
             if invoice is None:
                 return "gone"
-            invoice.document, invoice.extractor = doc.to_json(), self.extractor.name
+            invoice.document, invoice.extractor, invoice.usage = doc.to_json(), self.extractor.name, found.usage or None
+            invoice.error = None
             vendors = [v.data for v in session.scalars(select(Vendor).order_by(Vendor.id))]
-            first = ground(answer, doc)
+            first = ground(found.answer, doc, masked=found.masked)
             vendor, _ = checks.match_vendor(first.fields["vendor_name"].value, first.fields["vendor_tax_id"].value, vendors)
-            route = self._check(session, invoice, ground(answer, doc, checks.hints_for(vendor)))
+            route = self._check(session, invoice, ground(found.answer, doc, checks.hints_for(vendor), found.masked))
             if route == "ready" and not self._accept(session, invoice):
                 route = "duplicate"
             invoice.status = route
             failed = sorted({c["code"] for c in invoice.checks if not c["ok"]})
-            audit.write(session, SYSTEM, "checked", invoice.ref, result=route, extractor=self.extractor.name, failed=failed)
+            audit.write(session, SYSTEM, "checked", invoice.ref, result=route, extractor=self.extractor.name, failed=failed, **found.usage)
             return route
 
     def work(self, stop: threading.Event, readers: int = 3) -> None:
@@ -199,11 +202,11 @@ class Service:
 
     # Reviewing
 
-    def _open(self, session: Session, invoice_id: int, version: int | None) -> Invoice:
+    def _open(self, session: Session, invoice_id: int, version: int | None, also: tuple[str, ...] = ()) -> Invoice:
         invoice = session.get(Invoice, invoice_id, with_for_update=True)
         if invoice is None:
             raise Refused("There is no such invoice.", 404)
-        if invoice.status not in (*OPEN, "duplicate"):
+        if invoice.status not in (*OPEN, "duplicate", *also):
             raise Refused(f"This invoice is {invoice.status.replace('_', ' ')} and can no longer be changed.")
         if version is not None and version != invoice.version:
             raise Refused("Somebody else changed this invoice in the meantime. Reload it and look again.")
@@ -240,6 +243,45 @@ class Service:
             invoice.status = route if route != "ready" else "needs_review"
             invoice.version += 1
             audit.write(session, user.email, "corrected", invoice.ref, field=path, old=old, new=new)
+
+    def change_rows(self, user: User, invoice_id: int, table: str, index: int | None, version: int | None = None) -> None:
+        """Add an empty line or tax row at the end (no index), or remove the one with this index."""
+        need(user, "edit")
+        spec = {"lines": LINE_FIELDS, "taxes": TAX_FIELDS}.get(table)
+        if spec is None:
+            raise Refused("There is no such table.", 422)
+        with _deciding, self.sessions.begin() as session:
+            invoice = self._open(session, invoice_id, version)
+            extraction = Extraction.from_json(invoice.extraction)
+            rows = getattr(extraction, table)
+            if index is None:
+                if len(rows) >= MAX_LINES:
+                    raise Refused("There are too many rows already.", 422)
+                rows.append({name: Value(kind) for name, kind in spec.items()})
+                path, old, new = f"{table}.{len(rows) - 1}", None, "added"
+            else:
+                if not 0 <= index < len(rows):
+                    raise Refused("There is no such row.", 422)
+                gone = rows.pop(index)
+                path, old, new = f"{table}.{index}", "; ".join(x.value for x in gone.values() if x.value)[:300] or "empty", None
+            session.add(Edit(invoice_id=invoice.id, user=user.email, path=path, old=old, new=new))
+            route = self._check(session, invoice, extraction)
+            invoice.status = route if route != "ready" else "needs_review"
+            invoice.version += 1
+            audit.write(session, user.email, "corrected", invoice.ref, field=path, old=old, new=new)
+
+    def retry(self, user: User, invoice_id: int) -> None:
+        """Read a file again that could not be processed, for example because the model was out of reach."""
+        need(user, "upload")
+        with self.sessions.begin() as session:
+            invoice = session.get(Invoice, invoice_id, with_for_update=True)
+            if invoice is None:
+                raise Refused("There is no such invoice.", 404)
+            if invoice.status != "failed":
+                raise Refused("Only a file that could not be read can be tried again.")
+            invoice.status, invoice.error = "received", None
+            invoice.version += 1
+            audit.write(session, user.email, "retried", invoice.ref)
 
     @staticmethod
     def _target(extraction: Extraction, path: str):
@@ -279,7 +321,7 @@ class Service:
         if len(note) < 3:
             raise Refused("Say why the invoice is rejected.", 422)
         with self.sessions.begin() as session:
-            invoice = self._open(session, invoice_id, version)
+            invoice = self._open(session, invoice_id, version, also=("failed",))
             invoice.status, invoice.decided_by, invoice.decided_at, invoice.decision_note = "rejected", user.email, now(), note
             invoice.version += 1
             audit.write(session, user.email, "rejected", invoice.ref, note=note)

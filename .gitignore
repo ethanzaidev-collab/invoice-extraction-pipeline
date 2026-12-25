@@ -11,6 +11,8 @@ node_modules/
 __pycache__/
 *.pyc
 var/
+quickbooks.json
+eval/live_run_*.json
 web/dist/
 .pytest_cache/
 .ruff_cache/

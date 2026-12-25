@@ -50,6 +50,7 @@ class Invoice(Base):
     document: Mapped[dict[str, Any] | None]
     extraction: Mapped[dict[str, Any] | None]
     checks: Mapped[list[Any] | None]
+    usage: Mapped[dict[str, Any] | None]
     vendor_id: Mapped[str | None] = mapped_column(String(20))
     number: Mapped[str | None] = mapped_column(String(80))
     issue_date: Mapped[str | None] = mapped_column(String(10))

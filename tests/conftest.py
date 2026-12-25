@@ -13,8 +13,14 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from invoicepipe.config import Settings  # noqa: E402
+from invoicepipe.extract import Extracted  # noqa: E402
 from invoicepipe.ground import FIELDS, LINE_FIELDS, TAX_FIELDS, Extraction, Value  # noqa: E402
 from invoicepipe.words import Document  # noqa: E402
+
+# Tests never reach a provider, whatever keys the person running them has.
+for name in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "LLM_MODEL", "LLM_EFFORT", "MASK_BEFORE_SENDING", "LEDGER", "BUYER_NAME", "AS_OF_DATE", "DATABASE_URL"):
+    os.environ.pop(name, None)
+os.environ["LLM_PROVIDER"] = "offline"
 
 DATA = ROOT / "data"
 TODAY = "2026-12-22"
@@ -95,9 +101,9 @@ def readings(samples):
 
     extractor = OfflineExtractor("Quillfennel Interiors Inc.")
     out = {}
-    for key in ("S-01", "S-02", "S-05", "S-07", "S-08"):
+    for key in ("S-01", "S-02", "S-04", "S-05", "S-07", "S-08", "S-09", "S-10"):
         doc = read((DATA / "samples" / samples[key]["file"]).read_bytes(), Limits())
-        out[key] = (doc.to_json(), extractor.extract(doc))
+        out[key] = (doc.to_json(), extractor.extract(doc).answer)
     return out
 
 
@@ -132,6 +138,6 @@ def receive(service, people, samples, readings):
         data = (DATA / "samples" / samples[key]["file"]).read_bytes() + salt
         number = service.upload(people["clerk"], samples[key]["file"], data)
         doc, answer = readings[key]
-        return number, service.decide(number, (Document.from_json(copy.deepcopy(doc)), copy.deepcopy(answer)))
+        return number, service.decide(number, (Document.from_json(copy.deepcopy(doc)), Extracted(copy.deepcopy(answer))))
 
     return put

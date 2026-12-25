@@ -111,7 +111,7 @@ def canonical(kind: str, text: str, hints: Hints = Hints()) -> tuple[str | None,
         return (found[0], "") if found else (None, "does not look like an account number")
     body = v.clean(text).strip(" ,;|")
     if kind == "id":
-        body = body.strip(".:")
+        body = body.strip(".:# ")
         return (body, "") if re.search(r"\d", body) and len(body) <= 40 else (None, "does not look like a number or code")
     return (body, "") if body else (None, "is empty")
 
@@ -143,7 +143,7 @@ def _places(words: list[Word]) -> list[dict[str, float]]:
              "x1": round(max(w.x1 for w in row), 5), "y1": round(max(w.y1 for w in row), 5)} for (page, _), row in boxes.items()]
 
 
-def ground_value(kind: str, item: Any, words: dict[int, Word], hints: Hints = Hints()) -> Value:
+def ground_value(kind: str, item: Any, words: dict[int, Word], hints: Hints = Hints(), masked: frozenset[int] = frozenset()) -> Value:
     if item is None or item == {}:
         return Value(kind)
     if not isinstance(item, dict):
@@ -169,7 +169,11 @@ def ground_value(kind: str, item: Any, words: dict[int, Word], hints: Hints = Hi
         out.value, out.status, out.note = guess, "unconfirmed", f'"{raw[:60]}" {reason}.'
         return out
     out.value = reading
-    if answer and (guess is None or not _agree(kind, reading, guess)):
+    hidden = kind == "account" and any(w.id in masked for w in used)  # it was only asked to point at this one
+    if not answer and kind != "text" and not hidden:
+        out.status, out.note = "unconfirmed", "The extractor pointed at this place without saying what it reads there."
+        return out
+    if answer and not hidden and (guess is None or not _agree(kind, reading, guess)):
         out.status, out.note = "unconfirmed", f'The page says "{raw[:60]}", the extractor answered "{answer[:60]}".'
         return out
     doubts = [w for w in used if w.doubt]
@@ -181,7 +185,7 @@ def ground_value(kind: str, item: Any, words: dict[int, Word], hints: Hints = Hi
     return out
 
 
-def ground(answer: Any, doc: Document, hints: Hints = Hints()) -> Extraction:
+def ground(answer: Any, doc: Document, hints: Hints = Hints(), masked: frozenset[int] = frozenset()) -> Extraction:
     """Check a whole answer. Anything of the wrong shape is noted and left out, never raised."""
     words = doc.by_id()
     out = Extraction()
@@ -197,7 +201,7 @@ def ground(answer: Any, doc: Document, hints: Hints = Hints()) -> Extraction:
     if unknown:
         out.problems.append("Ignored unknown fields: " + ", ".join(unknown[:5]))
     for name, kind in FIELDS.items():
-        out.fields[name] = ground_value(kind, fields.get(name), words, hints)
+        out.fields[name] = ground_value(kind, fields.get(name), words, hints, masked)
     for name, spec, target in (("lines", LINE_FIELDS, out.lines), ("taxes", TAX_FIELDS, out.taxes)):
         rows = answer.get(name) or []
         if not isinstance(rows, list):
@@ -207,7 +211,7 @@ def ground(answer: Any, doc: Document, hints: Hints = Hints()) -> Extraction:
             if not isinstance(row, dict):
                 out.problems.append(f"One of the {name} is malformed.")
                 continue
-            target.append({key: ground_value(kind, row.get(key), words, hints) for key, kind in spec.items()})
+            target.append({key: ground_value(kind, row.get(key), words, hints, masked) for key, kind in spec.items()})
     # A discount is stored as the amount taken off, however the vendor writes its sign.
     discount = out.fields["discount"]
     if discount.value is not None:

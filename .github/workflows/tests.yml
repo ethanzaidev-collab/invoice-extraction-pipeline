@@ -38,6 +38,8 @@ jobs:
         run: ruff check .
       - name: Tests on SQLite
         run: python -m pytest
+      - name: Development set through the real checks
+        run: python eval/replay_eval.py --offline --split dev --min-total 115
       - name: Rules and routes on PostgreSQL
         run: python -m pytest tests/test_service.py tests/test_api.py
         env:

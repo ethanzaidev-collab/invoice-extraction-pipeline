@@ -45,6 +45,20 @@ def test_an_invented_number_is_never_confirmed():
         assert one("total", {"value": value, "words": [2]}).status == "unconfirmed", value
 
 
+def test_pointing_without_saying_what_is_there_is_not_enough():
+    for value in ("", None):
+        found = one("total", {"value": value, "words": [2]})
+        assert (found.value, found.status) == ("1234.50", "unconfirmed")
+
+
+def test_only_an_account_is_excused_when_the_word_was_masked():
+    """Masked words were never shown, so the extractor cannot repeat them. For an account that is meant to be, an amount has to be typed in by a person."""
+    doc = page("Total", "1234", "XX27TEST00000000004004")
+    found = ground({"fields": {"total": {"value": "****", "words": [2]}, "bank_account": {"value": "****", "words": [3]}}}, doc, masked=frozenset({2, 3})).fields
+    assert found["total"].status == "unconfirmed"
+    assert (found["bank_account"].value, found["bank_account"].status) == ("XX27TEST00000000004004", "confirmed")
+
+
 def test_part_of_an_invoice_number_is_not_enough():
     assert one("invoice_number", {"value": "4321", "words": [4]}).status == "unconfirmed"
     glued = page("Invoice", "no.VL2026/3060")

@@ -248,10 +248,64 @@ def test_an_extractor_that_fails_sends_the_file_to_a_person(service, people, sam
 def test_a_useless_answer_never_passes(service, people, receive, samples, readings, answer):
     from conftest import DATA
 
+    from invoicepipe.extract import Extracted
     from invoicepipe.words import Document
 
     number = service.upload(people["clerk"], "a.pdf", (DATA / "samples" / samples["S-01"]["file"]).read_bytes())
-    assert service.decide(number, (Document.from_json(readings["S-01"][0]), answer)) != "ready"
+    assert service.decide(number, (Document.from_json(readings["S-01"][0]), Extracted(answer))) != "ready"
+
+
+def test_a_failed_file_can_be_tried_again_or_rejected(service, people, samples, monkeypatch):
+    from conftest import DATA
+
+    from invoicepipe.extract import ExtractorError
+
+    data = (DATA / "samples" / samples["S-01"]["file"]).read_bytes()
+    number = service.upload(people["clerk"], "a.pdf", data)
+
+    def busy(doc):
+        raise ExtractorError("The provider is limiting requests at the moment. Try again later.")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(service.extractor, "extract", busy)
+        assert service.process(number) == "failed"
+    assert "limiting requests" in get(service, number).error
+    with pytest.raises(Refused):
+        service.retry(people["auditor"], number)
+    service.retry(people["clerk"], number)
+    assert service.process(number) == "ready" and get(service, number).error is None
+    with pytest.raises(Refused, match="could not be read"):
+        service.retry(people["clerk"], number)
+    broken = service.upload(people["clerk"], "b.pdf", b"%PDF-1.4 nothing")
+    assert service.process(broken) == "failed"
+    service.reject(people["reviewer"], broken, "Not a real file")
+    assert get(service, broken).status == "rejected"
+
+
+def test_a_missing_line_can_be_added_and_an_extra_one_removed(service, people, samples, readings):
+    from conftest import DATA
+
+    from invoicepipe.extract import Extracted
+    from invoicepipe.words import Document
+
+    doc, answer = readings["S-01"]
+    short = {**answer, "lines": answer["lines"][1:]}
+    number = service.upload(people["clerk"], "a.pdf", (DATA / "samples" / samples["S-01"]["file"]).read_bytes())
+    assert service.decide(number, (Document.from_json(doc), Extracted(short))) == "needs_review"
+    ravi = people["reviewer"]
+    service.change_rows(ravi, number, "lines", None)
+    last = len(short["lines"])
+    for name, value in samples["S-01"]["lines"][0].items():
+        if value["value"] is not None:
+            service.correct(ravi, number, f"lines.{last}.{name}", value["value"])
+    assert all(c["ok"] for c in get(service, number).checks)
+    service.change_rows(ravi, number, "lines", 0)
+    assert not all(c["ok"] for c in get(service, number).checks)
+    for table, index in (("lines", 99), ("fields", None), ("lines", -1)):
+        with pytest.raises(Refused):
+            service.change_rows(ravi, number, table, index)
+    with pytest.raises(Refused):
+        service.change_rows(people["clerk"], number, "lines", None)
 
 
 @pytest.mark.parametrize(("name", "shown"), [("../../etc/passwd", "passwd"), ("C:\\x\\bill.pdf", "bill.pdf"), ("a\u202efdp.exe", "afdp.exe"), ("", "unnamed file"), ("x" * 500, "x" * 120), ("a\r\nb.pdf", "ab.pdf")])

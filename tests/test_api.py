@@ -21,6 +21,9 @@ ALLOWED = {
     ("GET", "/api/invoices/{invoice_id}"): ALL,
     ("GET", "/api/invoices/{invoice_id}/pages/{number}"): ALL,
     ("PATCH", "/api/invoices/{invoice_id}"): {"reviewer", "manager"},
+    ("POST", "/api/invoices/{invoice_id}/rows"): {"reviewer", "manager"},
+    ("POST", "/api/invoices/{invoice_id}/retry"): {"clerk", "reviewer", "manager"},
+    ("GET", "/api/results"): ALL,
     ("POST", "/api/invoices/{invoice_id}/approve"): {"reviewer", "manager"},
     ("POST", "/api/invoices/{invoice_id}/reject"): {"reviewer", "manager"},
     ("DELETE", "/api/invoices/{invoice_id}"): {"manager"},
@@ -52,6 +55,8 @@ def call(c: TestClient, method: str, path: str):
     if (method, path) == ("POST", "/api/invoices"):
         return c.post(url, files={"file": ("a.pdf", (DATA / "samples" / "S-01.pdf").read_bytes())})
     body = {"path": "total", "value": "1.00", "version": 1} if method == "PATCH" else {"note": "a long enough note", "version": 1}
+    if path.endswith("/rows"):
+        body = {"table": "lines", "version": 1}
     return c.request(method, url, json=None if method in ("GET", "DELETE") else body)
 
 

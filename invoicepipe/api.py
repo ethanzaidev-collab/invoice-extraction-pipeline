@@ -1,5 +1,6 @@
 """The web layer: sign-in, uploads, the review screen's data, exports. No rules live here."""
 
+import json
 import os
 import secrets
 import threading
@@ -20,7 +21,7 @@ from invoicepipe import audit
 from invoicepipe.checks import label
 from invoicepipe.config import ROOT, Settings
 from invoicepipe.db import Audit, Edit, Export, Invoice, User, connect
-from invoicepipe.export import DemoLedger, Ledger, export_file, send_to_ledger
+from invoicepipe.export import Ledger, export_file, get_ledger, send_to_ledger
 from invoicepipe.extract import get_extractor
 from invoicepipe.ground import Extraction
 from invoicepipe.seed import DEMO_USERS, seed
@@ -29,6 +30,7 @@ from invoicepipe.service import PERMISSIONS, Refused, Service, need, summary
 COOKIE = "invoicepipe_session"
 SESSION_SECONDS = 12 * 3600
 WEB = ROOT / "web" / "dist"
+RESULTS = ROOT / "eval" / "results.json"
 HEADERS = {
     "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
     "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY",
@@ -43,6 +45,12 @@ class SignIn(BaseModel):
 class Correction(BaseModel):
     path: str = Field(max_length=60)
     value: str | None = Field(default=None, max_length=300)
+    version: int
+
+
+class RowChange(BaseModel):
+    table: str = Field(max_length=10)
+    index: int | None = Field(default=None, ge=0)  # none: add a row at the end
     version: int
 
 
@@ -67,8 +75,8 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
     settings.storage.mkdir(parents=True, exist_ok=True)
     sessions = connect(settings.database_url)
     seed(sessions)
-    service = Service(sessions, settings, get_extractor(settings.buyer_name))
-    ledger = ledger or DemoLedger(settings.ledger_url)
+    service = Service(sessions, settings, get_extractor(settings))
+    ledger = ledger or get_ledger(settings)
     signer = URLSafeTimedSerializer(_secret(settings), salt="session")
     hasher = PasswordHasher()
     unknown_user = hasher.hash(secrets.token_hex(8))
@@ -130,7 +138,8 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
 
     @app.get("/api/demo")
     def demo() -> dict[str, Any]:
-        return {"extractor": service.extractor.name, "users": [{"email": e, "name": n, "role": r} for e, n, r in DEMO_USERS]}
+        users = [{"email": e, "name": n, "role": r} for e, n, r in DEMO_USERS]
+        return {"extractor": service.extractor.name, "offline": service.extractor.offline, "masks": sorted(settings.masks), "ledger": settings.ledger, "users": users}
 
     @app.post("/api/session")
     def sign_in(body: SignIn, response: Response) -> dict[str, Any]:
@@ -183,7 +192,7 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
             exports = session.scalars(select(Export).where(Export.invoice_id == invoice_id, Export.state == "done"))
             document = x.document or {"pages": [], "hidden": []}
             return {
-                **summary(x, []), "version": x.version, "uploaded_by": names.get(x.uploaded_by, x.uploaded_by), "extractor": x.extractor,
+                **summary(x, []), "version": x.version, "uploaded_by": names.get(x.uploaded_by, x.uploaded_by), "extractor": x.extractor, "usage": x.usage,
                 "decided_by": names.get(x.decided_by or "", x.decided_by), "decided_at": x.decided_at, "decision_note": x.decision_note,
                 "pages": document["pages"], "hidden": document["hidden"], "extraction": x.extraction, "checks": x.checks or [],
                 "labels": {path: label(path) for path, _ in Extraction.from_json(x.extraction).all()} if x.extraction else {},
@@ -201,6 +210,16 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
     @app.patch("/api/invoices/{invoice_id}")
     def correct(invoice_id: int, body: Correction, user: Signed) -> dict[str, bool]:
         service.correct(user, invoice_id, body.path, body.value, body.version)
+        return {"ok": True}
+
+    @app.post("/api/invoices/{invoice_id}/rows")
+    def change_rows(invoice_id: int, body: RowChange, user: Signed) -> dict[str, bool]:
+        service.change_rows(user, invoice_id, body.table, body.index, body.version)
+        return {"ok": True}
+
+    @app.post("/api/invoices/{invoice_id}/retry")
+    def retry(invoice_id: int, user: Signed) -> dict[str, bool]:
+        service.retry(user, invoice_id)
         return {"ok": True}
 
     @app.post("/api/invoices/{invoice_id}/approve")
@@ -234,6 +253,11 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
         with sessions() as session:
             entries = session.scalars(select(Audit).order_by(Audit.id.desc()).limit(300))
             return {"problem": audit.verify(session), "entries": [{"id": e.id, "at": e.at, "user": e.user, "action": e.action, "invoice": e.invoice_ref, "detail": e.detail} for e in entries]}
+
+    @app.get("/api/results")
+    def results(_: Viewer) -> dict[str, Any] | None:
+        """The saved accuracy measurements, or nothing when there are none yet."""
+        return json.loads(RESULTS.read_text(encoding="utf-8")) if RESULTS.is_file() else None
 
     if WEB.is_dir():
         app.mount("/", StaticFiles(directory=WEB, html=True), name="web")

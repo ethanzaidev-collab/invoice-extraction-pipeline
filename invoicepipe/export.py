@@ -17,6 +17,7 @@ import httpx
 from sqlalchemy import select
 
 from invoicepipe import audit
+from invoicepipe.config import Settings
 from invoicepipe.db import Export, Invoice, User, now
 from invoicepipe.ground import Extraction
 from invoicepipe.service import BOOKABLE, Refused, Service, need
@@ -60,6 +61,16 @@ class DemoLedger:
         if answer.status_code not in (200, 201):
             raise LedgerError(f"The ledger refused the bill ({answer.status_code}).")
         return str(answer.json()["id"])
+
+
+def get_ledger(settings: Settings) -> Ledger:
+    if settings.ledger == "quickbooks":
+        from invoicepipe.quickbooks import QuickBooksLedger
+
+        return QuickBooksLedger.from_environment()
+    if settings.ledger != "demo":
+        raise SystemExit(f"LEDGER is {settings.ledger!r}. Use demo or quickbooks.")
+    return DemoLedger(settings.ledger_url)
 
 
 def _cell(value: Any) -> str:

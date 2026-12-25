@@ -15,3 +15,7 @@ python-multipart>=0.0.37
 httpx~=0.29
 argon2-cffi~=25.1
 itsdangerous~=2.2
+python-dotenv~=1.1
+# Language models. Only the provider you choose is loaded.
+anthropic~=2.25
+openai~=3.76

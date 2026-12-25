@@ -1,0 +1,447 @@
+{
+ "source": {
+  "repository": "https://github.com/intuit/QuickBooks-V3-Java-SDK",
+  "commit": "032340fa8d10abe4e0ae36b03876d2496376f309",
+  "licence": "Apache-2.0",
+  "sha256": {
+   "Finance.xsd": "a40d35db0c521c9003b8037054895b61c4f457649263d350f79fb3376228aef0",
+   "IntuitBaseTypes.xsd": "ca3ad4ca9150acc4acacdc5b09ef1a36546682167b2a6c328db82d1306ee36b6"
+  }
+ },
+ "types": {
+  "Bill": {
+   "extends": "PurchaseByVendor",
+   "fields": {
+    "DocumentDate": {
+     "type": "date",
+     "many": false
+    },
+    "PostingDate": {
+     "type": "date",
+     "many": false
+    },
+    "PayerRef": {
+     "type": "ReferenceType",
+     "many": false
+    },
+    "SalesTermRef": {
+     "type": "ReferenceType",
+     "many": false
+    },
+    "DueDate": {
+     "type": "date",
+     "many": false
+    },
+    "RemitToAddr": {
+     "type": "PhysicalAddress",
+     "many": false
+    },
+    "ShipAddr": {
+     "type": "PhysicalAddress",
+     "many": false
+    },
+    "VendorAddr": {
+     "type": "PhysicalAddress",
+     "many": false
+    },
+    "Balance": {
+     "type": "decimal",
+     "many": false
+    },
+    "HomeBalance": {
+     "type": "decimal",
+     "many": false
+    },
+    "BillEx": {
+     "type": "IntuitAnyType",
+     "many": false
+    },
+    "LessCIS": {
+     "type": "decimal",
+     "many": false
+    },
+    "IncludeInAnnualTPAR": {
+     "type": "boolean",
+     "many": false
+    }
+   }
+  },
+  "VendorCredit": {
+   "extends": "PurchaseByVendor",
+   "fields": {
+    "DocumentDate": {
+     "type": "date",
+     "many": false
+    },
+    "PostingDate": {
+     "type": "date",
+     "many": false
+    },
+    "VendorAddr": {
+     "type": "PhysicalAddress",
+     "many": false
+    },
+    "VendorCreditEx": {
+     "type": "IntuitAnyType",
+     "many": false
+    },
+    "Balance": {
+     "type": "decimal",
+     "many": false
+    },
+    "IncludeInAnnualTPAR": {
+     "type": "boolean",
+     "many": false
+    }
+   }
+  },
+  "PurchaseByVendor": {
+   "extends": "Transaction",
+   "fields": {
+    "VendorRef": {
+     "type": "ReferenceType",
+     "many": false
+    },
+    "APAccountRef": {
+     "type": "ReferenceType",
+     "many": false
+    },
+    "TotalAmt": {
+     "type": "decimal",
+     "many": false
+    },
+    "BillEmail": {
+     "type": "EmailAddress",
+     "many": false
+    },
+    "ReplyEmail": {
+     "type": "EmailAddress",
+     "many": false
+    },
+    "Memo": {
+     "type": "string",
+     "many": false
+    },
+    "GlobalTaxCalculation": {
+     "type": "GlobalTaxCalculationEnum",
+     "many": false
+    }
+   }
+  },
+  "Transaction": {
+   "extends": "IntuitEntity",
+   "fields": {
+    "DocNumber": {
+     "type": "string",
+     "many": false
+    },
+    "TxnDate": {
+     "type": "date",
+     "many": false
+    },
+    "TxnSubType": {
+     "type": "TxnSubTypeEnum",
+     "many": false
+    },
+    "DepartmentRef": {
+     "type": "ReferenceType",
+     "many": false
+    },
+    "CurrencyRef": {
+     "type": "ReferenceType",
+     "many": false
+    },
+    "ExchangeRate": {
+     "type": "decimal",
+     "many": false
+    },
+    "PrivateNote": {
+     "type": "string",
+     "many": false
+    },
+    "TxnStatus": {
+     "type": "string",
+     "many": false
+    },
+    "LinkedTxn": {
+     "type": "LinkedTxn",
+     "many": true
+    },
+    "Line": {
+     "type": "Line",
+     "many": true
+    },
+    "TxnTaxDetail": {
+     "type": "TxnTaxDetail",
+     "many": false
+    },
+    "TxnSource": {
+     "type": "string",
+     "many": false
+    },
+    "TaxFormType": {
+     "type": "string",
+     "many": false
+    },
+    "TaxFormNum": {
+     "type": "string",
+     "many": false
+    },
+    "TransactionLocationType": {
+     "type": "string",
+     "many": false
+    },
+    "Tag": {
+     "type": "Tag",
+     "many": true
+    },
+    "TxnApprovalInfo": {
+     "type": "TxnApprovalInfo",
+     "many": false
+    },
+    "RecurDataRef": {
+     "type": "ReferenceType",
+     "many": false
+    },
+    "RecurringInfo": {
+     "type": "RecurringInfo",
+     "many": false
+    },
+    "ProjectRef": {
+     "type": "ReferenceType",
+     "many": false
+    },
+    "TotalCostAmount": {
+     "type": "decimal",
+     "many": false
+    },
+    "HomeTotalCostAmount": {
+     "type": "decimal",
+     "many": false
+    }
+   }
+  },
+  "IntuitEntity": {
+   "extends": null,
+   "fields": {
+    "Id": {
+     "type": "id",
+     "many": false
+    },
+    "SyncToken": {
+     "type": "string",
+     "many": false
+    },
+    "MetaData": {
+     "type": "ModificationMetaData",
+     "many": false
+    },
+    "CustomField": {
+     "type": "CustomField",
+     "many": true
+    },
+    "AttachableRef": {
+     "type": "AttachableRef",
+     "many": true
+    }
+   }
+  },
+  "Line": {
+   "extends": null,
+   "fields": {
+    "Id": {
+     "type": "id",
+     "many": false
+    },
+    "LineNum": {
+     "type": "positiveInteger",
+     "many": false
+    },
+    "Description": {
+     "type": "string",
+     "many": false
+    },
+    "Amount": {
+     "type": "decimal",
+     "many": false
+    },
+    "Received": {
+     "type": "decimal",
+     "many": false
+    },
+    "LinkedTxn": {
+     "type": "LinkedTxn",
+     "many": true
+    },
+    "DetailType": {
+     "type": "LineDetailTypeEnum",
+     "many": false
+    },
+    "PaymentLineDetail": {
+     "type": "PaymentLineDetail",
+     "many": false
+    },
+    "DiscountLineDetail": {
+     "type": "DiscountLineDetail",
+     "many": false
+    },
+    "LineLevelDiscountLineDetail": {
+     "type": "LineLevelDiscountLineDetail",
+     "many": false
+    },
+    "TaxLineDetail": {
+     "type": "TaxLineDetail",
+     "many": false
+    },
+    "SalesItemLineDetail": {
+     "type": "SalesItemLineDetail",
+     "many": false
+    },
+    "DescriptionLineDetail": {
+     "type": "DescriptionLineDetail",
+     "many": false
+    },
+    "ItemBasedExpenseLineDetail": {
+     "type": "ItemBasedExpenseLineDetail",
+     "many": false
+    },
+    "AccountBasedExpenseLineDetail": {
+     "type": "AccountBasedExpenseLineDetail",
+     "many": false
+    },
+    "ReimburseLineDetail": {
+     "type": "ReimburseLineDetail",
+     "many": false
+    },
+    "DepositLineDetail": {
+     "type": "DepositLineDetail",
+     "many": false
+    },
+    "PurchaseOrderItemLineDetail": {
+     "type": "PurchaseOrderItemLineDetail",
+     "many": false
+    },
+    "SalesOrderItemLineDetail": {
+     "type": "SalesOrderItemLineDetail",
+     "many": false
+    },
+    "ItemReceiptLineDetail": {
+     "type": "ItemReceiptLineDetail",
+     "many": false
+    },
+    "JournalEntryLineDetail": {
+     "type": "JournalEntryLineDetail",
+     "many": false
+    },
+    "GroupLineDetail": {
+     "type": "GroupLineDetail",
+     "many": false
+    },
+    "SubTotalLineDetail": {
+     "type": "SubTotalLineDetail",
+     "many": false
+    },
+    "TDSLineDetail": {
+     "type": "TDSLineDetail",
+     "many": false
+    },
+    "ItemAdjustmentLineDetail": {
+     "type": "ItemAdjustmentLineDetail",
+     "many": false
+    },
+    "CustomField": {
+     "type": "CustomField",
+     "many": true
+    },
+    "LineEx": {
+     "type": "IntuitAnyType",
+     "many": false
+    },
+    "ProjectRef": {
+     "type": "ReferenceType",
+     "many": false
+    },
+    "CostAmount": {
+     "type": "decimal",
+     "many": false
+    },
+    "HomeCostAmount": {
+     "type": "decimal",
+     "many": false
+    },
+    "CustomExtensions": {
+     "type": "CustomExtensions",
+     "many": true
+    }
+   }
+  },
+  "AccountBasedExpenseLineDetail": {
+   "extends": null,
+   "fields": {
+    "CustomerRef": {
+     "type": "ReferenceType",
+     "many": false
+    },
+    "ClassRef": {
+     "type": "ReferenceType",
+     "many": false
+    },
+    "AccountRef": {
+     "type": "ReferenceType",
+     "many": false
+    },
+    "BillableStatus": {
+     "type": "BillableStatusEnum",
+     "many": false
+    },
+    "MarkupInfo": {
+     "type": "MarkupInfo",
+     "many": false
+    },
+    "TaxAmount": {
+     "type": "decimal",
+     "many": false
+    },
+    "TaxCodeRef": {
+     "type": "ReferenceType",
+     "many": false
+    },
+    "TaxInclusiveAmt": {
+     "type": "decimal",
+     "many": false
+    },
+    "ExpenseDetailLineDetailEx": {
+     "type": "IntuitAnyType",
+     "many": false
+    }
+   }
+  }
+ },
+ "enums": {
+  "LineDetailTypeEnum": [
+   "PaymentLineDetail",
+   "DiscountLineDetail",
+   "LineLevelDiscountLineDetail",
+   "TaxLineDetail",
+   "SalesItemLineDetail",
+   "ItemBasedExpenseLineDetail",
+   "AccountBasedExpenseLineDetail",
+   "DepositLineDetail",
+   "PurchaseOrderItemLineDetail",
+   "ItemReceiptLineDetail",
+   "JournalEntryLineDetail",
+   "GroupLineDetail",
+   "DescriptionOnly",
+   "SubTotalLineDetail",
+   "SalesOrderItemLineDetail",
+   "TDSLineDetail",
+   "ReimburseLineDetail",
+   "ItemAdjustmentLineDetail"
+  ],
+  "GlobalTaxCalculationEnum": [
+   "TaxInclusive",
+   "TaxExcluded",
+   "NotApplicable"
+  ]
+ }
+}

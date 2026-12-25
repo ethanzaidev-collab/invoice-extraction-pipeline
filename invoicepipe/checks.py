@@ -17,6 +17,7 @@ from typing import Any
 from rapidfuzz import fuzz
 
 from invoicepipe import values as v
+from invoicepipe.accounts import account_like, find_accounts
 from invoicepipe.ground import Extraction, Hints, Value
 from invoicepipe.words import Document
 
@@ -79,7 +80,8 @@ def hints_for(vendor: dict | None) -> Hints:
 
 
 def number_shape(number: str) -> tuple[str, int]:
-    body = re.sub(r"[^A-Z0-9]", "", re.sub(r"^CN\W*", "", number.upper()))
+    """The letters of a number and how many digits it has: WT-04321 is (WT, 5)."""
+    body = re.sub(r"[^A-Z0-9]", "", number.upper())
     return re.sub(r"\d", "", body), sum(c.isdigit() for c in body)
 
 
@@ -91,6 +93,7 @@ def run(ext: Extraction, doc: Document, vendor: dict | None, similar: dict | Non
     out += _hidden(doc)
     out += _dates(ext, today)
     out += _vendor(ext, vendor, similar)
+    out += _on_the_page(ext, doc, vendor, orders)
     out += _duplicates(ext, vendor, past, sha256)
     out += _order(ext, vendor, orders)
     return out
@@ -111,6 +114,8 @@ def _arithmetic(ext: Extraction) -> list[Check]:
     for i, line in enumerate(ext.lines):
         quantity, price, amount = (line[k].number for k in ("quantity", "unit_price", "amount"))
         paths = [f"lines.{i}.{k}" for k in ("quantity", "unit_price", "amount")]
+        if line["description"].value is None:
+            out.append(Check("line_text", False, f"Line {i + 1} has no description.", fields=[f"lines.{i}.description"]))
         if None in (quantity, price, amount):
             out.append(Check("line_math", False, f"Line {i + 1} is incomplete, so it cannot be recalculated.", fields=paths))
         elif amount not in rounded(quantity * price):
@@ -142,6 +147,9 @@ def _arithmetic(ext: Extraction) -> list[Check]:
             if rate is None or amount is None:
                 out.append(Check("tax_math", False, "A tax rate or tax amount is missing.", fields=paths))
                 continue
+            if base is not None and len(taxes) == 1 and base not in (net, subtotal - discount):
+                out.append(Check("tax_math", False, "The amount taxed is neither the net total nor the net total without shipping.", fields=paths))
+                continue
             if base is not None:
                 bases = [base]
             elif len(taxes) == 1:
@@ -168,8 +176,9 @@ def _arithmetic(ext: Extraction) -> list[Check]:
                 out.append(Check("tax_sum", tax == printed_tax, "The taxes add up to the printed tax total." if tax == printed_tax else "The taxes do not add up to the printed tax total.",
                                  fields=["tax_total", *(f"taxes.{i}.amount" for i in range(len(taxes)))],
                                  equation=_equation([("", tax_amounts[0]), *(("+", a) for a in tax_amounts[1:])], tax, printed_tax)))
-            if not taxes and printed_tax is not None:
+            if not taxes and printed_tax:
                 tax = printed_tax
+                out.append(Check("tax_math", False, "There is a tax amount but no tax rate, so the tax cannot be recalculated.", fields=["tax_total"]))
             if total is not None:
                 parts = [("", subtotal)] + ([("−", discount)] if discount else []) + ([("+", shipping)] if shipping else []) + [("+", a) for a in tax_amounts or ([printed_tax] if printed_tax else [])]
                 added = net + tax
@@ -245,6 +254,8 @@ def label(path: str) -> str:
     if path in LABELS:
         return LABELS[path]
     parts = path.split(".")
+    if len(parts) == 2:
+        return f"{'Line' if parts[0] == 'lines' else 'Tax'} {int(parts[1]) + 1}"
     if len(parts) == 3:
         return f"{'Line' if parts[0] == 'lines' else 'Tax'} {int(parts[1]) + 1} {parts[2].replace('_', ' ')}"
     return path.replace("_", " ").capitalize()
@@ -306,9 +317,14 @@ def _vendor(ext: Extraction, vendor: dict | None, similar: dict | None) -> list[
     if f["currency"].value and f["currency"].value != vendor["currency"]:
         out.append(Check("currency", False, f"This vendor normally bills in {vendor['currency']}.", fields=["currency"]))
     number = f["invoice_number"].value
-    shapes = {number_shape(n) for n in vendor.get("past_numbers", [])}
-    if number and shapes and number_shape(number) not in shapes:
-        out.append(Check("number_format", False, f'The number does not look like this vendor\'s other numbers, such as {vendor["past_numbers"][0]}.', fields=["invoice_number"]))
+    known = vendor.get("past_credit_numbers" if ext.doc_type == "credit_note" else "past_numbers", [])
+    if number and known and number_shape(number) not in {number_shape(n) for n in known}:
+        out.append(Check("number_format", False, f"The number does not look like this vendor's other numbers, such as {known[0]}.", fields=["invoice_number"]))
+    issued, due = f["issue_date"].value, f["due_date"].value
+    if issued and due:
+        days = (date.fromisoformat(due) - date.fromisoformat(issued)).days
+        if days != vendor["terms_days"]:
+            out.append(Check("terms", False, f"Payment is due after {days} days. {vendor['terms_days']} days are agreed with this vendor.", fields=["due_date", "issue_date"]))
     total = f["total"].number
     history = [Decimal(x) for x in vendor.get("past_totals", [])]
     if total is not None and history:
@@ -317,6 +333,58 @@ def _vendor(ext: Extraction, vendor: dict | None, similar: dict | None) -> list[
             out.append(Check("unusual_amount", False, f"The total is {abs(total) / max(history):.0f} times the largest invoice this vendor has sent.", "high", ["total"]))
         else:
             out.append(Check("unusual_amount", True, "The amount is in this vendor's usual range.", "high", ["total"]))
+    return out
+
+
+def _dates_on(doc: Document, hints: Hints) -> set[str]:
+    """Every date printed on the pages."""
+    rows: dict[int, list[str]] = {}
+    for word in doc.words:
+        rows.setdefault(word.line, []).append(word.text)
+    found = set()
+    for texts in rows.values():
+        for size in (1, 2, 3):
+            for i in range(len(texts) - size + 1):
+                value, _ = v.parse_date(" ".join(texts[i : i + size]), hints.day_first)
+                if value:
+                    found.add(value.isoformat())
+    return found
+
+
+def _on_the_page(ext: Extraction, doc: Document, vendor: dict | None, orders: dict[str, dict]) -> list[Check]:
+    """What the page holds although the extractor did not mention it.
+
+    An extractor that leaves something out, by mistake or because the page told it to, must not
+    make the invoice look simpler than it is.
+    """
+    out: list[Check] = []
+    f = ext.fields
+    if vendor is None:
+        return out
+    ours = v.normal_account(vendor["bank_account"])
+    accounts = {number for _, number in find_accounts(doc) if v.account_checksum_ok(number)}
+    named = v.normal_account(f["bank_account"].value or "")
+    if others := sorted(accounts - {ours, named}):
+        out.append(Check("other_account", False, f"The page also names the account {others[0][:4]} ... {others[0][-4:]}, which is not the one on file.", "high"))
+    if not named and ours in accounts:
+        out.append(Check("overlooked", False, "The page names a bank account that was not picked up.", fields=["bank_account"]))
+    elif f["bank_account"].status != "corrected" and (rest := sorted({n for _, n in account_like(doc)} - accounts - {ours, named})):
+        # A character may have been misread, so the check digits say nothing about whose account it is.
+        out.append(Check("overlooked", False, f"The page holds {rest[0][:4]} ... {rest[0][-4:]}, which looks like a bank account but could not be read with certainty.", fields=["bank_account"]))
+    texts = {w.text.strip(".,;:()").upper() for w in doc.words}
+    if f["po_number"].value is None and (seen := sorted(texts & set(orders))):
+        out.append(Check("overlooked", False, f"The page names purchase order {seen[0]}, which was not picked up.", fields=["po_number"]))
+    shapes = {number_shape(n) for n in vendor.get("past_credit_numbers" if ext.doc_type == "credit_note" else "past_numbers", [])}
+    taken = {normal for name in ("invoice_number", "vendor_tax_id", "po_number") if (normal := v.normal_number(f[name].value or ""))}
+    rivals = sorted(t for t in texts if len(t) >= 5 and number_shape(t) in shapes and v.normal_number(t) not in taken and not v.parse_money(t))
+    if f["invoice_number"].value and rivals:
+        out.append(Check("two_numbers", False, f"The page also holds {rivals[0]}, which looks like an invoice number of this vendor.", fields=["invoice_number"]))
+    if f["vendor_tax_id"].value is None and vendor["tax_id"].upper() in texts:
+        out.append(Check("overlooked", False, "The page names the vendor's tax number, which was not picked up.", fields=["vendor_tax_id"]))
+    if f["due_date"].value is None and f["issue_date"].value and ext.doc_type == "invoice":
+        usual = (date.fromisoformat(f["issue_date"].value) + timedelta(days=vendor["terms_days"])).isoformat()
+        if usual in _dates_on(doc, hints_for(vendor)):
+            out.append(Check("overlooked", False, f"The page names {usual}, which would be the usual due date, but no due date was picked up.", fields=["due_date"]))
     return out
 
 
