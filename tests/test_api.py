@@ -28,9 +28,12 @@ ALLOWED = {
     ("GET", "/api/figures"): ALL,
     ("POST", "/api/invoices/{invoice_id}/approve"): {"reviewer", "manager"},
     ("POST", "/api/invoices/{invoice_id}/reject"): {"reviewer", "manager"},
+    ("POST", "/api/invoices/{invoice_id}/take-back"): {"manager"},
     ("DELETE", "/api/invoices/{invoice_id}"): {"manager"},
     ("POST", "/api/exports/ledger"): {"manager"},
     ("POST", "/api/exports/{target}"): {"manager"},
+    ("GET", "/api/exports/files"): {"manager"},
+    ("POST", "/api/exports/files/{entry_id}"): {"manager"},
     ("GET", "/api/audit"): {"manager", "auditor"},
 }
 OPEN_TO_ALL = {("GET", "/api/demo"), ("POST", "/api/session"), ("GET", "/api/session"), ("DELETE", "/api/session")}
@@ -53,7 +56,7 @@ def routes(app) -> set[tuple[str, str]]:
 
 
 def call(c: TestClient, method: str, path: str):
-    url = re.sub(r"\{invoice_id\}", "1", path).replace("{number}", "1").replace("{target}", "csv")
+    url = re.sub(r"\{invoice_id\}", "1", path).replace("{number}", "1").replace("{target}", "csv").replace("{entry_id}", "1")
     if (method, path) == ("POST", "/api/invoices"):
         return c.post(url, files={"file": ("a.pdf", (DATA / "samples" / "S-01.pdf").read_bytes())})
     body = {"path": "total", "value": "1.00", "version": 1} if method == "PATCH" else {"note": "a long enough note", "version": 1}
@@ -145,3 +148,39 @@ def test_pages_cannot_be_used_to_reach_other_files(app):
     call(c, "POST", "/api/invoices")
     for path in ("0", "2", "..%2Foriginal.pdf", "1/../../secret_key", "-1"):
         assert c.get(f"/api/invoices/1/pages/{path}").status_code in (404, 422)
+
+
+def test_a_refused_bill_says_why_and_a_lost_file_comes_again(app):
+    from invoicepipe.export import LedgerError
+
+    class Refusing:
+        def send(self, bill, key):
+            raise LedgerError("The ledger cannot take this number.", refused=True)
+
+    service = app.state.service
+    manager = client(app, "manager")
+    number = manager.post("/api/invoices", files={"file": ("a.pdf", (DATA / "samples" / "S-01.pdf").read_bytes())}).json()["id"]
+    assert service.process(number) == "ready"
+    first = manager.post("/api/exports/csv")
+    listed = manager.get("/api/exports/files").json()
+    assert [(f["target"], f["invoices"]) for f in listed] == [("csv", 1)]
+    again = manager.post(f"/api/exports/files/{listed[0]['id']}")
+    assert again.content == first.content and again.headers["X-Invoice-Count"] == "1" and again.headers["content-type"].startswith("text/csv")
+    assert manager.post("/api/exports/files/1").status_code == 404
+    assert "CSV file" in manager.get(f"/api/invoices/{number}").json()["held"]
+
+    other = manager.post("/api/invoices", files={"file": ("b.pdf", (DATA / "samples" / "S-02.pdf").read_bytes())}).json()["id"]
+    assert service.process(other) == "ready"
+    with service.sessions() as session:
+        from invoicepipe.db import User
+        from invoicepipe.export import send_to_ledger
+
+        boss = session.get(User, ROLES["manager"])
+    send_to_ledger(service, boss, Refusing())
+    seen = manager.get(f"/api/invoices/{other}").json()
+    assert seen["ledger_said"] == "The ledger cannot take this number." and seen["held"] is None
+    assert next(row for row in manager.get("/api/invoices").json() if row["id"] == other)["refused"] is True
+    taken = manager.post(f"/api/invoices/{other}/take-back", json={"note": "The number is too long", "version": seen["version"]})
+    assert taken.status_code == 200
+    after = manager.get(f"/api/invoices/{other}").json()
+    assert (after["status"], after["ledger_said"], after["held"]) == ("needs_review", None, None)

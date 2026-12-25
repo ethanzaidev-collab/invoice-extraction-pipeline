@@ -22,7 +22,7 @@ from invoicepipe import audit, figures
 from invoicepipe.checks import label
 from invoicepipe.config import ROOT, Settings
 from invoicepipe.db import Account, Audit, Edit, Export, Invoice, User, connect
-from invoicepipe.export import Ledger, export_file, get_ledger, send_to_ledger
+from invoicepipe.export import Ledger, earlier_files, export_file, file_again, get_ledger, send_to_ledger
 from invoicepipe.extract import choose_provider, get_extractor
 from invoicepipe.ground import Extraction
 from invoicepipe.seed import DEMO_USERS, seed
@@ -185,9 +185,13 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
     def invoices(_: Viewer) -> list[dict[str, Any]]:
         with sessions() as session:
             exported: dict[int, list[str]] = {}
-            for item in session.scalars(select(Export).where(Export.state == "done")):
-                exported.setdefault(item.invoice_id, []).append(item.target)
-            return [summary(x, exported.get(x.id, [])) for x in session.scalars(select(Invoice).order_by(Invoice.id.desc()).limit(500))]
+            refused: set[int] = set()
+            for item in session.scalars(select(Export).where(Export.state.in_(("done", "refused")))):
+                if item.state == "refused":
+                    refused.add(item.invoice_id)
+                else:
+                    exported.setdefault(item.invoice_id, []).append(item.target)
+            return [summary(x, exported.get(x.id, []), x.id in refused) for x in session.scalars(select(Invoice).order_by(Invoice.id.desc()).limit(500))]
 
     @app.get("/api/invoices/{invoice_id}")
     def invoice(invoice_id: int, user: Viewer) -> dict[str, Any]:
@@ -198,6 +202,9 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
             edits = session.scalars(select(Edit).where(Edit.invoice_id == invoice_id).order_by(Edit.id))
             names = {u.email: u.name for u in session.scalars(select(User))}
             exports = session.scalars(select(Export).where(Export.invoice_id == invoice_id, Export.state == "done"))
+            accepted = x.status in ("ready", "approved")
+            said_no = session.scalar(select(Audit).where(Audit.invoice_ref == x.ref, Audit.action == "not taken by the ledger").order_by(Audit.id.desc()).limit(1)) if accepted else None
+            stuck = said_no is not None and session.scalar(select(Export.state).where(Export.invoice_id == invoice_id, Export.target == "ledger")) == "refused"
             document = x.document or {"pages": [], "hidden": []}
             family = session.scalars(select(Invoice).where(Invoice.parent_id == invoice_id).order_by(Invoice.id))
             decidable = x.extraction is not None and "approve" in PERMISSIONS.get(user.role, ())
@@ -213,6 +220,8 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
                 "obstacle": service.obstacle(session, user, x) if decidable else None, "needs_reason": bool(service.needs_reason(x)),
                 "edits": [{"at": e.at, "user": names.get(e.user, e.user), "field": label(e.path), "old": e.old, "new": e.new} for e in edits],
                 "exports": [{"target": e.target, "at": e.at, "remote_id": e.remote_id} for e in exports],
+                # Why the ledger did not take it, and why it cannot be opened again. Each is None when it does not apply.
+                "ledger_said": said_no.detail.get("reason") if stuck else None, "held": service.held_by(session, x) if accepted else None,
             }
 
     @app.get("/api/invoices/{invoice_id}/pages/{number}")
@@ -247,6 +256,11 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
         service.reject(user, invoice_id, body.note, body.version)
         return {"ok": True}
 
+    @app.post("/api/invoices/{invoice_id}/take-back")
+    def take_back(invoice_id: int, body: Decision, user: Signed) -> dict[str, bool]:
+        service.take_back(user, invoice_id, body.note, body.version)
+        return {"ok": True}
+
     @app.delete("/api/invoices/{invoice_id}")
     def erase(invoice_id: int, user: Signed) -> dict[str, bool]:
         service.erase(user, invoice_id)
@@ -256,11 +270,21 @@ def create_app(settings: Settings | None = None, ledger: Ledger | None = None, w
     def ledger_export(user: Signed) -> dict[str, Any]:
         return send_to_ledger(service, user, ledger)
 
-    @app.post("/api/exports/{target}")
-    def file_export(target: str, user: Signed) -> Response:
-        content, count = export_file(service, user, target)
+    def as_file(content: str, count: int, target: str) -> Response:
         media = "text/csv; charset=utf-8" if target == "csv" else "application/json"
         return Response(content, media_type=media, headers={"X-Invoice-Count": str(count), "Content-Disposition": f'attachment; filename="invoices.{target}"'})
+
+    @app.get("/api/exports/files")
+    def files(user: Signed) -> list[dict[str, Any]]:
+        return earlier_files(service, user)
+
+    @app.post("/api/exports/files/{entry_id}")
+    def file_once_more(entry_id: int, user: Signed) -> Response:
+        return as_file(*file_again(service, user, entry_id))
+
+    @app.post("/api/exports/{target}")
+    def file_export(target: str, user: Signed) -> Response:
+        return as_file(*export_file(service, user, target), target)
 
     @app.get("/api/audit")
     def log(user: Signed) -> dict[str, Any]:

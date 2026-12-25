@@ -44,7 +44,7 @@ const detail = (extra: Partial<Detail> = {}): Detail => ({
   id: 1, ref: "R-0001", filename: EVIL, created_at: "2026-12-22T10:00:00+00:00", status: "needs_review", vendor: EVIL, number: "1", issue_date: null, due_date: null, total: "10.00", currency: "USD",
   doc_type: "invoice", reason: null, open_checks: 1, scanned: false, exported: [], version: 4, uploaded_by: "Cora", extractor: "offline rules", usage: null, decided_by: null, decided_at: null, decision_note: null,
   pages: [{ number: 0, width: 600, height: 800, source: "text", rotation: 0, skew: 0 }], hidden: [], titles: {}, issue: null, labels: {}, edits: [], exports: [],
-  part: null, coding: [], accounts: ACCOUNTS, matching: null, po_number: null, parent: null, parts: [], obstacle: null, needs_reason: true,
+  part: null, coding: [], accounts: ACCOUNTS, matching: null, po_number: null, parent: null, parts: [], obstacle: null, needs_reason: true, ledger_said: null, held: null,
   checks: [{ code: "total", ok: false, message: EVIL, level: "review", fields: ["total"], equation: null }],
   extraction: { doc_type: "invoice", lines: [], taxes: [], fields: { vendor_name: value("text", EVIL), invoice_number: value("id", "1"), subtotal: value("money", "9.00"), total: value("money", "10.00"), currency: value("currency", "USD") } },
   ...extra,
@@ -291,4 +291,51 @@ test("a corrected invoice that nothing is wrong with is not called rejected", ()
   render(<Inbox me={manager} rows={[row(1, "needs_review", { issue: null, reason: null, open_checks: 0 })]} view="open" reload={async () => undefined} />);
   expect(screen.getByText("Corrected, waits for approval")).toBeTruthy();
   expect(screen.queryByText("Rejected")).toBeNull();
+});
+
+test("an accepted invoice can be taken back with a reason, unless the ledger or a file has it", async () => {
+  const boss: Me = { ...manager, can: [...manager.can, "take_back"] };
+  const calls = serve(detail({ status: "approved", checks: [], ledger_said: "QuickBooks takes numbers of up to 21 characters." }));
+  const { unmount } = render(<Review id={1} me={boss} />);
+  expect(await screen.findByText(/The ledger did not take this invoice. QuickBooks takes numbers/)).toBeTruthy();
+  await userEvent.click(screen.getByRole("button", { name: "Take back" }));
+  const take = screen.getByRole("button", { name: "Take it back" }) as HTMLButtonElement;
+  expect(take.disabled).toBe(true);
+  await userEvent.type(screen.getByRole("textbox", { name: /taken back/ }), "The vendor sent a new one");
+  await userEvent.click(take);
+  expect(calls[0]).toEqual({ method: "POST", path: "/api/invoices/1/take-back", body: { note: "The vendor sent a new one", version: 4 } });
+  unmount();
+
+  serve(detail({ status: "approved", checks: [], held: "This invoice was sent to the ledger and has to be kept. Correct it there." }));
+  render(<Review id={1} me={boss} />);
+  await screen.findByText(/R-0001, file/);
+  expect(screen.queryByRole("button", { name: "Take back" })).toBeNull();
+  expect(screen.queryByRole("button", { name: /Delete this/ })).toBeNull();
+  cleanup();
+
+  serve(detail({ status: "approved", checks: [] }));
+  render(<Review id={1} me={manager} />);
+  await screen.findByText(/R-0001, file/);
+  expect(screen.queryByRole("button", { name: "Take back" })).toBeNull(); // not everybody may
+});
+
+test("a file that was handed out can be saved again, and a refused bill is named in the list", async () => {
+  const boss: Me = { ...manager, can: [...manager.can, "export"] };
+  const asked: string[] = [];
+  vi.stubGlobal("fetch", vi.fn(async (path: string, options: { method: string }) => {
+    asked.push(`${options.method} ${path}`);
+    if (path === "/api/exports/files" && options.method === "GET") return new Response(JSON.stringify([{ id: 7, target: "csv", at: "2026-12-22T10:00:00+00:00", by: "Mara", invoices: 2 }]), { status: 200 });
+    return new Response("reference", { status: 200, headers: { "X-Invoice-Count": "2" } });
+  }));
+  URL.createObjectURL = vi.fn(() => "blob:x");
+  HTMLAnchorElement.prototype.click = vi.fn(); // the saved file itself
+  URL.revokeObjectURL = vi.fn();
+  render(<Inbox me={boss} rows={[row(2, "ready", { issue: null, refused: true }), row(1, "approved", { issue: null, exported: ["ledger"] })]} view="passed" reload={async () => undefined} />);
+  expect(screen.getByText("Not taken by the ledger")).toBeTruthy();
+  expect(screen.getByText("In the ledger")).toBeTruthy();
+  await userEvent.click(await screen.findByText("Earlier files"));
+  expect(screen.getByText("CSV with 2 invoices")).toBeTruthy();
+  await userEvent.click(screen.getByRole("button", { name: "Save it again" }));
+  expect(asked).toContain("POST /api/exports/files/7");
+  expect(await screen.findByText(/saved once more, with 2 invoices/)).toBeTruthy();
 });

@@ -60,7 +60,7 @@ def _number(value: Decimal) -> float:
     """JSON has only one kind of number. Refuse an amount that would not survive the trip."""
     out = float(value)
     if Decimal(repr(out)) != value:
-        raise LedgerError(f"The amount {value} is too large to be sent exactly.", only_this=True)
+        raise LedgerError(f"The amount {value} is too large to be sent exactly.", refused=True)
     return out
 
 
@@ -70,17 +70,17 @@ def to_quickbooks(bill: dict[str, Any], setup: QuickBooksSetup) -> tuple[str, di
     sign = -1 if credit else 1  # a vendor credit is written with positive amounts
     vendor = setup.vendors.get(bill["vendor_id"] or "")
     if not vendor:
-        raise LedgerError(f"{bill['vendor_name']} has no QuickBooks vendor in the setup file.", only_this=True)
+        raise LedgerError(f"{bill['vendor_name']} has no QuickBooks vendor in the setup file.", refused=True)
     number = bill["invoice_number"]
     if len(number) > LONGEST_NUMBER:
-        raise LedgerError(f"QuickBooks takes numbers of up to {LONGEST_NUMBER} characters, and {number} is longer.", only_this=True)
+        raise LedgerError(f"QuickBooks takes numbers of up to {LONGEST_NUMBER} characters, and {number} is longer.", refused=True)
 
     lines: list[dict[str, Any]] = []
 
     def add(account: str, amount: str | None, description: str) -> None:
         value = Decimal(amount or 0) * sign
         if value and account not in setup.accounts:
-            raise LedgerError(f"Account {account or 'of a line'} has no QuickBooks account in the setup file.", only_this=True)
+            raise LedgerError(f"Account {account or 'of a line'} has no QuickBooks account in the setup file.", refused=True)
         if value:
             lines.append({"DetailType": "AccountBasedExpenseLineDetail", "Amount": _number(value), "Description": description[:LONGEST_DESCRIPTION],
                           "AccountBasedExpenseLineDetail": {"AccountRef": {"value": setup.accounts[account]}}})
@@ -99,7 +99,7 @@ def to_quickbooks(bill: dict[str, Any], setup: QuickBooksSetup) -> tuple[str, di
 
     total = Decimal(bill["total"]) * sign
     if sum((Decimal(repr(x["Amount"])) for x in lines), Decimal(0)) != total:
-        raise LedgerError(f"The lines of {number} do not add up to its total, so it was not sent.", only_this=True)
+        raise LedgerError(f"The lines of {number} do not add up to its total, so it was not sent.", refused=True)
     body: dict[str, Any] = {
         "VendorRef": {"value": vendor}, "DocNumber": number, "TxnDate": bill["issue_date"], "CurrencyRef": {"value": bill["currency"]},
         "PrivateNote": f"Invoice pipeline {bill['reference']}", "Line": lines,
@@ -141,7 +141,7 @@ class QuickBooksLedger:
         except ValueError as error:
             raise LedgerError(f"QuickBooks sent an answer that cannot be read ({answer.status_code}).") from error
         if fault := _fault(data):  # also possible with status 200
-            raise LedgerError(f"QuickBooks refused {bill['invoice_number']}: {fault}", only_this=answer.status_code != 403)
+            raise LedgerError(f"QuickBooks refused {bill['invoice_number']}: {fault}", refused=answer.status_code != 403)
         stored = data.get(entity) if isinstance(data, dict) else None
         if answer.status_code != 200 or not isinstance(stored, dict) or not stored.get("Id"):
             raise LedgerError(f"QuickBooks did not confirm {bill['invoice_number']} ({answer.status_code}).", only_this=True)

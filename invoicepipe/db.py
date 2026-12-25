@@ -138,7 +138,9 @@ class Export(Base):
     key: Mapped[str] = mapped_column(String(80), unique=True)
     at: Mapped[str] = mapped_column(String(40), default=now)
     user: Mapped[str] = mapped_column(String(120))
-    state: Mapped[str] = mapped_column(String(12), default="sending")  # sending, done
+    # queued: not tried yet. sending: a try went out, so the ledger may hold the bill. refused: the ledger said no
+    # every time. done: the ledger has it, or the file was handed out.
+    state: Mapped[str] = mapped_column(String(12), default="sending")
     remote_id: Mapped[str | None] = mapped_column(String(80))
 
     __table_args__ = (UniqueConstraint("invoice_id", "target"),)

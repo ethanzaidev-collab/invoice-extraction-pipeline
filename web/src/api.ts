@@ -4,7 +4,7 @@ export interface Me { email: string; name: string; role: string; can: string[] }
 export interface DemoUser { email: string; name: string; role: string }
 export interface Summary {
   id: number; ref: string; filename: string; created_at: string; status: Status; vendor: string | null; number: string | null; issue_date: string | null; due_date: string | null;
-  total: string | null; currency: string | null; doc_type: string | null; reason: string | null; open_checks: number; scanned: boolean; exported: string[]; part: string | null;
+  total: string | null; currency: string | null; doc_type: string | null; reason: string | null; open_checks: number; scanned: boolean; exported: string[]; refused?: boolean; part: string | null;
   issue: { code: string; title: string; detail: string } | null;
 }
 export interface Coding { account: string | null; sure: boolean; why: string; by: string | null }
@@ -23,7 +23,10 @@ export interface Detail extends Summary {
   exports: { target: string; at: string; remote_id: string | null }[];
   coding: Coding[]; accounts: { number: string; name: string }[]; matching: Matched[] | null; po_number: string | null;
   parent: { id: number; ref: string } | null; parts: Summary[]; obstacle: string | null; needs_reason: boolean;
+  /** What the ledger said when it did not take the invoice, and why an accepted invoice cannot be opened again. Null when neither applies. */
+  ledger_said: string | null; held: string | null;
 }
+export interface EarlierFile { id: number; target: "csv" | "json"; at: string; by: string; invoices: number }
 export interface Figures {
   checked: number; in_progress: number; passed: number; approved: number; rejected: number; waiting: number; duplicates: number; failed: number;
   reasons: { code: string; text: string; count: number }[]; oldest_waiting: string | null; seconds_to_check: number | null; minutes_to_decide: number | null;
@@ -64,8 +67,8 @@ export async function upload(file: File): Promise<number> {
 }
 
 /** Download a file export. Returns how many invoices it holds; nothing is saved when there are none. */
-export async function download(target: "csv" | "json"): Promise<number> {
-  const answer = await call("POST", `/api/exports/${target}`);
+export async function download(target: "csv" | "json", again?: number): Promise<number> {
+  const answer = await call("POST", again === undefined ? `/api/exports/${target}` : `/api/exports/files/${again}`);
   const count = Number(answer.headers.get("X-Invoice-Count") ?? 0);
   if (count > 0) {
     const link = document.createElement("a");

@@ -39,7 +39,7 @@ from invoicepipe.words import Document
 PERMISSIONS: dict[str, frozenset[str]] = {
     "clerk": frozenset({"view", "upload"}),
     "reviewer": frozenset({"view", "upload", "edit", "approve"}),
-    "manager": frozenset({"view", "upload", "edit", "approve", "approve_high_risk", "export", "delete", "audit"}),
+    "manager": frozenset({"view", "upload", "edit", "approve", "approve_high_risk", "take_back", "export", "delete", "audit"}),
     "auditor": frozenset({"view", "audit"}),
 }
 OPEN = ("needs_review", "high_risk")
@@ -298,6 +298,20 @@ class Service:
             booked.uses += 1
             session.flush()
 
+    @staticmethod
+    def _forget(session: Session, invoice: Invoice) -> None:
+        """Undo _learn for an approval that was taken back."""
+        for line, code in zip(Extraction.from_json(invoice.extraction).lines, invoice.coding or [], strict=False):
+            description = line["description"].value
+            if not description or not code["account"]:
+                continue
+            booked = session.get(Booked, (invoice.vendor_id, key(description)[:120], code["account"]))
+            if booked is not None:
+                booked.uses -= 1
+                if booked.uses <= 0:
+                    session.delete(booked)
+                session.flush()
+
     def _accept(self, session: Session, invoice: Invoice) -> bool:
         """Reserve this vendor and number. False when another invoice already has them."""
         if not invoice.vendor_id or not invoice.number:
@@ -506,6 +520,47 @@ class Service:
             invoice.version += 1
             audit.write(session, user.email, "rejected", invoice.ref, note=note)
 
+    @staticmethod
+    def held_by(session: Session, invoice: Invoice) -> str | None:
+        """Why an accepted invoice has to stay as it is, or None while it has not left this system."""
+        for export in session.scalars(select(Export).where(Export.invoice_id == invoice.id).order_by(Export.id)):
+            if export.target != "ledger":
+                return f"This invoice is in a {export.target.upper()} file that was handed out and has to be kept. Correct it where the file went."
+            if export.state == "done":
+                return "This invoice was sent to the ledger and has to be kept. Correct it there."
+            if export.state == "sending":
+                return "This invoice is on its way to the ledger. The ledger may hold it already, so it has to be kept. Send to the ledger again first."
+        return None
+
+    def take_back(self, user: User, invoice_id: int, note: str, version: int | None = None) -> None:
+        """Open an accepted invoice again, as long as nothing has taken it over. It then waits for a person."""
+        need(user, "take_back")
+        note = values.clean(note)[:500]
+        if len(note) < NOTE_MINIMUM:
+            raise Refused("Say why the invoice is taken back.", 422)
+        with _deciding, self.sessions.begin() as session:
+            invoice = session.get(Invoice, invoice_id, with_for_update=True)
+            if invoice is None:
+                raise Refused("There is no such invoice.", 404)
+            if invoice.status not in BOOKABLE:
+                raise Refused("Only an accepted invoice can be taken back.")
+            if version is not None and version != invoice.version:
+                raise Refused("Somebody else changed this invoice in the meantime. Reload it and look again.")
+            if reason := self.held_by(session, invoice):
+                raise Refused(reason)
+            was = invoice.status
+            if was == "approved":
+                self._forget(session, invoice)
+            for table in (Export, Accepted):  # the export is one that the ledger refused or never got
+                session.execute(delete(table).where(table.invoice_id == invoice_id))
+            invoice.status = "needs_review"  # so that it does not count as accepted while it is checked again
+            session.flush()
+            route = self._check(session, invoice, Extraction.from_json(invoice.extraction))
+            invoice.status = "needs_review" if route == "ready" else route  # a person took it back, a person lets it go again
+            invoice.decided_by = invoice.decided_at = invoice.decision_note = None
+            invoice.version += 1
+            audit.write(session, user.email, "taken back", invoice.ref, note=note, was=was)
+
     def erase(self, user: User, invoice_id: int) -> None:
         """Remove an invoice with everything read from it. The log keeps that it existed, not what it said."""
         need(user, "delete")
@@ -515,9 +570,8 @@ class Service:
                 raise Refused("There is no such invoice.", 404)
             if invoice.status == "reading":
                 raise Refused("The file is being read. Try again in a moment.")
-            sent = session.scalar(select(Export.state).where(Export.invoice_id == invoice_id, Export.target == "ledger"))
-            if sent:
-                raise Refused("This invoice was sent to the ledger and has to be kept." if sent == "done" else "This invoice is on its way to the ledger. The ledger may hold it already, so it has to be kept.")
+            if reason := self.held_by(session, invoice):
+                raise Refused(reason)
             ref = invoice.ref
             for table in (Edit, Export, Accepted):
                 session.execute(delete(table).where(table.invoice_id == invoice_id))
@@ -537,7 +591,7 @@ def in_short(check: dict[str, Any]) -> str:
     return check["message"]
 
 
-def summary(invoice: Invoice, exported: list[str]) -> dict[str, Any]:
+def summary(invoice: Invoice, exported: list[str], refused: bool = False) -> dict[str, Any]:
     failed = [c for c in invoice.checks or [] if not c["ok"]]
     read = lambda name: (invoice.extraction or {}).get("fields", {}).get(name, {}).get("value")
     worst = sorted(failed, key=lambda c: {"duplicate": 0, "high": 1}.get(c["level"], 2))
@@ -545,4 +599,4 @@ def summary(invoice: Invoice, exported: list[str]) -> dict[str, Any]:
             "vendor": read("vendor_name"), "number": invoice.number, "issue_date": invoice.issue_date, "due_date": read("due_date"), "total": invoice.total, "currency": invoice.currency,
             "doc_type": (invoice.extraction or {}).get("doc_type"), "part": invoice.part, "reason": worst[0]["message"] if worst else invoice.error, "open_checks": len(failed),
             "issue": {"code": worst[0]["code"], "title": title(worst[0]["code"]), "detail": in_short(worst[0])} if worst else None,
-            "scanned": any(p["source"] == "ocr" for p in (invoice.document or {}).get("pages", [])), "exported": exported}
+            "scanned": any(p["source"] == "ocr" for p in (invoice.document or {}).get("pages", [])), "exported": exported, "refused": refused}

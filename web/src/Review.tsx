@@ -148,6 +148,7 @@ export function Review({ id, me, rows = [], onChanged }: { id: number; me: Me; r
           {["approved", "rejected"].includes(invoice.status) && place < 0 && after && <a className="button main" href={`#/invoice/${after.id}`}>Next one waiting</a>}
           {invoice.status === "failed" && me.can.includes("upload") && <button className="main" onClick={() => run(send("POST", `/api/invoices/${id}/retry`))}>Try again</button>}
           {open && me.can.includes("approve") && invoice.status !== "duplicate" && <Decide key={invoice.version} invoice={invoice} run={run} />}
+          {["ready", "approved"].includes(invoice.status) && me.can.includes("take_back") && !invoice.held && <TakeBack key={invoice.version} invoice={invoice} run={run} />}
         </header>
         <Pages invoice={invoice} spots={spots} chosen={chosen} lit={hover} onChoose={setChosen} onHover={setHover} />
         <div className="panel">
@@ -198,7 +199,7 @@ export function Review({ id, me, rows = [], onChanged }: { id: number; me: Me; r
           <footer>
             <p>{invoice.ref}, file {invoice.filename}, uploaded by {invoice.uploaded_by}, {time(invoice.created_at)}.{invoice.extractor && ` Values from ${invoice.extractor}`}{invoice.usage?.input_tokens ? `, ${amount(String(invoice.usage.input_tokens))} tokens read and ${amount(String(invoice.usage.output_tokens ?? 0))} written` : ""}{invoice.extractor && "."}
               {invoice.exports.map((item) => ` ${item.target === "ledger" ? `In the ledger as ${item.remote_id}` : `In a ${item.target.toUpperCase()} file`}, ${time(item.at)}.`)}</p>
-            {me.can.includes("delete") && !invoice.exports.some((item) => item.target === "ledger") && !unread && <Erase id={id} what={invoice.status === "split" ? "file" : "invoice"} onProblem={setProblem} onDone={onChanged} />}
+            {me.can.includes("delete") && !invoice.held && !unread && <Erase id={id} what={invoice.status === "split" ? "file" : "invoice"} onProblem={setProblem} onDone={onChanged} />}
           </footer>
         </div>
       </main>
@@ -212,6 +213,8 @@ function Standing({ invoice, me, open }: { invoice: Detail; me: Me; open: boolea
   const note = invoice.decision_note ? ` “${invoice.decision_note}”` : "";
   if (invoice.status === "approved") says.push(`Approved by ${invoice.decided_by}, ${time(invoice.decided_at)}.${note}`);
   if (invoice.status === "rejected") says.push(`Rejected by ${invoice.decided_by}, ${time(invoice.decided_at)}.${note}`);
+  if (invoice.ledger_said) says.push(<b>The ledger did not take this invoice. {invoice.ledger_said}</b>);
+  if (invoice.ledger_said && me.can.includes("take_back")) says.push("Put the setup right and send to the ledger again, or take the invoice back to correct or reject it.");
   if (invoice.status === "received" || invoice.status === "reading") says.push("This file is being read.");
   if (invoice.status === "failed") says.push(`This file could not be read. ${invoice.reason ?? ""}`);
   if (invoice.status === "split") says.push("This file held several invoices. Each of them went its own way.");
@@ -404,6 +407,26 @@ function Decide({ invoice, run }: { invoice: Detail; run: (action: Promise<unkno
             <textarea autoFocus rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder={asking === "approve" ? "For example: called the vendor on the number we have on file" : ""} />
           </label>
           <div><button type="button" onClick={() => setAsking(null)}>Cancel</button><button className="main" disabled={note.trim().length < least}>{asking === "approve" ? "Approve anyway" : "Reject this invoice"}</button></div>
+        </form>
+      )}
+    </div>
+  );
+}
+
+/** Opens an accepted invoice again. Offered only while neither the ledger nor a file has it. */
+function TakeBack({ invoice, run }: { invoice: Detail; run: (action: Promise<unknown>) => Promise<unknown> }) {
+  const [asking, setAsking] = useState(false);
+  const [note, setNote] = useState("");
+  return (
+    <div className="decide">
+      <button aria-expanded={asking} onClick={() => setAsking(!asking)}>Take back</button>
+      {asking && (
+        <form className="ask" onKeyDown={(e) => e.key === "Escape" && setAsking(false)} onSubmit={(event) => { event.preventDefault(); void run(send("POST", `/api/invoices/${invoice.id}/take-back`, { note, version: invoice.version })); }}>
+          <label>Why is this invoice taken back?
+            <textarea autoFocus rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="For example: the vendor sent a corrected invoice" />
+          </label>
+          <p>It waits for a person again and is not sent to the ledger until somebody approves it.</p>
+          <div><button type="button" onClick={() => setAsking(false)}>Cancel</button><button className="main" disabled={note.trim().length < 10}>Take it back</button></div>
         </form>
       )}
     </div>

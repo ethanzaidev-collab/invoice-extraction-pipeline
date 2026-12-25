@@ -8,8 +8,8 @@ import pytest
 from sqlalchemy import select, text
 
 from invoicepipe import audit
-from invoicepipe.db import Accepted, Audit, Edit, Export, Invoice
-from invoicepipe.export import DemoLedger, LedgerError, export_file, send_to_ledger, to_csv
+from invoicepipe.db import Accepted, Audit, Booked, Edit, Export, Invoice
+from invoicepipe.export import DemoLedger, LedgerError, earlier_files, export_file, file_again, send_to_ledger, to_csv
 from invoicepipe.service import Refused, safe_name
 
 NOTE = "Checked with the vendor by phone"
@@ -423,14 +423,14 @@ def test_standing_behind_a_value_nobody_read_counts_as_changing_it(service, peop
 class Picky(FakeLedger):
     """Cannot take one of the bills, the way QuickBooks cannot take a number of more than 21 characters."""
 
-    def __init__(self, refuses: str, only_this: bool = True):
+    def __init__(self, refuses: str, only_this: bool = True, refused: bool = False):
         super().__init__()
-        self.refuses, self.only_this = refuses, only_this
+        self.refuses, self.only_this, self.refused = refuses, only_this, refused
 
     def send(self, bill, key):
         if bill["reference"] == self.refuses:
             self.calls += 1
-            raise LedgerError(f"The ledger cannot take {bill['invoice_number']}.", only_this=self.only_this)
+            raise LedgerError(f"The ledger cannot take {bill['invoice_number']}.", only_this=self.only_this, refused=self.refused)
         return super().send(bill, key)
 
 
@@ -478,3 +478,119 @@ def test_a_tax_amount_accepted_without_a_rate_is_exported(service, people, sampl
     bill = record(get(service, number))
     assert Decimal(bill["tax_total"]) > 0 and bill["taxes"] == []
     assert Decimal(bill["subtotal"]) + Decimal(bill["shipping"] or 0) - Decimal(bill["discount"] or 0) + Decimal(bill["tax_total"]) == Decimal(bill["total"])
+
+
+def test_an_accepted_invoice_can_be_taken_back_until_it_has_left(service, people, receive):
+    number, route = receive("S-01")
+    assert route == "ready"
+    with pytest.raises(Refused, match="role"):
+        service.take_back(people["reviewer"], number, NOTE)
+    with pytest.raises(Refused, match="Say why"):
+        service.take_back(people["manager"], number, "oops")
+    with pytest.raises(Refused, match="Somebody else"):
+        service.take_back(people["manager"], number, NOTE, version=99)
+    service.take_back(people["manager"], number, NOTE)
+    back = get(service, number)
+    assert (back.status, back.decided_by, back.version) == ("needs_review", None, 2)
+    with service.sessions() as session:
+        assert session.scalars(select(Accepted)).all() == []
+        entry = next(e for e in session.scalars(select(Audit)) if e.action == "taken back")
+        assert (entry.user, entry.invoice_ref, entry.detail) == (people["manager"].email, "R-0001", {"note": NOTE, "was": "ready"})
+    assert send_to_ledger(service, people["manager"], FakeLedger())["sent"] == []  # it is not accepted any more
+    with pytest.raises(Refused, match="Only an accepted"):
+        service.take_back(people["manager"], number, NOTE)
+
+    service.approve(people["manager"], number, "", 2)  # nothing was changed, so the same person may
+    assert send_to_ledger(service, people["manager"], FakeLedger())["sent"] == ["R-0001"]
+    with pytest.raises(Refused, match="sent to the ledger"):
+        service.take_back(people["manager"], number, NOTE)
+    assert get(service, number).status == "approved"
+
+
+def test_an_invoice_in_a_file_stays_as_it_is(service, people, receive):
+    number, _ = receive("S-01")
+    assert export_file(service, people["manager"], "csv")[1] == 1
+    for action in (lambda: service.take_back(people["manager"], number, NOTE), lambda: service.erase(people["manager"], number)):
+        with pytest.raises(Refused, match="CSV file that was handed out"):
+            action()
+    assert get(service, number).status == "ready"
+
+
+def test_taking_back_an_approval_forgets_what_it_taught(service, people, receive):
+    def learned() -> dict:
+        with service.sessions() as session:
+            return {(b.vendor_id, b.item, b.account): b.uses for b in session.scalars(select(Booked))}
+
+    number, _ = receive("S-05")
+    before = learned()
+    service.approve(people["reviewer"], number, NOTE)
+    assert sum(learned().values()) > sum(before.values())
+    service.take_back(people["manager"], number, NOTE)
+    assert learned() == before
+    after = get(service, number)
+    assert after.status == "needs_review" and [c["code"] for c in after.checks if not c["ok"]] == ["total"]
+    service.reject(people["reviewer"], number, "Wrong total")
+
+
+def test_a_bill_the_ledger_refused_can_be_taken_back(service, people, receive):
+    stuck, _ = receive("S-01")
+    receive("S-02")
+    ledger = Picky("R-0001", refused=True)
+    for _ in range(2):
+        result = send_to_ledger(service, people["manager"], ledger)
+        assert result["waiting"] == 1 and "cannot take" in result["problem"]
+    with service.sessions() as session:
+        assert session.scalar(select(Export.state).where(Export.invoice_id == stuck)) == "refused"
+        entries = [e for e in session.scalars(select(Audit)) if e.action == "not taken by the ledger"]
+        assert len(entries) == 1 and entries[0].invoice_ref == "R-0001" and "cannot take" in entries[0].detail["reason"]
+    service.take_back(people["manager"], stuck, NOTE)
+    assert send_to_ledger(service, people["manager"], ledger) == {"sent": [], "waiting": 0, "problem": None}
+    service.reject(people["manager"], stuck, "The number is too long for the ledger")
+    with service.sessions() as session:
+        assert session.scalars(select(Export).where(Export.invoice_id == stuck)).all() == []
+
+
+def test_a_refusal_after_a_lost_answer_proves_nothing(service, people, receive):
+    """The first try may have reached the ledger. What it says later about another request does not take that back."""
+    number, _ = receive("S-01")
+    lossy = FakeLedger()
+    lossy.lose_answers = 1
+    assert send_to_ledger(service, people["manager"], lossy)["sent"] == []
+    send_to_ledger(service, people["manager"], Picky("R-0001", refused=True))
+    with service.sessions() as session:
+        assert session.scalar(select(Export.state).where(Export.invoice_id == number)) == "sending"
+    with pytest.raises(Refused, match="may hold it already"):
+        service.take_back(people["manager"], number, NOTE)
+    assert send_to_ledger(service, people["manager"], lossy)["sent"] == ["R-0001"]
+
+
+def test_a_bill_that_was_never_tried_can_be_taken_back(service, people, receive):
+    receive("S-01")
+    behind, _ = receive("S-02")
+    send_to_ledger(service, people["manager"], Picky("R-0001", only_this=False))  # the ledger is down at the first bill
+    with service.sessions() as session:
+        assert session.scalar(select(Export.state).where(Export.invoice_id == behind)) == "queued"
+    service.take_back(people["manager"], behind, NOTE)
+    assert get(service, behind).status == "needs_review"
+
+
+def test_a_lost_file_can_be_made_again(service, people, receive):
+    receive("S-01")
+    receive("S-02")
+    first, count = export_file(service, people["manager"], "csv")
+    receive("S-04")
+    export_file(service, people["manager"], "json")
+    files = earlier_files(service, people["manager"])
+    assert [(f["target"], f["invoices"], f["by"]) for f in files] == [("json", 3, people["manager"].name), ("csv", 2, people["manager"].name)]
+    assert file_again(service, people["manager"], files[1]["id"]) == (first, count, "csv")
+    assert export_file(service, people["manager"], "csv")[1] == 1  # making it again did not put anything back in line
+    with service.sessions() as session:
+        again = [e for e in session.scalars(select(Audit)) if e.action == "exported again"]
+        assert len(again) == 1 and again[0].detail == {"target": "csv", "file": files[1]["id"], "invoices": ["R-0001", "R-0002"]}
+        other = next(e.id for e in session.scalars(select(Audit)) if e.action == "checked")
+    for missing in (other, 10_000):
+        with pytest.raises(Refused, match="no such file"):
+            file_again(service, people["manager"], missing)
+    for action in (lambda: earlier_files(service, people["reviewer"]), lambda: file_again(service, people["reviewer"], files[0]["id"])):
+        with pytest.raises(Refused, match="role"):
+            action()

@@ -1,7 +1,7 @@
 import { ChevronRight, CircleCheck, Download, LoaderCircle, Search, SendHorizontal, Upload } from "lucide-react";
-import { type DragEvent, useRef, useState } from "react";
-import { type Me, type Summary, download, send, upload } from "./api";
-import { amount, day, plural } from "./format";
+import { type DragEvent, useCallback, useEffect, useRef, useState } from "react";
+import { type EarlierFile, type Me, type Summary, download, get, send, upload } from "./api";
+import { amount, day, plural, time } from "./format";
 import { ASIDE, Money, Pill, Sign, Stats, TONES, aside, passed, waiting, working } from "./parts";
 import { Whole } from "./Whole";
 
@@ -23,8 +23,12 @@ export function Inbox({ me, rows, view, reload, reader = "" }: { me: Me; rows: S
   const [over, setOver] = useState(false);
   const [words, setWords] = useState("");
   const [only, setOnly] = useState<"all" | "high_risk" | "other">("all");
+  const [earlier, setEarlier] = useState<EarlierFile[]>([]);
   const picker = useRef<HTMLInputElement>(null);
   const can = (what: string) => me.can.includes(what);
+  const exports = view === "passed" && me.can.includes("export");
+  const list = useCallback(() => (exports ? get<EarlierFile[]>("/api/exports/files").then(setEarlier, () => undefined) : Promise.resolve()), [exports]);
+  useEffect(() => { void list(); }, [list]);
 
   const add = async (files: FileList | null) => {
     if (!files?.length) return;
@@ -47,8 +51,10 @@ export function Inbox({ me, rows, view, reload, reader = "" }: { me: Me; rows: S
   const toCsv = () =>
     download("csv").then((count) => {
       setMessage(count ? `${plural(count, "invoice")} saved as invoices.csv.` : "Nothing new to save: every accepted invoice is in an earlier CSV file.");
-      return reload();
+      return Promise.all([reload(), list()]);
     }, (error: Error) => setMessage(error.message));
+  const again = (file: EarlierFile) =>
+    download(file.target, file.id).then((count) => setMessage(`The file of ${time(file.at)} saved once more, with ${plural(count, "invoice")}.`), (error: Error) => setMessage(error.message));
 
   if (!rows) return <main className="page" />;
   const all = { open: waiting, passed, aside }[view](rows);
@@ -72,6 +78,15 @@ export function Inbox({ me, rows, view, reload, reader = "" }: { me: Me; rows: S
         {view !== "passed" && can("upload") && files}
       </header>
       <p className="message" role="status">{message}</p>
+      {exports && earlier.length > 0 && (
+        <details className="more earlier">
+          <summary>Earlier files</summary>
+          <ul>{earlier.map((file) => (
+            <li key={file.id}><span>{file.target.toUpperCase()} with {plural(file.invoices, "invoice")}</span><small>{file.by}, {time(file.at)}</small>
+              <button className="link" onClick={() => void again(file)}>Save it again</button></li>
+          ))}</ul>
+        </details>
+      )}
       {view === "open" && checked > 0 && (
         <Stats items={[
           { name: "Waiting for a person", value: all.length }, { name: "High risk", value: high, tone: high ? "red" : undefined },
@@ -111,8 +126,8 @@ function Row({ row, view }: { row: Summary; view: View }) {
   const sent = row.exported.includes("ledger");
   // Nothing is wrong with it any more, and it still waits: somebody corrected it, and correcting never approves.
   const corrected = row.status === "needs_review" && !row.issue;
-  const title = corrected ? "Corrected, waits for approval" : view === "passed" ? (sent ? "In the ledger" : "Ready for the ledger") : row.status === "split" ? "Held several invoices" : row.status === "failed" ? "Could not be read" : (row.issue?.title ?? "Rejected");
-  const detail = corrected ? "Every check passes now" : view === "passed" ? (row.doc_type === "credit_note" ? "Credit note" : row.due_date && `Due ${day(row.due_date)}`) : row.status === "split" ? "Each is listed on its own" : (row.issue?.detail ?? row.reason);
+  const title = corrected ? "Corrected, waits for approval" : view === "passed" ? (sent ? "In the ledger" : row.refused ? "Not taken by the ledger" : "Ready for the ledger") : row.status === "split" ? "Held several invoices" : row.status === "failed" ? "Could not be read" : (row.issue?.title ?? "Rejected");
+  const detail = corrected ? "Every check passes now" : view === "passed" ? (row.refused && !sent ? "Open it to see why" : row.doc_type === "credit_note" ? "Credit note" : row.due_date && `Due ${day(row.due_date)}`) : row.status === "split" ? "Each is listed on its own" : (row.issue?.detail ?? row.reason);
   return (
     <li>
       <a className={`row ${row.status}`} href={`#/invoice/${row.id}`}>

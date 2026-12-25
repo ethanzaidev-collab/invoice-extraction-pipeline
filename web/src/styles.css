@@ -264,6 +264,13 @@ tr:hover .remove, .remove:focus-visible { opacity: 1; }
 .ask label { display: grid; gap: 8px; font-weight: 580; }
 .ask textarea { font-weight: 450; resize: vertical; }
 .ask div { display: flex; justify-content: flex-end; gap: 10px; }
+.ask p { margin: 0; color: var(--soft); font-size: 0.8929rem; }
+.earlier { margin-bottom: 16px; padding: 11px 16px; border-radius: 11px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); }
+.earlier ul { margin: 0; padding: 0; list-style: none; }
+.earlier li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 9px 0; border-top: 1px solid var(--line-soft); }
+.earlier li span { font-weight: 560; }
+.earlier li small { color: var(--soft); }
+.earlier li button { margin-left: auto; }
 
 /* Figures, accuracy, log */
 .lead { color: var(--soft); margin-top: -8px; margin-bottom: 20px; }

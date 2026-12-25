@@ -54,8 +54,12 @@ def told(action: str, detail: dict[str, Any]) -> str:
     if action in ("approved", "rejected"):
         despite = "".join(f" {title(code)}." for code in x("despite") or [])
         return " ".join(part for part in (f'"{x("note")}"' if x("note") else "", f"Although:{despite}" if despite else "") if part)
-    if action == "failed":
+    if action in ("failed", "not taken by the ledger"):
         return x("reason") or ""
+    if action == "taken back":
+        return f'"{x("note")}"'
+    if action == "exported again":
+        return f"The {str(x('target')).upper()} file of entry {x('file')} once more: " + ", ".join(x("invoices") or [])
     if action == "exported":
         return f"To the ledger, as {x('bill')}" if x("bill") else f"To a {str(x('target')).upper()} file: " + ", ".join(x("invoices") or [])
     return "; ".join(f"{key}: {value}" for key, value in detail.items() if value not in (None, "", []))
