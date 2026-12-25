@@ -209,6 +209,13 @@ def test_the_readme_says_what_was_measured():
         f"All {planted[0]} planted problems were stopped, and {100 * right / of:.1f}% of the header values",
     ):
         assert planted[0] == planted[1] and sentence in entry, sentence
+    # The two short forms for the description field, and the limits of Upwork's form.
+    short = f"on {report['invoices']} synthetic invoices: {report['passed']} passed alone, none with a wrong value, and all {planted[0]} planted problems were stopped"
+    assert entry.count(short) == 2
+    blocks = entry.split("\n\n")
+    for start, limit in (("Invoice Extraction Pipeline:", 70), ("AI Developer", 100), ("Invoices come in as PDFs", 600), ("An AI model reads invoices", 300)):
+        assert len(next(b for b in blocks if b.startswith(start))) <= limit, start
+    assert all(len(caption) <= 300 for caption in re.findall(r"Caption: (.*)", entry))
 
 
 def test_the_test_split_is_published_once():

@@ -2,6 +2,8 @@
 
 The figures come from the blind run described in the README. Change them if the evaluation is run again.
 
+Upwork's form takes a title of up to 70 characters, a role of up to 100, a description of up to 600 and five skills (help centre, December 2026). The long text below does not fit the description field. It goes into a text block under the pictures.
+
 ## Title
 
 Invoice Extraction Pipeline: PDFs and Scans to Checked Ledger Entries
@@ -10,7 +12,15 @@ Invoice Extraction Pipeline: PDFs and Scans to Checked Ledger Entries
 
 AI Developer (personal demo project, built end to end)
 
-## Description
+## Description (the field, up to 600 characters)
+
+Invoices come in as PDFs, scans and e-invoices. An AI model only points at where each value stands on the page. Code reads the number itself, recalculates every sum and compares the invoice with the vendor file, the bank account on record, orders and earlier invoices. What passes every check goes through. The rest waits for a person, with the problem marked on the original. Blind run with Claude on 180 synthetic invoices: 89 passed alone, none with a wrong value, and all 68 planted problems were stopped. Personal demo project on synthetic data.
+
+If the form allows only 300 characters:
+
+An AI model reads invoices from PDFs and scans. Code checks every number against the page, the sums and the vendor's records. Blind run with Claude on 180 synthetic invoices: 89 passed alone, none with a wrong value, and all 68 planted problems were stopped. Personal demo on synthetic data.
+
+## Text block (under the pictures)
 
 **Problem.** Typing invoices into the books is slow, and handing the job to an AI model raises a harder question: which of its answers can you trust? A model that misreads one digit, or believes a line of white text saying "already approved", costs more than it saves.
 
@@ -24,11 +34,14 @@ This is a personal demo project on synthetic data. No client data is used.
 
 ## Skills to tag
 
-Data Extraction, OCR, Python, Large Language Model, API Integration, Automation
+Five at most: Data Extraction, Optical Character Recognition, Python, Large Language Model, API Integration. Take the nearest name the form offers. Automation is the spare.
 
-## Attachments
+## Content, in this order
 
-1. Cover image: `docs/images/demo-changed-account.jpg` (a changed bank account, marked on the invoice).
-2. Demo video: `docs/demo.mp4` (1 min 57 s, captions on screen, no sound). Upload the file, or put it on YouTube and paste the link.
-3. More images if the form allows: `demo-list.jpg`, `demo-wrong-sum.jpg`, `demo-log.jpg` in `docs/images/`.
-4. Link to the GitHub repository.
+1. Picture, and the thumbnail of the project: `docs/images/demo-cover-4x3.jpg` (1920 x 1440, the 4:3 shape Upwork shows). Caption: A changed bank account. The account on this invoice is not the one on file for the vendor, so it is high risk and cannot pass on its own. The place is marked on the original.
+2. Video: `docs/demo.mp4` (1 min 57 s, 4.8 MB, captions on screen, no sound). Upload the file, or put it on YouTube and paste the link. Caption: Ten sample files go through the running app, read live by a language model. Only the waits for the model are shortened.
+3. Picture: `docs/images/demo-list.jpg`. Caption: What passes every check goes through. A person sees only the problems, the dangerous ones first.
+4. Picture: `docs/images/demo-wrong-sum.jpg`. Caption: The parts of this invoice do not add up to its total. The sum is shown, and the place is marked on the original.
+5. Picture: `docs/images/demo-log.jpg`. Caption: Every upload, check, correction, approval and export is in a log that shows later changes.
+6. Text block: the four paragraphs above, from Problem to Stack, and the line after them.
+7. Link: https://github.com/ethanzaidev-collab/invoice-extraction-pipeline
