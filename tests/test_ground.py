@@ -53,7 +53,7 @@ def test_pointing_without_saying_what_is_there_is_not_enough():
 
 def test_only_an_account_is_excused_when_the_word_was_masked():
     """Masked words were never shown, so the extractor cannot repeat them. For an account that is meant to be, an amount has to be typed in by a person."""
-    doc = page("Total", "1234", "XX27TEST00000000004004")
+    doc = page("Total", "$1,234.50", "XX27TEST00000000004004")
     found = ground({"fields": {"total": {"value": "****", "words": [2]}, "bank_account": {"value": "****", "words": [3]}}}, doc, masked=frozenset({2, 3})).fields
     assert found["total"].status == "unconfirmed"
     assert (found["bank_account"].value, found["bank_account"].status) == ("XX27TEST00000000004004", "confirmed")

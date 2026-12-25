@@ -79,12 +79,14 @@ def test_an_account_is_found_however_it_is_split(line):
 
 
 def test_capitals_and_addresses_are_not_an_account():
-    doc = page("TAX DUE NET VAT FOR ALL GBR USA", "PO BOX 1234 ZZ 00000 USA", "10 OCT 2026 PO 4471 QTY 12")
+    doc = page("TAX DUE NET VAT FOR ALL GBR USA", "PO BOX 1234 ZZ 00000 USA", "10 OCT 2026 PO 4471 QTY 12", "PLEASE SEND BACK THIS FORM WITH YOUR NEXT BILL")
     assert words_to_mask(doc, ALL) == frozenset()
 
 
 def test_a_column_of_quantities_is_not_an_account():
-    doc = page(*[f"{n} Desk 12 1200 {n}00.00" for n in range(10, 30)])
+    doc = page(*[f"{n} Desk 1200 {n}00.00" for n in range(10, 30)])
+    for word in doc.words:  # as close as the lines of a table, and as the groups of an account in a narrow column
+        word.y0, word.y1 = 0.1 + 0.02 * word.line, 0.112 + 0.02 * word.line
     assert words_to_mask(doc, ALL) == frozenset()
 
 

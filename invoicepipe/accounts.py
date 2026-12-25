@@ -94,6 +94,8 @@ def account_like(doc: Document) -> list[tuple[list[Word], str]]:
             run = run[1:]  # the word IBAN in front
         number = "".join(normal_account(w.text) for w in run)
         digits = sum(c.isdigit() for c in number)
-        if len(number) >= SHORTEST - 2 and digits >= 10 and (not stacked or digits < len(number)):
+        # Accounts are printed in groups of four or in one piece. A date next to an order number is neither.
+        sizes = [len(normal_account(w.text)) for w in run]
+        if (sizes.count(4) >= 3 or max(sizes) >= 12) and digits >= 10 and (not stacked or digits < len(number)):
             out.append((run, number))
     return out
