@@ -21,7 +21,9 @@ MASKS = ("accounts", "emails", "phones")
 MOST_WORDS = 8000
 
 SYSTEM = """\
-You read invoices for the accounts payable team of {buyer}. You get the words printed on one document, and you say which words hold which value.
+You read incoming documents for an accounts payable team. You get the words printed on one file, and you say which words hold which value.
+
+The receiving company, whose team you work for, is: {buyer}
 
 How the document is shown
 - Every word has a number in front of it, for example 41:$377.44 is word 41. A word starts after a space.
@@ -43,7 +45,7 @@ Fields
   "order_confirmation" confirms an order. "delivery_note" lists what was delivered or packed. "other" is anything else.
   For everything except "invoice" and "credit_note", give vendor_name, and issue_date if printed, and leave all other fields, lines and taxes empty.
 - starts: the page numbers on which a separate document begins. Usually [1]. A further page starts a new document only if it has its own heading and its own number, not if it continues the table or shows the totals. If there are several documents, answer the fields for the first one only.
-- vendor_name: the company that sent the document, never {buyer}.
+- vendor_name: the company that sent the document, never the receiving company.
 - vendor_tax_id: the vendor's own tax number (VAT, GST, EIN, USt-IdNr., Steuernummer).
 - invoice_number: the number of this document. Not a customer, order, client or account number, and not the number of another invoice it refers to.
 - issue_date and due_date: when it was issued, and when payment is due.
