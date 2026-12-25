@@ -162,6 +162,7 @@ Each value's position is recorded by Chrome itself: the generator wraps the valu
 - **Account suggestions have only seen invented bookings.** The history in the demo is tidy. How often a suggestion is right in a real company depends on how consistently that company booked before.
 - **Three-way matching goes by description.** The demo's orders carry no article numbers. A vendor who words an item differently than the order gets a question, not a match.
 - **E-invoices:** discounts on single lines, prices for units such as "per 100" that do not come out even, and advance payments go to a person. Order data (Order-X) and other national forms are not read.
+- **A PDF is taken apart between pages only.** Two invoices printed on one page are not separated.
 - **An order's history starts with this system,** apart from quantities that the order itself lists as already billed.
 - **The reading process is limited, not isolated.** It has no secrets and hard resource limits, but it runs as the same user on the same machine and is not cut off from the network.
 - **Demo accounts.** Four fictional people with a published password. The server listens on this computer only. A real installation needs the company's own sign-in.
