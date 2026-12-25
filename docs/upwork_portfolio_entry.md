@@ -29,6 +29,6 @@ Data Extraction, OCR, Python, Large Language Model, API Integration, Automation
 ## Attachments
 
 1. Cover image: `docs/images/demo-changed-account.jpg` (a changed bank account, marked on the invoice).
-2. Demo video: `docs/demo.mp4` (1 min 51 s, captions on screen, no sound). Upload the file, or put it on YouTube and paste the link.
+2. Demo video: `docs/demo.mp4` (1 min 57 s, captions on screen, no sound). Upload the file, or put it on YouTube and paste the link.
 3. More images if the form allows: `demo-list.jpg`, `demo-wrong-sum.jpg`, `demo-log.jpg` in `docs/images/`.
 4. Link to the GitHub repository.

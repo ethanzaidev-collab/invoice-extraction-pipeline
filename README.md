@@ -10,7 +10,7 @@ Turns PDF and scanned invoices into checked ledger entries. Every value points a
 
 [![An invoice whose bank account is not the one on file: the place is marked on the original, and both accounts stand side by side](docs/images/demo-changed-account.jpg)](docs/demo.mp4)
 
-**[Watch the demo (1 min 51 s)](docs/demo.mp4).** Ten sample files go through the running app, read live by gpt-6.2-sol through a ChatGPT plan. The only edit is that the waits for the model are played faster. Afterwards every value the app had stored was compared with the known answers, see [the script](docs/demo_video_script.md).
+**[Watch the demo (1 min 57 s)](docs/demo.mp4).** Ten sample files go through the running app, read live by gpt-6.2-sol through a ChatGPT plan. The only edit is that the waits for the model are played faster. Afterwards every value the app had stored was compared with the known answers: the model got one wrong, and a check stopped that invoice. See [the script](docs/demo_video_script.md).
 
 | What passes, and what waits for a person | A wrong sum, marked on the original | The activity log |
 |---|---|---|
@@ -183,7 +183,7 @@ LLM_PROVIDER=chatgpt AS_OF_DATE=2026-12-22 python -m invoicepipe serve
 
 This is OpenAI's Sign in with ChatGPT for open-source apps on your own computer. Each invoice counts against your plan instead of an API bill. Under [OpenAI's terms](https://openai.com/policies/sign-in-with-chatgpt-terms/) a sign-in serves only the person who signed in, so the app refuses this mode when `ALLOWED_HOSTS` opens it to others, never picks it by itself, and does not run measurements with it. A team needs an API key. The sign-in is kept in `.chatgpt/`, readable by you only and ignored by git; `python -m invoicepipe chatgpt logout` withdraws it.
 
-Checked against the real service on 25 December 2026: signing in, the list of models, and 28 invoices with gpt-6.2-sol, which took 12 to 56 seconds each.
+Checked against the real service on 25 December 2026: signing in, the list of models, and 37 invoices with gpt-6.2-sol, which took 12 to 73 seconds each.
 
 ## Tests
 
@@ -225,7 +225,7 @@ Each value's position is recorded by Chrome itself: the generator wraps the valu
 - **Taking back ends where the invoice left.** Once the ledger or an exported file has an invoice, it can be neither taken back nor deleted here and has to be corrected where it went. After a try whose answer was lost, the app assumes that the ledger has the bill.
 - **QuickBooks has not been tried for real.** The adapter follows Intuit's schema file and error descriptions, checked by a contract test. It books tax as an expense line, which fits companies that do not reclaim it, and needs an access token that you renew yourself. The ledger in the demo is a stand-in kept in memory.
 - **An API key has not been tried for real.** The connections to Claude and GPT by key are tested with replies written after the providers' documentation. The blind run used the same prompt, in separate sessions instead of the paid interface.
-- **GPT has not been measured.** Through a ChatGPT plan, gpt-6.2-sol read the nine sample files of the demo that need a model, three times over, and every value was right. That shows that the connection works, not how accurate it is on other invoices.
+- **GPT has not been measured.** Through a ChatGPT plan, gpt-6.2-sol read the nine sample files of the demo that need a model, four times over. Three times every value was right. The fourth time, which is the one in the film, it took the client reference on a scan for a purchase order number; no such order exists, so the invoice went to a person. That shows that the connection works, not how accurate it is on other invoices.
 - **An account number that wraps onto the next line** is masked up to the line break. What follows the break can be sent.
 
 ## Adapting it to your business
