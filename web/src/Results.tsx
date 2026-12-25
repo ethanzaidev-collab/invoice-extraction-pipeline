@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { get } from "./api";
 import { day } from "./format";
-import { Stats } from "./parts";
+import { Stats, count } from "./parts";
 
 interface Score { right: number; of: number }
 interface Report {
@@ -15,7 +15,7 @@ interface Report {
 
 /** Full marks step back. Red is kept for a planted problem that got through. */
 const Cell = ({ score, planted = false }: { score: Score | undefined; planted?: boolean }) =>
-  score ? <td className={score.right === score.of ? "full" : planted ? "missed" : "short"}>{score.right} / {score.of}</td> : <td />;
+  score ? <td className={score.right === score.of ? "full" : planted ? "missed" : "short"}>{count(score.right)} / {count(score.of)}</td> : <td />;
 
 const added = (scores: Score[]): Score => ({ right: scores.reduce((sum, x) => sum + x.right, 0), of: scores.reduce((sum, x) => sum + x.of, 0) });
 

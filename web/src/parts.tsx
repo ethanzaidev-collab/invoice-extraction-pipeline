@@ -37,9 +37,12 @@ export const passed = (rows: Summary[]) => are(rows, PASSED);
 export const aside = (rows: Summary[]) => are(rows, ASIDE);
 export const working = (rows: Summary[]) => are(rows, ["received", "reading"]);
 
+/** 2142 reads as 2,142. */
+export const count = (value: ReactNode) => (typeof value === "number" ? amount(String(value)) : value);
+
 /** A few counts side by side. */
 export function Stats({ items }: { items: { name: string; value: ReactNode; of?: ReactNode; tone?: string }[] }) {
-  return <dl className="stats">{items.map((item) => <div key={item.name}><dt>{item.name}</dt><dd className={item.tone}>{item.value}{item.of !== undefined && <i> of {item.of}</i>}</dd></div>)}</dl>;
+  return <dl className="stats">{items.map((item) => <div key={item.name}><dt>{item.name}</dt><dd className={item.tone}>{count(item.value)}{item.of !== undefined && <i> of {count(item.of)}</i>}</dd></div>)}</dl>;
 }
 
 export const Money = ({ value, currency }: { value: string | null; currency: string | null | undefined }) => (value ? <>{amount(value)} <small>{currency}</small></> : null);

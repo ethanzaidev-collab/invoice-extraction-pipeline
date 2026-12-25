@@ -171,13 +171,14 @@ test("the accuracy page says so when nothing was measured, and marks what got th
   expect(await screen.findByText(/Not measured yet/)).toBeTruthy();
   unmount();
   const report = {
-    model: "a model", date: "2026-12-24", split: "test", invoices: 180, groups: ["known", "new"], fields: { Total: { known: { right: 100, of: 100 }, new: { right: 79, of: 80 } } },
+    model: "a model", date: "2026-12-24", split: "test", invoices: 180, groups: ["known", "new"], fields: { Total: { known: { right: 100, of: 100 }, new: { right: 79, of: 80 } }, Lines: { known: { right: 1289, of: 1318 } } },
     passed: 90, passed_wrong: 0, clean: 130, clean_to_person: 40, planted: { "Wrong sums": { right: 7, of: 8 } }, led_astray: { right: 10, of: 10 },
   };
   vi.stubGlobal("fetch", async () => new Response(JSON.stringify({ reports: [report] }), { headers: { "Content-Type": "application/json" } }));
   render(<Results />);
   expect((await screen.findByText("7 / 8")).className).toBe("missed");
   expect(screen.getByText("79 / 80").className).toBe("short");
+  expect(screen.getByText("1,289 / 1,318").className).toBe("short");
   expect(screen.getByText("100 / 100").className).toBe("full");
 });
 
