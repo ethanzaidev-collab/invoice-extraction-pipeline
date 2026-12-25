@@ -202,7 +202,7 @@ def test_a_letter_for_a_currency_sign_needs_a_sum_and_a_total_that_was_read_plai
 
 def test_a_damaged_amount_is_not_a_second_invoice_number(clean, world, empty_document):
     """Ostrapeak's numbers are seven bare digits, and so is an amount whose comma was read as a point."""
-    ext = from_truth(next(r for r in clean if r["fields"]["vendor_name"]["value"].startswith("Ostrapeak")))
+    ext = from_truth(next(r for r in clean if r["fields"]["vendor_name"]["value"].startswith("Ostrapeak") and r["doc_type"] == "invoice"))
     empty_document.words = [Word(900, 0, "$74.289.80", 0.8, 0.8, 0.9, 0.82, 1, source="ocr")]
     assert judge(ext, empty_document, world) == ("ready", set())
     empty_document.words = [Word(900, 0, "7428980", 0.8, 0.8, 0.9, 0.82, 1, source="ocr")]
