@@ -1,0 +1,118 @@
+"""Every route with every role, and what a browser is allowed to do."""
+
+from __future__ import annotations
+
+import re
+
+import pytest
+from conftest import DATA
+from fastapi.testclient import TestClient
+
+from invoicepipe.api import create_app
+from invoicepipe.seed import DEMO_USERS
+
+HEADER = {"X-Requested-With": "invoicepipe"}
+ROLES = {role: email for email, _, role in DEMO_USERS}
+ALL = {"clerk", "reviewer", "manager", "auditor"}
+# Who may use a route. A new route fails the test below until somebody has decided about it.
+ALLOWED = {
+    ("POST", "/api/invoices"): {"clerk", "reviewer", "manager"},
+    ("GET", "/api/invoices"): ALL,
+    ("GET", "/api/invoices/{invoice_id}"): ALL,
+    ("GET", "/api/invoices/{invoice_id}/pages/{number}"): ALL,
+    ("PATCH", "/api/invoices/{invoice_id}"): {"reviewer", "manager"},
+    ("POST", "/api/invoices/{invoice_id}/approve"): {"reviewer", "manager"},
+    ("POST", "/api/invoices/{invoice_id}/reject"): {"reviewer", "manager"},
+    ("DELETE", "/api/invoices/{invoice_id}"): {"manager"},
+    ("POST", "/api/exports/ledger"): {"manager"},
+    ("POST", "/api/exports/{target}"): {"manager"},
+    ("GET", "/api/audit"): {"manager", "auditor"},
+}
+OPEN_TO_ALL = {("GET", "/api/demo"), ("POST", "/api/session"), ("GET", "/api/session"), ("DELETE", "/api/session")}
+
+
+@pytest.fixture
+def app(settings):
+    return create_app(settings, worker=False)
+
+
+def client(app, role: str | None = None) -> TestClient:
+    out = TestClient(app, headers=HEADER)
+    if role:
+        assert out.post("/api/session", json={"email": ROLES[role], "password": "demo"}).status_code == 200
+    return out
+
+
+def routes(app) -> set[tuple[str, str]]:
+    return {(method, route.path) for route in app.routes if getattr(route, "methods", None) for method in route.methods if method not in ("HEAD", "OPTIONS")}
+
+
+def call(c: TestClient, method: str, path: str):
+    url = re.sub(r"\{invoice_id\}", "1", path).replace("{number}", "1").replace("{target}", "csv")
+    if (method, path) == ("POST", "/api/invoices"):
+        return c.post(url, files={"file": ("a.pdf", (DATA / "samples" / "S-01.pdf").read_bytes())})
+    body = {"path": "total", "value": "1.00", "version": 1} if method == "PATCH" else {"note": "a long enough note", "version": 1}
+    return c.request(method, url, json=None if method in ("GET", "DELETE") else body)
+
+
+def test_every_route_is_in_the_table(app):
+    assert routes(app) == set(ALLOWED) | OPEN_TO_ALL
+
+
+@pytest.mark.parametrize("role", [None, *sorted(ALL)])
+def test_every_role_on_every_route(app, role):
+    with_invoice = client(app, "clerk")
+    call(with_invoice, "POST", "/api/invoices")
+    c = client(app, role)
+    for (method, path), allowed in sorted(ALLOWED.items()):
+        status = call(c, method, path).status_code
+        if role is None:
+            assert status == 401, (method, path)
+        elif role in allowed:
+            assert status not in (401, 403), (role, method, path)
+        else:
+            assert status == 403, (role, method, path)
+
+
+def test_requests_from_other_sites_are_refused(app):
+    c = client(app, "manager")
+    del c.headers["X-Requested-With"]
+    for method, path in [*ALLOWED, *OPEN_TO_ALL]:
+        if method != "GET":
+            assert call(c, method, path).status_code == 403, (method, path)
+
+
+def test_the_session_cookie_cannot_be_made_up(app):
+    c = client(app, "clerk")
+    cookie = c.cookies["invoicepipe_session"]
+    for forged in ("", "x", cookie[:-1] + ("A" if cookie[-1] != "A" else "B"), cookie.split(".")[0], ROLES["manager"]):
+        other = TestClient(app, headers=HEADER, cookies={"invoicepipe_session": forged})
+        assert other.get("/api/invoices").status_code == 401
+    answer = c.post("/api/session", json={"email": ROLES["clerk"], "password": "demo"})
+    assert "httponly" in answer.headers["set-cookie"].lower() and "samesite=strict" in answer.headers["set-cookie"].lower()
+
+
+def test_wrong_passwords(app):
+    c = client(app)
+    same = {c.post("/api/session", json={"email": e, "password": p}).text for e, p in ((ROLES["manager"], "wrong"), ("nobody@quillfennel.example", "demo"), ("", ""))}
+    assert len(same) == 1 and "do not match" in same.pop()
+
+
+def test_headers_keep_the_page_closed(app):
+    policy = client(app).get("/api/demo").headers["content-security-policy"]
+    assert "default-src 'none'" in policy and "unsafe" not in policy and "frame-ancestors 'none'" in policy
+
+
+def test_uploads_are_checked_before_anything_opens_them(app, settings):
+    c = client(app, "clerk")
+    assert c.post("/api/invoices", files={"file": ("invoice.pdf", b"<script>alert(1)</script>")}).status_code == 415
+    assert c.post("/api/invoices", files={"file": ("invoice.pdf", b"%PDF-" + b"0" * (settings.max_file_mb * 1024 * 1024))}).status_code == 413
+    assert c.post("/api/invoices").status_code == 422
+    assert c.get("/api/invoices").json() == []
+
+
+def test_pages_cannot_be_used_to_reach_other_files(app):
+    c = client(app, "clerk")
+    call(c, "POST", "/api/invoices")
+    for path in ("0", "2", "..%2Foriginal.pdf", "1/../../secret_key", "-1"):
+        assert c.get(f"/api/invoices/1/pages/{path}").status_code in (404, 422)

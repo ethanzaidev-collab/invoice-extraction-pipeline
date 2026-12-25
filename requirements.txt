@@ -1,0 +1,17 @@
+# Reading files. PyMuPDF is left out on purpose: its AGPL licence does not fit an MIT project.
+pypdfium2~=5.16
+rapidocr~=3.10.1          # the wheel contains the OCR models, nothing is downloaded later
+onnxruntime~=1.32
+opencv-python-headless~=5.1
+numpy>=2.2
+pillow>=12
+# Values, storage, web
+rapidfuzz~=4.0
+sqlalchemy~=2.1
+psycopg[binary]~=3.3
+fastapi>=0.168,<1
+uvicorn>=0.58,<1
+python-multipart>=0.0.37
+httpx~=0.29
+argon2-cffi~=25.1
+itsdangerous~=2.2

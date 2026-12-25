@@ -1,0 +1,31 @@
+"""Settings, all from environment variables. See .env.example."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _int(name: str, default: int) -> int:
+    return int(os.environ.get(name) or default)
+
+
+@dataclass(frozen=True)
+class Settings:
+    database_url: str = field(default_factory=lambda: os.environ.get("DATABASE_URL") or f"sqlite:///{ROOT / 'var' / 'invoices.db'}")
+    storage: Path = field(default_factory=lambda: Path(os.environ.get("STORAGE_DIR") or ROOT / "var" / "files"))
+    max_file_mb: int = field(default_factory=lambda: _int("MAX_FILE_MB", 15))
+    max_pages: int = field(default_factory=lambda: _int("MAX_PAGES", 20))
+    read_timeout: int = field(default_factory=lambda: _int("READ_TIMEOUT_SECONDS", 120))
+    ocr_threads: int = field(default_factory=lambda: _int("OCR_THREADS", 4))
+    buyer_name: str = field(default_factory=lambda: os.environ.get("BUYER_NAME") or "Quillfennel Interiors Inc.")
+    as_of: str = field(default_factory=lambda: os.environ.get("AS_OF_DATE") or "")
+    ledger_url: str = field(default_factory=lambda: os.environ.get("LEDGER_URL") or "http://127.0.0.1:8231")
+
+    @property
+    def today(self) -> date:
+        return date.fromisoformat(self.as_of) if self.as_of else date.today()

@@ -1,0 +1,422 @@
+[
+ {
+  "id": "V01",
+  "name": "Wrenmoot Timber Co.",
+  "country": "US",
+  "currency": "USD",
+  "tax_id": "00-1000001",
+  "bank_account": "XX16TEST00000000001001",
+  "email": "billing@wrenmoot.example",
+  "terms_days": 30,
+  "past_totals": [
+   "4103.10",
+   "5111.33",
+   "1261.72",
+   "5202.99",
+   "4011.44",
+   "803.43",
+   "1078.40",
+   "2086.63",
+   "3278.18",
+   "4011.44",
+   "3278.18",
+   "9877.52"
+  ],
+  "past_numbers": [
+   "WT-09790",
+   "WT-00942",
+   "WT-04690",
+   "WT-08268"
+  ]
+ },
+ {
+  "id": "V02",
+  "name": "Ostrapeak Fasteners Inc.",
+  "country": "US",
+  "currency": "USD",
+  "tax_id": "00-1000002",
+  "bank_account": "XX52TEST00000000002002",
+  "email": "billing@ostrapeak.example",
+  "terms_days": 30,
+  "past_totals": [
+   "1197.21",
+   "366.85",
+   "978.69",
+   "1095.24",
+   "366.85",
+   "1313.75",
+   "1080.67",
+   "1372.02",
+   "1605.11",
+   "1270.05",
+   "978.69",
+   "1663.38"
+  ],
+  "past_numbers": [
+   "0009830",
+   "0004485",
+   "0006979",
+   "0006602"
+  ]
+ },
+ {
+  "id": "V03",
+  "name": "Vellorwick Lighting Ltd",
+  "country": "GB",
+  "currency": "GBP",
+  "tax_id": "GB000000003",
+  "bank_account": "XX88TEST00000000003003",
+  "email": "billing@vellorwick.example",
+  "terms_days": 30,
+  "past_totals": [
+   "9192.66",
+   "4504.02",
+   "2603.23",
+   "8178.90",
+   "10586.57",
+   "3616.98",
+   "322.27",
+   "9446.10",
+   "2223.07",
+   "12107.21",
+   "5010.90",
+   "12867.53"
+  ],
+  "past_numbers": [
+   "VL2026/0637",
+   "VL2026/9302",
+   "VL2026/3065",
+   "VL2026/6671"
+  ]
+ },
+ {
+  "id": "V04",
+  "name": "Murrowfenn Paints Ltd",
+  "country": "GB",
+  "currency": "GBP",
+  "tax_id": "GB000000004",
+  "bank_account": "XX27TEST00000000004004",
+  "email": "billing@murrowfenn.example",
+  "terms_days": 14,
+  "past_totals": [
+   "4548.86",
+   "10211.27",
+   "6617.82",
+   "11191.31",
+   "10429.06",
+   "7053.39",
+   "6835.61",
+   "10646.84",
+   "5420.00",
+   "3351.05",
+   "6944.50",
+   "11409.09"
+  ],
+  "past_numbers": [
+   "MP-2026-6024",
+   "MP-2026-6075",
+   "MP-2026-5846",
+   "MP-2026-2305"
+  ]
+ },
+ {
+  "id": "V05",
+  "name": "Nordquarl Stahlbau GmbH",
+  "country": "DE",
+  "currency": "EUR",
+  "tax_id": "DE000000005",
+  "bank_account": "XX63TEST00000000005005",
+  "email": "billing@nordquarl.example",
+  "terms_days": 30,
+  "past_totals": [
+   "4474.18",
+   "4939.86",
+   "1934.08",
+   "1341.39",
+   "2526.77",
+   "2188.09",
+   "1510.73",
+   "4389.51",
+   "2992.45",
+   "833.37",
+   "2696.11",
+   "4939.86"
+  ],
+  "past_numbers": [
+   "RE-2026-3508",
+   "RE-2026-4601",
+   "RE-2026-8201",
+   "RE-2026-0415"
+  ]
+ },
+ {
+  "id": "V06",
+  "name": "Fennowick Textiles Ltd",
+  "country": "GB",
+  "currency": "GBP",
+  "tax_id": "GB000000006",
+  "bank_account": "XX02TEST00000000006006",
+  "email": "billing@fennowick.example",
+  "terms_days": 30,
+  "past_totals": [
+   "20128.39",
+   "10960.51",
+   "9171.65",
+   "21246.42",
+   "18563.14",
+   "18563.14",
+   "8053.62",
+   "20575.60",
+   "11631.33",
+   "20575.60",
+   "7382.80",
+   "22588.06"
+  ],
+  "past_numbers": [
+   "F06277",
+   "F09297",
+   "F06315",
+   "F09106"
+  ]
+ },
+ {
+  "id": "V07",
+  "name": "Kestrelby Couriers Pte. Ltd.",
+  "country": "SG",
+  "currency": "SGD",
+  "tax_id": "M0-0000007-0",
+  "bank_account": "XX38TEST00000000007007",
+  "email": "billing@kestrelby.example",
+  "terms_days": 14,
+  "past_totals": [
+   "3505.25",
+   "2478.86",
+   "2393.32",
+   "6242.30",
+   "5558.04",
+   "853.73",
+   "5643.57",
+   "3077.59",
+   "1965.66",
+   "1794.59",
+   "1880.13",
+   "9321.48"
+  ],
+  "past_numbers": [
+   "KC006816",
+   "KC009518",
+   "KC004431",
+   "KC004153"
+  ]
+ },
+ {
+  "id": "V08",
+  "name": "Tallowquist Glassworks LLC",
+  "country": "US",
+  "currency": "USD",
+  "tax_id": "00-1000008",
+  "bank_account": "XX74TEST00000000008008",
+  "email": "billing@tallowquist.example",
+  "terms_days": 45,
+  "past_totals": [
+   "8535.00",
+   "14435.48",
+   "2798.43",
+   "6076.47",
+   "11813.05",
+   "12632.56",
+   "9682.32",
+   "17221.82",
+   "6076.47",
+   "7387.69",
+   "2962.33",
+   "17221.82"
+  ],
+  "past_numbers": [
+   "TG-265511",
+   "TG-261319",
+   "TG-263500",
+   "TG-261298"
+  ]
+ },
+ {
+  "id": "V09",
+  "name": "Pexforth Office Supply Inc.",
+  "country": "US",
+  "currency": "USD",
+  "tax_id": "00-1000009",
+  "bank_account": "XX13TEST00000000009009",
+  "email": "billing@pexforth.example",
+  "terms_days": 30,
+  "past_totals": [
+   "4394.01",
+   "9546.82",
+   "5054.63",
+   "13246.28",
+   "13642.65",
+   "11000.18",
+   "5979.49",
+   "6640.11",
+   "1223.04",
+   "5847.37",
+   "4261.88",
+   "13906.90"
+  ],
+  "past_numbers": [
+   "PX00004886",
+   "PX00002458",
+   "PX00002613",
+   "PX00000811"
+  ]
+ },
+ {
+  "id": "V10",
+  "name": "Cobbleray Plumbing Parts Pte. Ltd.",
+  "country": "SG",
+  "currency": "SGD",
+  "tax_id": "M0-0000010-0",
+  "bank_account": "XX49TEST00000000010010",
+  "email": "billing@cobbleray.example",
+  "terms_days": 30,
+  "past_totals": [
+   "5421.99",
+   "2192.90",
+   "5926.54",
+   "5623.81",
+   "5421.99",
+   "10366.54",
+   "9458.36",
+   "9155.63",
+   "2091.99",
+   "4816.54",
+   "2495.62",
+   "10568.36"
+  ],
+  "past_numbers": [
+   "CPP/2026/06040",
+   "CPP/2026/02641",
+   "CPP/2026/02672",
+   "CPP/2026/02402"
+  ]
+ },
+ {
+  "id": "V11",
+  "name": "Lindquarz Elektrik GmbH",
+  "country": "DE",
+  "currency": "EUR",
+  "tax_id": "DE000000011",
+  "bank_account": "XX85TEST00000000011011",
+  "email": "billing@lindquarz.example",
+  "terms_days": 14,
+  "past_totals": [
+   "16595.28",
+   "8357.63",
+   "3522.49",
+   "12476.45",
+   "2985.25",
+   "16416.20",
+   "13550.93",
+   "17669.75",
+   "14446.33",
+   "13909.09",
+   "5850.52",
+   "18744.23"
+  ],
+  "past_numbers": [
+   "202609059",
+   "202607311",
+   "202607108",
+   "202600770"
+  ]
+ },
+ {
+  "id": "V12",
+  "name": "Ambrevane Software Inc.",
+  "country": "US",
+  "currency": "USD",
+  "tax_id": "00-1000012",
+  "bank_account": "XX24TEST00000000012012",
+  "email": "billing@ambrevane.example",
+  "terms_days": 15,
+  "past_totals": [
+   "5299.89",
+   "3385.22",
+   "3675.32",
+   "5473.95",
+   "5764.05",
+   "2805.01",
+   "1702.63",
+   "890.34",
+   "1296.49",
+   "368.16",
+   "5822.07",
+   "5996.13"
+  ],
+  "past_numbers": [
+   "AMB-202606-8390",
+   "AMB-202604-4008",
+   "AMB-202606-6262",
+   "AMB-202603-0497"
+  ]
+ },
+ {
+  "id": "V13",
+  "name": "Hexmuir Tools Ltd",
+  "country": "GB",
+  "currency": "GBP",
+  "tax_id": "GB000000013",
+  "bank_account": "XX60TEST00000000013013",
+  "email": "billing@hexmuir.example",
+  "terms_days": 30,
+  "past_totals": [
+   "23739.24",
+   "37643.93",
+   "14670.96",
+   "42480.35",
+   "46107.66",
+   "41271.24",
+   "28575.65",
+   "36434.83",
+   "34016.62",
+   "23739.24",
+   "16484.61",
+   "61221.46"
+  ],
+  "past_numbers": [
+   "HX.009258",
+   "HX.002770",
+   "HX.008307",
+   "HX.005988"
+  ]
+ },
+ {
+  "id": "V14",
+  "name": "Umberwhistle Cleaning Services Pte. Ltd.",
+  "country": "SG",
+  "currency": "SGD",
+  "tax_id": "M0-0000014-0",
+  "bank_account": "XX96TEST00000000014014",
+  "email": "billing@umberwhistle.example",
+  "terms_days": 7,
+  "past_totals": [
+   "3972.28",
+   "8121.88",
+   "5070.71",
+   "10074.64",
+   "2629.76",
+   "4216.38",
+   "3362.05",
+   "12393.53",
+   "4338.42",
+   "5436.85",
+   "3606.14",
+   "12515.58"
+  ],
+  "past_numbers": [
+   "UCS-4013-26",
+   "UCS-5092-26",
+   "UCS-4402-26",
+   "UCS-9659-26"
+  ]
+ }
+]

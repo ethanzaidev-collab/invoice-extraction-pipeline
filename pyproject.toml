@@ -1,0 +1,33 @@
+[project]
+name = "invoicepipe"
+version = "0.1.0"
+description = "Invoices from PDF and scans to checked, traceable ledger entries"
+requires-python = ">=3.11"
+license = "MIT"
+
+[tool.ruff]
+line-length = 220
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C4", "SIM", "RUF"]
+ignore = [
+    "E731",    # short lambdas next to their only use
+    "S101",    # assert in tests and in the generator
+    "S311",    # seeded random numbers for synthetic data, not for secrets
+    "S603", "S607",  # fixed commands without a shell
+    "S105", "S106",  # demo password, see seed.py
+    "RUF001", "RUF002", "RUF003",  # typographic characters in shown text
+    "RUF012",
+    "SIM117",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error::DeprecationWarning:invoicepipe", "error::DeprecationWarning:synth"]
+
+[tool.ruff.lint.per-file-ignores]
+"synth/layouts.py" = ["E501"]  # HTML
+"invoicepipe/ledger_app.py" = ["E501"]
+"tests/*" = ["S"]

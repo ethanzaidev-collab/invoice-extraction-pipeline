@@ -1,0 +1,4864 @@
+[
+ {
+  "number": "PO-40176",
+  "vendor_id": "V04",
+  "currency": "GBP",
+  "net_total": "9434.97",
+  "lines": [
+   {
+    "description": "Matt emulsion 10 L, chalk white",
+    "quantity": "12",
+    "unit_price": "73.78"
+   },
+   {
+    "description": "Draught sealant, energy saving",
+    "quantity": "33",
+    "unit_price": "8.33"
+   },
+   {
+    "description": "Draught sealant, energy saving",
+    "quantity": "19",
+    "unit_price": "10.00"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "2",
+    "unit_price": "40.02"
+   },
+   {
+    "description": "Masonry paint 10 L",
+    "quantity": "12",
+    "unit_price": "67.75"
+   },
+   {
+    "description": "Draught sealant, energy saving",
+    "quantity": "3",
+    "unit_price": "8.40"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "5",
+    "unit_price": "73.90"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "8",
+    "unit_price": "36.45"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "6",
+    "unit_price": "57.80"
+   },
+   {
+    "description": "Masonry paint 10 L",
+    "quantity": "5",
+    "unit_price": "58.70"
+   },
+   {
+    "description": "Roller set, 9 inch",
+    "quantity": "1",
+    "unit_price": "9.00"
+   },
+   {
+    "description": "Masonry paint 10 L",
+    "quantity": "9",
+    "unit_price": "68.15"
+   },
+   {
+    "description": "Masking film, 20 m",
+    "quantity": "4",
+    "unit_price": "8.85"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "4",
+    "unit_price": "30.05"
+   },
+   {
+    "description": "Draught sealant, energy saving",
+    "quantity": "11",
+    "unit_price": "8.80"
+   },
+   {
+    "description": "Matt emulsion 10 L, chalk white",
+    "quantity": "7",
+    "unit_price": "42.70"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "4",
+    "unit_price": "45.10"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "12",
+    "unit_price": "29.71"
+   },
+   {
+    "description": "Masonry paint 10 L",
+    "quantity": "6",
+    "unit_price": "57.10"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "10",
+    "unit_price": "41.79"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "6",
+    "unit_price": "35.25"
+   },
+   {
+    "description": "Matt emulsion 10 L, chalk white",
+    "quantity": "5",
+    "unit_price": "68.50"
+   },
+   {
+    "description": "Roller set, 9 inch",
+    "quantity": "7",
+    "unit_price": "12.55"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "6",
+    "unit_price": "46.30"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "12",
+    "unit_price": "66.10"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "11",
+    "unit_price": "46.61"
+   },
+   {
+    "description": "Masking film, 20 m",
+    "quantity": "3",
+    "unit_price": "5.00"
+   },
+   {
+    "description": "Roller set, 9 inch",
+    "quantity": "14",
+    "unit_price": "12.30"
+   },
+   {
+    "description": "Draught sealant, energy saving",
+    "quantity": "16",
+    "unit_price": "10.65"
+   },
+   {
+    "description": "Draught sealant, energy saving",
+    "quantity": "33",
+    "unit_price": "11.50"
+   },
+   {
+    "description": "Masonry paint 10 L",
+    "quantity": "1",
+    "unit_price": "64.30"
+   },
+   {
+    "description": "Masking film, 20 m",
+    "quantity": "20",
+    "unit_price": "7.80"
+   },
+   {
+    "description": "Roller set, 9 inch",
+    "quantity": "21",
+    "unit_price": "10.05"
+   }
+  ]
+ },
+ {
+  "number": "PO-40436",
+  "vendor_id": "V11",
+  "currency": "EUR",
+  "net_total": "1808.20",
+  "lines": [
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "4",
+    "unit_price": "125.15"
+   },
+   {
+    "description": "Mantelleitung NYM-J 3x1,5, Ring",
+    "quantity": "11",
+    "unit_price": "66.45"
+   },
+   {
+    "description": "Fachbuch Elektroinstallation",
+    "quantity": "12",
+    "unit_price": "38.05"
+   },
+   {
+    "description": "Unterputzdose, Packung à 25",
+    "quantity": "5",
+    "unit_price": "24.01"
+   }
+  ]
+ },
+ {
+  "number": "PO-40633",
+  "vendor_id": "V09",
+  "currency": "USD",
+  "net_total": "2638.40",
+  "lines": [
+   {
+    "description": "Desk organiser",
+    "quantity": "6",
+    "unit_price": "19.35"
+   },
+   {
+    "description": "Archive box, pack of 20",
+    "quantity": "12",
+    "unit_price": "30.90"
+   },
+   {
+    "description": "Whiteboard 120 x 90",
+    "quantity": "4",
+    "unit_price": "119.44"
+   },
+   {
+    "description": "Toner cartridge, black",
+    "quantity": "8",
+    "unit_price": "75.38"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "3",
+    "unit_price": "172.50"
+   },
+   {
+    "description": "Desk organiser",
+    "quantity": "10",
+    "unit_price": "17.75"
+   },
+   {
+    "description": "Desk organiser",
+    "quantity": "26",
+    "unit_price": "14.45"
+   }
+  ]
+ },
+ {
+  "number": "PO-40859",
+  "vendor_id": "V02",
+  "currency": "USD",
+  "net_total": "1249.49",
+  "lines": [
+   {
+    "description": "Rivet gun, professional",
+    "quantity": "2",
+    "unit_price": "89.48"
+   },
+   {
+    "description": "Steel bracket 90 deg",
+    "quantity": "26",
+    "unit_price": "2.95"
+   },
+   {
+    "description": "Rivet gun, professional",
+    "quantity": "2",
+    "unit_price": "108.25"
+   },
+   {
+    "description": "Wall anchor, nylon, bag of 50",
+    "quantity": "21",
+    "unit_price": "7.45"
+   },
+   {
+    "description": "Rivet gun, professional",
+    "quantity": "3",
+    "unit_price": "119.95"
+   },
+   {
+    "description": "Wood screw 5 x 60, box of 200",
+    "quantity": "7",
+    "unit_price": "15.35"
+   },
+   {
+    "description": "Wall anchor, nylon, bag of 50",
+    "quantity": "31",
+    "unit_price": "6.99"
+   },
+   {
+    "description": "Threaded rod M10, 1 m",
+    "quantity": "19",
+    "unit_price": "3.70"
+   }
+  ]
+ },
+ {
+  "number": "PO-40866",
+  "vendor_id": "V02",
+  "currency": "USD",
+  "net_total": "505.23",
+  "lines": [
+   {
+    "description": "Hex bolt M8 x 40, box of 100",
+    "quantity": "24",
+    "unit_price": "14.20"
+   },
+   {
+    "description": "Threaded rod M10, 1 m",
+    "quantity": "2",
+    "unit_price": "5.01"
+   },
+   {
+    "description": "Threaded rod M10, 1 m",
+    "quantity": "37",
+    "unit_price": "2.70"
+   },
+   {
+    "description": "Threaded rod M10, 1 m",
+    "quantity": "23",
+    "unit_price": "2.37"
+   }
+  ]
+ },
+ {
+  "number": "PO-40989",
+  "vendor_id": "V05",
+  "currency": "EUR",
+  "net_total": "3045.56",
+  "lines": [
+   {
+    "description": "Schraubensatz groß",
+    "quantity": "2",
+    "unit_price": "39.45"
+   },
+   {
+    "description": "Geländerpfosten Edelstahl",
+    "quantity": "1",
+    "unit_price": "151.71"
+   },
+   {
+    "description": "Lochblech 2 mm",
+    "quantity": "8",
+    "unit_price": "65.47"
+   },
+   {
+    "description": "Träger HEA 120, Zuschnitt",
+    "quantity": "2",
+    "unit_price": "230.95"
+   },
+   {
+    "description": "Montagearbeiten, Stunde",
+    "quantity": "6",
+    "unit_price": "72.55"
+   },
+   {
+    "description": "Träger HEA 120, Zuschnitt",
+    "quantity": "2",
+    "unit_price": "241.88"
+   },
+   {
+    "description": "Träger HEA 120, Zuschnitt",
+    "quantity": "3",
+    "unit_price": "208.71"
+   },
+   {
+    "description": "Kantprofil 3 m, pulverbeschichtet",
+    "quantity": "6",
+    "unit_price": "47.35"
+   }
+  ]
+ },
+ {
+  "number": "PO-41163",
+  "vendor_id": "V10",
+  "currency": "SGD",
+  "net_total": "2181.85",
+  "lines": [
+   {
+    "description": "Basin mixer, chrome",
+    "quantity": "3",
+    "unit_price": "149.75"
+   },
+   {
+    "description": "Sealant tape, box of 10",
+    "quantity": "5",
+    "unit_price": "13.05"
+   },
+   {
+    "description": "Pressure valve, brass",
+    "quantity": "12",
+    "unit_price": "64.45"
+   },
+   {
+    "description": "Copper pipe 15 mm, 3 m",
+    "quantity": "7",
+    "unit_price": "21.70"
+   },
+   {
+    "description": "Basin mixer, chrome",
+    "quantity": "1",
+    "unit_price": "91.35"
+   },
+   {
+    "description": "Flexible hose, braided",
+    "quantity": "7",
+    "unit_price": "8.60"
+   },
+   {
+    "description": "Pressure valve, brass",
+    "quantity": "10",
+    "unit_price": "59.05"
+   }
+  ]
+ },
+ {
+  "number": "PO-41166",
+  "vendor_id": "V10",
+  "currency": "SGD",
+  "net_total": "661.45",
+  "lines": [
+   {
+    "description": "Pipe insulation, 2 m",
+    "quantity": "20",
+    "unit_price": "5.90"
+   },
+   {
+    "description": "Pressure valve, brass",
+    "quantity": "11",
+    "unit_price": "38.45"
+   },
+   {
+    "description": "Basin mixer, chrome",
+    "quantity": "1",
+    "unit_price": "120.50"
+   }
+  ]
+ },
+ {
+  "number": "PO-41168",
+  "vendor_id": "V04",
+  "currency": "GBP",
+  "net_total": "1508.05",
+  "lines": [
+   {
+    "description": "Draught sealant, energy saving",
+    "quantity": "1",
+    "unit_price": "12.35"
+   },
+   {
+    "description": "Roller set, 9 inch",
+    "quantity": "40",
+    "unit_price": "8.76"
+   },
+   {
+    "description": "Draught sealant, energy saving",
+    "quantity": "13",
+    "unit_price": "6.80"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "9",
+    "unit_price": "47.25"
+   },
+   {
+    "description": "Matt emulsion 10 L, chalk white",
+    "quantity": "6",
+    "unit_price": "62.05"
+   },
+   {
+    "description": "Roller set, 9 inch",
+    "quantity": "21",
+    "unit_price": "12.35"
+   }
+  ]
+ },
+ {
+  "number": "PO-41237",
+  "vendor_id": "V09",
+  "currency": "USD",
+  "net_total": "2068.10",
+  "lines": [
+   {
+    "description": "Copy paper, case of 10 reams",
+    "quantity": "6",
+    "unit_price": "54.00"
+   },
+   {
+    "description": "Copy paper, case of 10 reams",
+    "quantity": "9",
+    "unit_price": "49.60"
+   },
+   {
+    "description": "Whiteboard 120 x 90",
+    "quantity": "4",
+    "unit_price": "124.00"
+   },
+   {
+    "description": "Copy paper, case of 10 reams",
+    "quantity": "12",
+    "unit_price": "42.80"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "1",
+    "unit_price": "288.10"
+   }
+  ]
+ },
+ {
+  "number": "PO-41275",
+  "vendor_id": "V02",
+  "currency": "USD",
+  "net_total": "1103.70",
+  "lines": [
+   {
+    "description": "Threaded rod M10, 1 m",
+    "quantity": "20",
+    "unit_price": "3.30"
+   },
+   {
+    "description": "Concealed hinge, soft close",
+    "quantity": "32",
+    "unit_price": "5.50"
+   },
+   {
+    "description": "Wood screw 5 x 60, box of 200",
+    "quantity": "40",
+    "unit_price": "9.70"
+   },
+   {
+    "description": "Steel bracket 90 deg",
+    "quantity": "23",
+    "unit_price": "2.55"
+   },
+   {
+    "description": "Wall anchor, nylon, bag of 50",
+    "quantity": "11",
+    "unit_price": "8.75"
+   },
+   {
+    "description": "Washer M8, bag of 250",
+    "quantity": "40",
+    "unit_price": "7.97"
+   }
+  ]
+ },
+ {
+  "number": "PO-41364",
+  "vendor_id": "V11",
+  "currency": "EUR",
+  "net_total": "2313.21",
+  "lines": [
+   {
+    "description": "Fachbuch Elektroinstallation",
+    "quantity": "12",
+    "unit_price": "51.49"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "1",
+    "unit_price": "65.06"
+   },
+   {
+    "description": "Steckdose, weiß",
+    "quantity": "24",
+    "unit_price": "5.45"
+   },
+   {
+    "description": "Unterputzdose, Packung à 25",
+    "quantity": "2",
+    "unit_price": "22.70"
+   },
+   {
+    "description": "Steckdose, weiß",
+    "quantity": "31",
+    "unit_price": "7.76"
+   },
+   {
+    "description": "Steckdose, weiß",
+    "quantity": "14",
+    "unit_price": "8.60"
+   },
+   {
+    "description": "Prüfprotokoll nach Vorlage",
+    "quantity": "3",
+    "unit_price": "54.90"
+   },
+   {
+    "description": "Unterputzdose, Packung à 25",
+    "quantity": "11",
+    "unit_price": "24.31"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "10",
+    "unit_price": "66.10"
+   }
+  ]
+ },
+ {
+  "number": "PO-41442",
+  "vendor_id": "V10",
+  "currency": "SGD",
+  "net_total": "1750.22",
+  "lines": [
+   {
+    "description": "Flexible hose, braided",
+    "quantity": "30",
+    "unit_price": "12.15"
+   },
+   {
+    "description": "Pressure valve, brass",
+    "quantity": "1",
+    "unit_price": "52.30"
+   },
+   {
+    "description": "Basin mixer, chrome",
+    "quantity": "1",
+    "unit_price": "129.75"
+   },
+   {
+    "description": "Basin mixer, chrome",
+    "quantity": "2",
+    "unit_price": "138.66"
+   },
+   {
+    "description": "Pressure valve, brass",
+    "quantity": "2",
+    "unit_price": "40.97"
+   },
+   {
+    "description": "Rain shower head, 250 mm",
+    "quantity": "2",
+    "unit_price": "121.07"
+   },
+   {
+    "description": "Copper pipe 15 mm, 3 m",
+    "quantity": "11",
+    "unit_price": "25.45"
+   },
+   {
+    "description": "Basin mixer, chrome",
+    "quantity": "3",
+    "unit_price": "107.44"
+   }
+  ]
+ },
+ {
+  "number": "PO-41488",
+  "vendor_id": "V06",
+  "currency": "GBP",
+  "net_total": "8133.63",
+  "lines": [
+   {
+    "description": "Wool upholstery cloth, per m",
+    "quantity": "8",
+    "unit_price": "85.20"
+   },
+   {
+    "description": "Velvet, bottle green, per m",
+    "quantity": "17",
+    "unit_price": "57.60"
+   },
+   {
+    "description": "Linen drapery fabric, per m",
+    "quantity": "6.5",
+    "unit_price": "32.45"
+   },
+   {
+    "description": "Wool upholstery cloth, per m",
+    "quantity": "55",
+    "unit_price": "38.61"
+   },
+   {
+    "description": "Wool upholstery cloth, per m",
+    "quantity": "17",
+    "unit_price": "85.90"
+   },
+   {
+    "description": "Curtain heading tape, roll",
+    "quantity": "10",
+    "unit_price": "17.55"
+   },
+   {
+    "description": "Blackout lining, per m",
+    "quantity": "29",
+    "unit_price": "11.80"
+   },
+   {
+    "description": "Fabric cutting service",
+    "quantity": "40",
+    "unit_price": "13.40"
+   },
+   {
+    "description": "Linen drapery fabric, per m",
+    "quantity": "39",
+    "unit_price": "41.65"
+   }
+  ]
+ },
+ {
+  "number": "PO-41540",
+  "vendor_id": "V02",
+  "currency": "USD",
+  "net_total": "152.48",
+  "lines": [
+   {
+    "description": "Washer M8, bag of 250",
+    "quantity": "18",
+    "unit_price": "6.36"
+   },
+   {
+    "description": "Concealed hinge, soft close",
+    "quantity": "8",
+    "unit_price": "4.75"
+   }
+  ]
+ },
+ {
+  "number": "PO-41745",
+  "vendor_id": "V12",
+  "currency": "USD",
+  "net_total": "574.95",
+  "lines": [
+   {
+    "description": "Storage add-on, 1 TB",
+    "quantity": "5",
+    "unit_price": "33.45"
+   },
+   {
+    "description": "Onboarding session, remote",
+    "quantity": "2",
+    "unit_price": "203.85"
+   }
+  ]
+ },
+ {
+  "number": "PO-41793",
+  "vendor_id": "V09",
+  "currency": "USD",
+  "net_total": "1485.80",
+  "lines": [
+   {
+    "description": "Label printer tape",
+    "quantity": "24",
+    "unit_price": "12.78"
+   },
+   {
+    "description": "Desk organiser",
+    "quantity": "4",
+    "unit_price": "24.48"
+   },
+   {
+    "description": "Whiteboard 120 x 90",
+    "quantity": "4",
+    "unit_price": "113.80"
+   },
+   {
+    "description": "Toner cartridge, black",
+    "quantity": "6",
+    "unit_price": "79.20"
+   },
+   {
+    "description": "Desk organiser",
+    "quantity": "5",
+    "unit_price": "23.70"
+   },
+   {
+    "description": "Archive box, pack of 20",
+    "quantity": "1",
+    "unit_price": "32.26"
+   }
+  ]
+ },
+ {
+  "number": "PO-41841",
+  "vendor_id": "V05",
+  "currency": "EUR",
+  "net_total": "3510.98",
+  "lines": [
+   {
+    "description": "Türbeschlag, gebürstet",
+    "quantity": "10",
+    "unit_price": "82.30"
+   },
+   {
+    "description": "Montagearbeiten, Stunde",
+    "quantity": "22",
+    "unit_price": "67.59"
+   },
+   {
+    "description": "Geländerpfosten Edelstahl",
+    "quantity": "1",
+    "unit_price": "101.85"
+   },
+   {
+    "description": "Stahlwinkel, verzinkt",
+    "quantity": "36",
+    "unit_price": "14.90"
+   },
+   {
+    "description": "Montagearbeiten, Stunde",
+    "quantity": "3.5",
+    "unit_price": "65.30"
+   },
+   {
+    "description": "Stahlwinkel, verzinkt",
+    "quantity": "12",
+    "unit_price": "19.25"
+   },
+   {
+    "description": "Stahlwinkel, verzinkt",
+    "quantity": "6",
+    "unit_price": "17.20"
+   }
+  ]
+ },
+ {
+  "number": "PO-42263",
+  "vendor_id": "V08",
+  "currency": "USD",
+  "net_total": "1268.15",
+  "lines": [
+   {
+    "description": "Shower screen hardware kit",
+    "quantity": "2",
+    "unit_price": "109.45"
+   },
+   {
+    "description": "Tempered panel 10 mm, cut to size",
+    "quantity": "3",
+    "unit_price": "349.75"
+   }
+  ]
+ },
+ {
+  "number": "PO-42317",
+  "vendor_id": "V09",
+  "currency": "USD",
+  "net_total": "12773.27",
+  "lines": [
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "2",
+    "unit_price": "249.40"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "2",
+    "unit_price": "202.46"
+   },
+   {
+    "description": "Whiteboard 120 x 90",
+    "quantity": "4",
+    "unit_price": "131.08"
+   },
+   {
+    "description": "Archive box, pack of 20",
+    "quantity": "9",
+    "unit_price": "30.80"
+   },
+   {
+    "description": "Copy paper, case of 10 reams",
+    "quantity": "3",
+    "unit_price": "47.95"
+   },
+   {
+    "description": "Standing desk frame",
+    "quantity": "1",
+    "unit_price": "355.25"
+   },
+   {
+    "description": "Toner cartridge, black",
+    "quantity": "1",
+    "unit_price": "99.50"
+   },
+   {
+    "description": "Toner cartridge, black",
+    "quantity": "8",
+    "unit_price": "64.42"
+   },
+   {
+    "description": "Copy paper, case of 10 reams",
+    "quantity": "9",
+    "unit_price": "46.18"
+   },
+   {
+    "description": "Archive box, pack of 20",
+    "quantity": "3",
+    "unit_price": "34.30"
+   },
+   {
+    "description": "Label printer tape",
+    "quantity": "33",
+    "unit_price": "9.14"
+   },
+   {
+    "description": "Toner cartridge, black",
+    "quantity": "1",
+    "unit_price": "103.35"
+   },
+   {
+    "description": "Desk organiser",
+    "quantity": "39",
+    "unit_price": "14.51"
+   },
+   {
+    "description": "Archive box, pack of 20",
+    "quantity": "10",
+    "unit_price": "28.20"
+   },
+   {
+    "description": "Standing desk frame",
+    "quantity": "3",
+    "unit_price": "379.39"
+   },
+   {
+    "description": "Archive box, pack of 20",
+    "quantity": "7",
+    "unit_price": "30.57"
+   },
+   {
+    "description": "Copy paper, case of 10 reams",
+    "quantity": "11",
+    "unit_price": "57.20"
+   },
+   {
+    "description": "Desk organiser",
+    "quantity": "6",
+    "unit_price": "17.80"
+   },
+   {
+    "description": "Toner cartridge, black",
+    "quantity": "3",
+    "unit_price": "101.38"
+   },
+   {
+    "description": "Label printer tape",
+    "quantity": "9",
+    "unit_price": "14.80"
+   },
+   {
+    "description": "Copy paper, case of 10 reams",
+    "quantity": "1",
+    "unit_price": "41.35"
+   },
+   {
+    "description": "Archive box, pack of 20",
+    "quantity": "6",
+    "unit_price": "27.47"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "3",
+    "unit_price": "200.60"
+   },
+   {
+    "description": "Desk organiser",
+    "quantity": "32",
+    "unit_price": "13.43"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "1",
+    "unit_price": "277.24"
+   },
+   {
+    "description": "Label printer tape",
+    "quantity": "10",
+    "unit_price": "9.10"
+   },
+   {
+    "description": "Archive box, pack of 20",
+    "quantity": "4",
+    "unit_price": "37.30"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "4",
+    "unit_price": "219.79"
+   },
+   {
+    "description": "Desk organiser",
+    "quantity": "9",
+    "unit_price": "19.56"
+   },
+   {
+    "description": "Whiteboard 120 x 90",
+    "quantity": "3",
+    "unit_price": "94.37"
+   },
+   {
+    "description": "Archive box, pack of 20",
+    "quantity": "3",
+    "unit_price": "36.20"
+   },
+   {
+    "description": "Copy paper, case of 10 reams",
+    "quantity": "1",
+    "unit_price": "42.65"
+   },
+   {
+    "description": "Archive box, pack of 20",
+    "quantity": "7",
+    "unit_price": "41.40"
+   },
+   {
+    "description": "Standing desk frame",
+    "quantity": "1",
+    "unit_price": "308.45"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "3",
+    "unit_price": "138.02"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "3",
+    "unit_price": "260.65"
+   },
+   {
+    "description": "Copy paper, case of 10 reams",
+    "quantity": "11",
+    "unit_price": "56.20"
+   }
+  ]
+ },
+ {
+  "number": "PO-42575",
+  "vendor_id": "V01",
+  "currency": "USD",
+  "net_total": "1003.08",
+  "lines": [
+   {
+    "description": "MDF panel, moisture resistant",
+    "quantity": "3",
+    "unit_price": "44.38"
+   },
+   {
+    "description": "Cedar cladding, per sq ft",
+    "quantity": "19.5",
+    "unit_price": "10.12"
+   },
+   {
+    "description": "Walnut veneer sheet",
+    "quantity": "8",
+    "unit_price": "65.85"
+   },
+   {
+    "description": "Ash handrail section",
+    "quantity": "2",
+    "unit_price": "72.90"
+   }
+  ]
+ },
+ {
+  "number": "PO-42590",
+  "vendor_id": "V09",
+  "currency": "USD",
+  "net_total": "1596.65",
+  "lines": [
+   {
+    "description": "Toner cartridge, black",
+    "quantity": "4",
+    "unit_price": "71.80"
+   },
+   {
+    "description": "Whiteboard 120 x 90",
+    "quantity": "1",
+    "unit_price": "123.65"
+   },
+   {
+    "description": "Standing desk frame",
+    "quantity": "1",
+    "unit_price": "379.10"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "2",
+    "unit_price": "176.85"
+   },
+   {
+    "description": "Desk organiser",
+    "quantity": "10",
+    "unit_price": "23.65"
+   },
+   {
+    "description": "Whiteboard 120 x 90",
+    "quantity": "2",
+    "unit_price": "108.25"
+   }
+  ]
+ },
+ {
+  "number": "PO-42733",
+  "vendor_id": "V11",
+  "currency": "EUR",
+  "net_total": "3523.14",
+  "lines": [
+   {
+    "description": "Steckdose, weiß",
+    "quantity": "40",
+    "unit_price": "5.42"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "1",
+    "unit_price": "91.73"
+   },
+   {
+    "description": "Mantelleitung NYM-J 3x1,5, Ring",
+    "quantity": "7",
+    "unit_price": "52.31"
+   },
+   {
+    "description": "Montage vor Ort, Stunde",
+    "quantity": "42",
+    "unit_price": "67.82"
+   }
+  ]
+ },
+ {
+  "number": "PO-42870",
+  "vendor_id": "V04",
+  "currency": "GBP",
+  "net_total": "2303.68",
+  "lines": [
+   {
+    "description": "Roller set, 9 inch",
+    "quantity": "38",
+    "unit_price": "12.43"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "5",
+    "unit_price": "73.20"
+   },
+   {
+    "description": "Roller set, 9 inch",
+    "quantity": "3",
+    "unit_price": "11.50"
+   },
+   {
+    "description": "Matt emulsion 10 L, chalk white",
+    "quantity": "12",
+    "unit_price": "66.87"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "9",
+    "unit_price": "53.20"
+   },
+   {
+    "description": "Masking film, 20 m",
+    "quantity": "22",
+    "unit_price": "6.80"
+   }
+  ]
+ },
+ {
+  "number": "PO-43141",
+  "vendor_id": "V01",
+  "currency": "USD",
+  "net_total": "10071.64",
+  "lines": [
+   {
+    "description": "Birch plywood 18 mm",
+    "quantity": "3",
+    "unit_price": "84.85"
+   },
+   {
+    "description": "Ash handrail section",
+    "quantity": "1",
+    "unit_price": "152.20"
+   },
+   {
+    "description": "MDF panel, moisture resistant",
+    "quantity": "4",
+    "unit_price": "45.16"
+   },
+   {
+    "description": "White oak board, 8 ft",
+    "quantity": "12",
+    "unit_price": "78.71"
+   },
+   {
+    "description": "Ash handrail section",
+    "quantity": "1",
+    "unit_price": "103.60"
+   },
+   {
+    "description": "Ash handrail section",
+    "quantity": "12",
+    "unit_price": "62.67"
+   },
+   {
+    "description": "Walnut veneer sheet",
+    "quantity": "4",
+    "unit_price": "101.56"
+   },
+   {
+    "description": "Walnut veneer sheet",
+    "quantity": "4",
+    "unit_price": "131.30"
+   },
+   {
+    "description": "Birch plywood 18 mm",
+    "quantity": "9",
+    "unit_price": "48.61"
+   },
+   {
+    "description": "Cedar cladding, per sq ft",
+    "quantity": "33",
+    "unit_price": "8.86"
+   },
+   {
+    "description": "Walnut veneer sheet",
+    "quantity": "2",
+    "unit_price": "72.09"
+   },
+   {
+    "description": "Maple edge banding, 50 m",
+    "quantity": "4",
+    "unit_price": "20.51"
+   },
+   {
+    "description": "White oak board, 8 ft",
+    "quantity": "2",
+    "unit_price": "79.98"
+   },
+   {
+    "description": "Maple edge banding, 50 m",
+    "quantity": "12",
+    "unit_price": "29.00"
+   },
+   {
+    "description": "Pine batten 2x1",
+    "quantity": "37",
+    "unit_price": "8.40"
+   },
+   {
+    "description": "White oak board, 8 ft",
+    "quantity": "8",
+    "unit_price": "57.80"
+   },
+   {
+    "description": "Pine batten 2x1",
+    "quantity": "31",
+    "unit_price": "7.20"
+   },
+   {
+    "description": "Ash handrail section",
+    "quantity": "3",
+    "unit_price": "82.45"
+   },
+   {
+    "description": "Pine batten 2x1",
+    "quantity": "23",
+    "unit_price": "7.66"
+   },
+   {
+    "description": "Birch plywood 18 mm",
+    "quantity": "12",
+    "unit_price": "48.05"
+   },
+   {
+    "description": "Cedar cladding, per sq ft",
+    "quantity": "11",
+    "unit_price": "6.10"
+   },
+   {
+    "description": "Ash handrail section",
+    "quantity": "2",
+    "unit_price": "76.03"
+   },
+   {
+    "description": "Pine batten 2x1",
+    "quantity": "7",
+    "unit_price": "7.95"
+   },
+   {
+    "description": "White oak board, 8 ft",
+    "quantity": "4",
+    "unit_price": "68.43"
+   },
+   {
+    "description": "Walnut veneer sheet",
+    "quantity": "2",
+    "unit_price": "120.20"
+   },
+   {
+    "description": "Pine batten 2x1",
+    "quantity": "32",
+    "unit_price": "7.68"
+   },
+   {
+    "description": "MDF panel, moisture resistant",
+    "quantity": "2",
+    "unit_price": "55.61"
+   },
+   {
+    "description": "Walnut veneer sheet",
+    "quantity": "7",
+    "unit_price": "57.28"
+   },
+   {
+    "description": "Birch plywood 18 mm",
+    "quantity": "5",
+    "unit_price": "60.03"
+   },
+   {
+    "description": "Walnut veneer sheet",
+    "quantity": "4",
+    "unit_price": "120.30"
+   },
+   {
+    "description": "Cedar cladding, per sq ft",
+    "quantity": "28.5",
+    "unit_price": "5.70"
+   },
+   {
+    "description": "Ash handrail section",
+    "quantity": "3",
+    "unit_price": "107.80"
+   },
+   {
+    "description": "MDF panel, moisture resistant",
+    "quantity": "8",
+    "unit_price": "59.75"
+   }
+  ]
+ },
+ {
+  "number": "PO-43272",
+  "vendor_id": "V01",
+  "currency": "USD",
+  "net_total": "1946.61",
+  "lines": [
+   {
+    "description": "MDF panel, moisture resistant",
+    "quantity": "1",
+    "unit_price": "46.15"
+   },
+   {
+    "description": "MDF panel, moisture resistant",
+    "quantity": "11",
+    "unit_price": "53.05"
+   },
+   {
+    "description": "Cedar cladding, per sq ft",
+    "quantity": "41",
+    "unit_price": "9.60"
+   },
+   {
+    "description": "MDF panel, moisture resistant",
+    "quantity": "6",
+    "unit_price": "47.76"
+   },
+   {
+    "description": "White oak board, 8 ft",
+    "quantity": "2",
+    "unit_price": "90.50"
+   },
+   {
+    "description": "Walnut veneer sheet",
+    "quantity": "3",
+    "unit_price": "139.10"
+   },
+   {
+    "description": "White oak board, 8 ft",
+    "quantity": "1",
+    "unit_price": "38.45"
+   }
+  ]
+ },
+ {
+  "number": "PO-43370",
+  "vendor_id": "V12",
+  "currency": "USD",
+  "net_total": "793.50",
+  "lines": [
+   {
+    "description": "Rendering credits, block of 500",
+    "quantity": "5",
+    "unit_price": "89.75"
+   },
+   {
+    "description": "Storage add-on, 1 TB",
+    "quantity": "7",
+    "unit_price": "27.37"
+   },
+   {
+    "description": "Rendering credits, block of 500",
+    "quantity": "1",
+    "unit_price": "95.80"
+   },
+   {
+    "description": "Storage add-on, 1 TB",
+    "quantity": "2",
+    "unit_price": "28.68"
+   }
+  ]
+ },
+ {
+  "number": "PO-43384",
+  "vendor_id": "V06",
+  "currency": "GBP",
+  "net_total": "5304.56",
+  "lines": [
+   {
+    "description": "Fabric cutting service",
+    "quantity": "10",
+    "unit_price": "16.45"
+   },
+   {
+    "description": "Wool upholstery cloth, per m",
+    "quantity": "15.5",
+    "unit_price": "59.40"
+   },
+   {
+    "description": "Velvet, bottle green, per m",
+    "quantity": "2",
+    "unit_price": "40.35"
+   },
+   {
+    "description": "Wool upholstery cloth, per m",
+    "quantity": "23",
+    "unit_price": "77.80"
+   },
+   {
+    "description": "Children's fire-safe curtain",
+    "quantity": "6",
+    "unit_price": "68.29"
+   },
+   {
+    "description": "Wool upholstery cloth, per m",
+    "quantity": "32",
+    "unit_price": "60.61"
+   }
+  ]
+ },
+ {
+  "number": "PO-43463",
+  "vendor_id": "V07",
+  "currency": "SGD",
+  "net_total": "2389.16",
+  "lines": [
+   {
+    "description": "Two-person lift",
+    "quantity": "9",
+    "unit_price": "71.50"
+   },
+   {
+    "description": "After-hours collection",
+    "quantity": "10",
+    "unit_price": "48.11"
+   },
+   {
+    "description": "Pallet transfer to site",
+    "quantity": "1",
+    "unit_price": "136.05"
+   },
+   {
+    "description": "Two-person lift",
+    "quantity": "11",
+    "unit_price": "87.16"
+   },
+   {
+    "description": "Same-day delivery, zone A",
+    "quantity": "5",
+    "unit_price": "33.95"
+   }
+  ]
+ },
+ {
+  "number": "PO-43535",
+  "vendor_id": "V09",
+  "currency": "USD",
+  "net_total": "897.16",
+  "lines": [
+   {
+    "description": "Toner cartridge, black",
+    "quantity": "4",
+    "unit_price": "107.30"
+   },
+   {
+    "description": "Whiteboard 120 x 90",
+    "quantity": "4",
+    "unit_price": "116.99"
+   }
+  ]
+ },
+ {
+  "number": "PO-43548",
+  "vendor_id": "V05",
+  "currency": "EUR",
+  "net_total": "884.44",
+  "lines": [
+   {
+    "description": "Schraubensatz groß",
+    "quantity": "1",
+    "unit_price": "34.15"
+   },
+   {
+    "description": "Stahlwinkel, verzinkt",
+    "quantity": "15",
+    "unit_price": "9.01"
+   },
+   {
+    "description": "Kantprofil 3 m, pulverbeschichtet",
+    "quantity": "4",
+    "unit_price": "96.71"
+   },
+   {
+    "description": "Türbeschlag, gebürstet",
+    "quantity": "7",
+    "unit_price": "46.90"
+   }
+  ]
+ },
+ {
+  "number": "PO-43912",
+  "vendor_id": "V10",
+  "currency": "SGD",
+  "net_total": "2279.14",
+  "lines": [
+   {
+    "description": "Rain shower head, 250 mm",
+    "quantity": "2",
+    "unit_price": "164.37"
+   },
+   {
+    "description": "Flexible hose, braided",
+    "quantity": "1",
+    "unit_price": "7.80"
+   },
+   {
+    "description": "Flexible hose, braided",
+    "quantity": "36",
+    "unit_price": "14.00"
+   },
+   {
+    "description": "Basin mixer, chrome",
+    "quantity": "4",
+    "unit_price": "171.20"
+   },
+   {
+    "description": "Copper pipe 15 mm, 3 m",
+    "quantity": "5",
+    "unit_price": "26.75"
+   },
+   {
+    "description": "Flexible hose, braided",
+    "quantity": "32",
+    "unit_price": "12.15"
+   },
+   {
+    "description": "Pipe insulation, 2 m",
+    "quantity": "37",
+    "unit_price": "6.25"
+   }
+  ]
+ },
+ {
+  "number": "PO-43924",
+  "vendor_id": "V09",
+  "currency": "USD",
+  "net_total": "2040.11",
+  "lines": [
+   {
+    "description": "Desk organiser",
+    "quantity": "11",
+    "unit_price": "26.05"
+   },
+   {
+    "description": "Archive box, pack of 20",
+    "quantity": "2",
+    "unit_price": "38.66"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "2",
+    "unit_price": "158.60"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "1",
+    "unit_price": "182.45"
+   },
+   {
+    "description": "Label printer tape",
+    "quantity": "32",
+    "unit_price": "10.78"
+   },
+   {
+    "description": "Desk organiser",
+    "quantity": "9",
+    "unit_price": "22.67"
+   },
+   {
+    "description": "Archive box, pack of 20",
+    "quantity": "6",
+    "unit_price": "35.20"
+   },
+   {
+    "description": "Copy paper, case of 10 reams",
+    "quantity": "8",
+    "unit_price": "52.05"
+   }
+  ]
+ },
+ {
+  "number": "PO-43958",
+  "vendor_id": "V09",
+  "currency": "USD",
+  "net_total": "12652.14",
+  "lines": [
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "3",
+    "unit_price": "204.88"
+   },
+   {
+    "description": "Copy paper, case of 10 reams",
+    "quantity": "6",
+    "unit_price": "54.70"
+   },
+   {
+    "description": "Toner cartridge, black",
+    "quantity": "3",
+    "unit_price": "97.96"
+   },
+   {
+    "description": "Desk organiser",
+    "quantity": "10",
+    "unit_price": "18.15"
+   },
+   {
+    "description": "Whiteboard 120 x 90",
+    "quantity": "4",
+    "unit_price": "114.93"
+   },
+   {
+    "description": "Copy paper, case of 10 reams",
+    "quantity": "8",
+    "unit_price": "56.30"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "1",
+    "unit_price": "184.79"
+   },
+   {
+    "description": "Label printer tape",
+    "quantity": "1",
+    "unit_price": "15.61"
+   },
+   {
+    "description": "Standing desk frame",
+    "quantity": "4",
+    "unit_price": "252.71"
+   },
+   {
+    "description": "Archive box, pack of 20",
+    "quantity": "8",
+    "unit_price": "31.24"
+   },
+   {
+    "description": "Desk organiser",
+    "quantity": "10",
+    "unit_price": "20.90"
+   },
+   {
+    "description": "Copy paper, case of 10 reams",
+    "quantity": "2",
+    "unit_price": "42.23"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "1",
+    "unit_price": "160.00"
+   },
+   {
+    "description": "Whiteboard 120 x 90",
+    "quantity": "4",
+    "unit_price": "132.00"
+   },
+   {
+    "description": "Toner cartridge, black",
+    "quantity": "3",
+    "unit_price": "65.84"
+   },
+   {
+    "description": "Label printer tape",
+    "quantity": "10",
+    "unit_price": "15.67"
+   },
+   {
+    "description": "Whiteboard 120 x 90",
+    "quantity": "5",
+    "unit_price": "77.27"
+   },
+   {
+    "description": "Whiteboard 120 x 90",
+    "quantity": "4",
+    "unit_price": "112.75"
+   },
+   {
+    "description": "Label printer tape",
+    "quantity": "34",
+    "unit_price": "11.95"
+   },
+   {
+    "description": "Copy paper, case of 10 reams",
+    "quantity": "12",
+    "unit_price": "56.03"
+   },
+   {
+    "description": "Desk organiser",
+    "quantity": "4",
+    "unit_price": "23.05"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "4",
+    "unit_price": "149.60"
+   },
+   {
+    "description": "Standing desk frame",
+    "quantity": "3",
+    "unit_price": "229.50"
+   },
+   {
+    "description": "Archive box, pack of 20",
+    "quantity": "2",
+    "unit_price": "39.00"
+   },
+   {
+    "description": "Standing desk frame",
+    "quantity": "3",
+    "unit_price": "364.10"
+   },
+   {
+    "description": "Label printer tape",
+    "quantity": "27",
+    "unit_price": "8.91"
+   },
+   {
+    "description": "Toner cartridge, black",
+    "quantity": "2",
+    "unit_price": "116.80"
+   },
+   {
+    "description": "Archive box, pack of 20",
+    "quantity": "11",
+    "unit_price": "27.50"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "1",
+    "unit_price": "266.35"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "2",
+    "unit_price": "270.55"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "1",
+    "unit_price": "170.50"
+   },
+   {
+    "description": "Desk organiser",
+    "quantity": "9",
+    "unit_price": "15.50"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "quantity": "3",
+    "unit_price": "175.45"
+   },
+   {
+    "description": "Archive box, pack of 20",
+    "quantity": "8",
+    "unit_price": "32.48"
+   },
+   {
+    "description": "Whiteboard 120 x 90",
+    "quantity": "4",
+    "unit_price": "95.31"
+   }
+  ]
+ },
+ {
+  "number": "PO-43995",
+  "vendor_id": "V03",
+  "currency": "GBP",
+  "net_total": "2614.24",
+  "lines": [
+   {
+    "description": "Floor lamp, tripod",
+    "quantity": "4",
+    "unit_price": "165.13"
+   },
+   {
+    "description": "Emergency exit luminaire",
+    "quantity": "12",
+    "unit_price": "79.36"
+   },
+   {
+    "description": "Track spotlight, black",
+    "quantity": "6",
+    "unit_price": "55.90"
+   },
+   {
+    "description": "Track spotlight, black",
+    "quantity": "12",
+    "unit_price": "55.50"
+   }
+  ]
+ },
+ {
+  "number": "PO-44215",
+  "vendor_id": "V12",
+  "currency": "USD",
+  "net_total": "2956.81",
+  "lines": [
+   {
+    "description": "Audit log export add-on",
+    "quantity": "5",
+    "unit_price": "32.06"
+   },
+   {
+    "description": "Floor-plan editor, team plan, seat",
+    "quantity": "6",
+    "unit_price": "43.55"
+   },
+   {
+    "description": "API access, monthly",
+    "quantity": "3",
+    "unit_price": "77.05"
+   },
+   {
+    "description": "Floor-plan editor, team plan, seat",
+    "quantity": "11",
+    "unit_price": "48.25"
+   },
+   {
+    "description": "Onboarding session, remote",
+    "quantity": "2",
+    "unit_price": "313.18"
+   },
+   {
+    "description": "Storage add-on, 1 TB",
+    "quantity": "5",
+    "unit_price": "32.23"
+   },
+   {
+    "description": "Rendering credits, block of 500",
+    "quantity": "4",
+    "unit_price": "125.20"
+   },
+   {
+    "description": "Floor-plan editor, team plan, seat",
+    "quantity": "10",
+    "unit_price": "48.50"
+   }
+  ]
+ },
+ {
+  "number": "PO-44248",
+  "vendor_id": "V10",
+  "currency": "SGD",
+  "net_total": "480.40",
+  "lines": [
+   {
+    "description": "PVC waste trap",
+    "quantity": "35",
+    "unit_price": "12.75"
+   },
+   {
+    "description": "Copper pipe 15 mm, 3 m",
+    "quantity": "1",
+    "unit_price": "34.15"
+   }
+  ]
+ },
+ {
+  "number": "PO-44281",
+  "vendor_id": "V13",
+  "currency": "GBP",
+  "net_total": "2472.25",
+  "lines": [
+   {
+    "description": "Battery 5.0 Ah",
+    "quantity": "2",
+    "unit_price": "97.60"
+   },
+   {
+    "description": "Battery 5.0 Ah",
+    "quantity": "7",
+    "unit_price": "84.85"
+   },
+   {
+    "description": "Cordless drill 18 V, body only",
+    "quantity": "3",
+    "unit_price": "156.90"
+   },
+   {
+    "description": "Router bit set, 12 piece",
+    "quantity": "3",
+    "unit_price": "77.65"
+   },
+   {
+    "description": "Mitre saw blade 216 mm",
+    "quantity": "6",
+    "unit_price": "26.03"
+   },
+   {
+    "description": "Clamp, quick release, 600 mm",
+    "quantity": "6",
+    "unit_price": "15.97"
+   },
+   {
+    "description": "Battery 5.0 Ah",
+    "quantity": "1",
+    "unit_price": "62.65"
+   },
+   {
+    "description": "Cordless drill 18 V, body only",
+    "quantity": "3",
+    "unit_price": "108.60"
+   },
+   {
+    "description": "Dust extractor hose, 4 m",
+    "quantity": "10",
+    "unit_price": "33.90"
+   }
+  ]
+ },
+ {
+  "number": "PO-44606",
+  "vendor_id": "V11",
+  "currency": "EUR",
+  "net_total": "1515.43",
+  "lines": [
+   {
+    "description": "Fachbuch Elektroinstallation",
+    "quantity": "12",
+    "unit_price": "40.10"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "4",
+    "unit_price": "111.05"
+   },
+   {
+    "description": "Prüfprotokoll nach Vorlage",
+    "quantity": "2",
+    "unit_price": "83.11"
+   },
+   {
+    "description": "Prüfprotokoll nach Vorlage",
+    "quantity": "9",
+    "unit_price": "47.09"
+   }
+  ]
+ },
+ {
+  "number": "PO-44631",
+  "vendor_id": "V11",
+  "currency": "EUR",
+  "net_total": "5282.79",
+  "lines": [
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "4",
+    "unit_price": "67.35"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "4",
+    "unit_price": "108.70"
+   },
+   {
+    "description": "Unterputzdose, Packung à 25",
+    "quantity": "23",
+    "unit_price": "14.40"
+   },
+   {
+    "description": "Montage vor Ort, Stunde",
+    "quantity": "17",
+    "unit_price": "63.49"
+   },
+   {
+    "description": "Montage vor Ort, Stunde",
+    "quantity": "37",
+    "unit_price": "66.85"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "2",
+    "unit_price": "68.55"
+   },
+   {
+    "description": "Steckdose, weiß",
+    "quantity": "30",
+    "unit_price": "9.78"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "1",
+    "unit_price": "80.15"
+   },
+   {
+    "description": "Unterputzdose, Packung à 25",
+    "quantity": "12",
+    "unit_price": "15.33"
+   }
+  ]
+ },
+ {
+  "number": "PO-44718",
+  "vendor_id": "V11",
+  "currency": "EUR",
+  "net_total": "1234.47",
+  "lines": [
+   {
+    "description": "Unterputzdose, Packung à 25",
+    "quantity": "35",
+    "unit_price": "14.70"
+   },
+   {
+    "description": "Fachbuch Elektroinstallation",
+    "quantity": "1",
+    "unit_price": "50.35"
+   },
+   {
+    "description": "Leitungsschutzschalter B16",
+    "quantity": "32",
+    "unit_price": "13.86"
+   },
+   {
+    "description": "Unterputzdose, Packung à 25",
+    "quantity": "19",
+    "unit_price": "11.90"
+   }
+  ]
+ },
+ {
+  "number": "PO-44723",
+  "vendor_id": "V01",
+  "currency": "USD",
+  "net_total": "2537.42",
+  "lines": [
+   {
+    "description": "Maple edge banding, 50 m",
+    "quantity": "6",
+    "unit_price": "25.65"
+   },
+   {
+    "description": "Maple edge banding, 50 m",
+    "quantity": "2",
+    "unit_price": "23.07"
+   },
+   {
+    "description": "Walnut veneer sheet",
+    "quantity": "4",
+    "unit_price": "119.63"
+   },
+   {
+    "description": "Birch plywood 18 mm",
+    "quantity": "11",
+    "unit_price": "82.47"
+   },
+   {
+    "description": "Maple edge banding, 50 m",
+    "quantity": "8",
+    "unit_price": "25.45"
+   },
+   {
+    "description": "MDF panel, moisture resistant",
+    "quantity": "7",
+    "unit_price": "38.58"
+   },
+   {
+    "description": "MDF panel, moisture resistant",
+    "quantity": "7",
+    "unit_price": "53.28"
+   },
+   {
+    "description": "Pine batten 2x1",
+    "quantity": "16",
+    "unit_price": "5.32"
+   },
+   {
+    "description": "Maple edge banding, 50 m",
+    "quantity": "1",
+    "unit_price": "19.95"
+   }
+  ]
+ },
+ {
+  "number": "PO-44784",
+  "vendor_id": "V12",
+  "currency": "USD",
+  "net_total": "1199.42",
+  "lines": [
+   {
+    "description": "Storage add-on, 1 TB",
+    "quantity": "4",
+    "unit_price": "23.60"
+   },
+   {
+    "description": "Rendering credits, block of 500",
+    "quantity": "1",
+    "unit_price": "143.30"
+   },
+   {
+    "description": "Audit log export add-on",
+    "quantity": "8",
+    "unit_price": "37.54"
+   },
+   {
+    "description": "Floor-plan editor, team plan, seat",
+    "quantity": "7",
+    "unit_price": "46.05"
+   },
+   {
+    "description": "Audit log export add-on",
+    "quantity": "2",
+    "unit_price": "39.35"
+   },
+   {
+    "description": "Rendering credits, block of 500",
+    "quantity": "4",
+    "unit_price": "116.45"
+   }
+  ]
+ },
+ {
+  "number": "PO-44788",
+  "vendor_id": "V06",
+  "currency": "GBP",
+  "net_total": "6462.12",
+  "lines": [
+   {
+    "description": "Wool upholstery cloth, per m",
+    "quantity": "9.5",
+    "unit_price": "49.70"
+   },
+   {
+    "description": "Velvet, bottle green, per m",
+    "quantity": "59",
+    "unit_price": "57.62"
+   },
+   {
+    "description": "Velvet, bottle green, per m",
+    "quantity": "4.5",
+    "unit_price": "56.89"
+   },
+   {
+    "description": "Velvet, bottle green, per m",
+    "quantity": "4.5",
+    "unit_price": "62.85"
+   },
+   {
+    "description": "Wool upholstery cloth, per m",
+    "quantity": "10.5",
+    "unit_price": "81.90"
+   },
+   {
+    "description": "Wool upholstery cloth, per m",
+    "quantity": "18.5",
+    "unit_price": "55.47"
+   },
+   {
+    "description": "Trimming cord, 25 m",
+    "quantity": "10",
+    "unit_price": "16.54"
+   }
+  ]
+ },
+ {
+  "number": "PO-44808",
+  "vendor_id": "V07",
+  "currency": "SGD",
+  "net_total": "1269.25",
+  "lines": [
+   {
+    "description": "Same-day delivery, zone B",
+    "quantity": "3",
+    "unit_price": "28.70"
+   },
+   {
+    "description": "Fragile handling surcharge",
+    "quantity": "11",
+    "unit_price": "19.40"
+   },
+   {
+    "description": "Same-day delivery, zone A",
+    "quantity": "5",
+    "unit_price": "20.75"
+   },
+   {
+    "description": "Same-day delivery, zone A",
+    "quantity": "3",
+    "unit_price": "32.59"
+   },
+   {
+    "description": "Document run, city",
+    "quantity": "24",
+    "unit_price": "12.55"
+   },
+   {
+    "description": "Waiting time, per 15 min",
+    "quantity": "4",
+    "unit_price": "9.35"
+   },
+   {
+    "description": "After-hours collection",
+    "quantity": "1",
+    "unit_price": "49.35"
+   },
+   {
+    "description": "Two-person lift",
+    "quantity": "2",
+    "unit_price": "108.45"
+   },
+   {
+    "description": "Same-day delivery, zone B",
+    "quantity": "6",
+    "unit_price": "27.23"
+   }
+  ]
+ },
+ {
+  "number": "PO-45130",
+  "vendor_id": "V06",
+  "currency": "GBP",
+  "net_total": "3504.60",
+  "lines": [
+   {
+    "description": "Wool upholstery cloth, per m",
+    "quantity": "19",
+    "unit_price": "47.35"
+   },
+   {
+    "description": "Velvet, bottle green, per m",
+    "quantity": "53",
+    "unit_price": "49.15"
+   }
+  ]
+ },
+ {
+  "number": "PO-45217",
+  "vendor_id": "V13",
+  "currency": "GBP",
+  "net_total": "3787.30",
+  "lines": [
+   {
+    "description": "Dust extractor hose, 4 m",
+    "quantity": "10",
+    "unit_price": "49.60"
+   },
+   {
+    "description": "Tool hire, day rate",
+    "quantity": "11",
+    "unit_price": "36.90"
+   },
+   {
+    "description": "Dust extractor hose, 4 m",
+    "quantity": "6",
+    "unit_price": "34.00"
+   },
+   {
+    "description": "Cordless drill 18 V, body only",
+    "quantity": "4",
+    "unit_price": "154.65"
+   },
+   {
+    "description": "Cordless drill 18 V, body only",
+    "quantity": "4",
+    "unit_price": "120.90"
+   },
+   {
+    "description": "Laser level, green beam",
+    "quantity": "4",
+    "unit_price": "264.45"
+   },
+   {
+    "description": "Cordless drill 18 V, body only",
+    "quantity": "3",
+    "unit_price": "141.60"
+   },
+   {
+    "description": "Clamp, quick release, 600 mm",
+    "quantity": "6",
+    "unit_price": "16.10"
+   }
+  ]
+ },
+ {
+  "number": "PO-45744",
+  "vendor_id": "V04",
+  "currency": "GBP",
+  "net_total": "3190.97",
+  "lines": [
+   {
+    "description": "Masonry paint 10 L",
+    "quantity": "9",
+    "unit_price": "66.69"
+   },
+   {
+    "description": "Roller set, 9 inch",
+    "quantity": "15",
+    "unit_price": "14.20"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "7",
+    "unit_price": "41.55"
+   },
+   {
+    "description": "Matt emulsion 10 L, chalk white",
+    "quantity": "12",
+    "unit_price": "52.25"
+   },
+   {
+    "description": "Matt emulsion 10 L, chalk white",
+    "quantity": "5",
+    "unit_price": "48.70"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "3",
+    "unit_price": "46.85"
+   },
+   {
+    "description": "Draught sealant, energy saving",
+    "quantity": "28",
+    "unit_price": "7.40"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "6",
+    "unit_price": "59.11"
+   },
+   {
+    "description": "Masonry paint 10 L",
+    "quantity": "10",
+    "unit_price": "51.40"
+   }
+  ]
+ },
+ {
+  "number": "PO-45939",
+  "vendor_id": "V10",
+  "currency": "SGD",
+  "net_total": "1180.79",
+  "lines": [
+   {
+    "description": "Copper pipe 15 mm, 3 m",
+    "quantity": "7",
+    "unit_price": "27.06"
+   },
+   {
+    "description": "PVC waste trap",
+    "quantity": "9",
+    "unit_price": "7.70"
+   },
+   {
+    "description": "Basin mixer, chrome",
+    "quantity": "1",
+    "unit_price": "128.70"
+   },
+   {
+    "description": "Copper pipe 15 mm, 3 m",
+    "quantity": "8",
+    "unit_price": "28.75"
+   },
+   {
+    "description": "Basin mixer, chrome",
+    "quantity": "4",
+    "unit_price": "129.18"
+   },
+   {
+    "description": "Flexible hose, braided",
+    "quantity": "3",
+    "unit_price": "15.55"
+   }
+  ]
+ },
+ {
+  "number": "PO-46000",
+  "vendor_id": "V01",
+  "currency": "USD",
+  "net_total": "1739.60",
+  "lines": [
+   {
+    "description": "Maple edge banding, 50 m",
+    "quantity": "2",
+    "unit_price": "21.85"
+   },
+   {
+    "description": "Pine batten 2x1",
+    "quantity": "16",
+    "unit_price": "3.15"
+   },
+   {
+    "description": "Ash handrail section",
+    "quantity": "1",
+    "unit_price": "94.05"
+   },
+   {
+    "description": "White oak board, 8 ft",
+    "quantity": "10",
+    "unit_price": "84.74"
+   },
+   {
+    "description": "Birch plywood 18 mm",
+    "quantity": "3",
+    "unit_price": "79.25"
+   },
+   {
+    "description": "White oak board, 8 ft",
+    "quantity": "8",
+    "unit_price": "47.00"
+   },
+   {
+    "description": "White oak board, 8 ft",
+    "quantity": "1",
+    "unit_price": "90.30"
+   }
+  ]
+ },
+ {
+  "number": "PO-46109",
+  "vendor_id": "V13",
+  "currency": "GBP",
+  "net_total": "1270.60",
+  "lines": [
+   {
+    "description": "Cordless drill 18 V, body only",
+    "quantity": "3",
+    "unit_price": "132.50"
+   },
+   {
+    "description": "Dust extractor hose, 4 m",
+    "quantity": "7",
+    "unit_price": "48.70"
+   },
+   {
+    "description": "Clamp, quick release, 600 mm",
+    "quantity": "10",
+    "unit_price": "26.45"
+   },
+   {
+    "description": "Clamp, quick release, 600 mm",
+    "quantity": "10",
+    "unit_price": "26.77"
+   }
+  ]
+ },
+ {
+  "number": "PO-46114",
+  "vendor_id": "V02",
+  "currency": "USD",
+  "net_total": "225.00",
+  "lines": [
+   {
+    "description": "Hex bolt M8 x 40, box of 100",
+    "quantity": "1",
+    "unit_price": "12.15"
+   },
+   {
+    "description": "Washer M8, bag of 250",
+    "quantity": "13",
+    "unit_price": "9.45"
+   },
+   {
+    "description": "Wood screw 5 x 60, box of 200",
+    "quantity": "6",
+    "unit_price": "15.00"
+   }
+  ]
+ },
+ {
+  "number": "PO-46358",
+  "vendor_id": "V13",
+  "currency": "GBP",
+  "net_total": "510.84",
+  "lines": [
+   {
+    "description": "Battery 5.0 Ah",
+    "quantity": "2",
+    "unit_price": "101.35"
+   },
+   {
+    "description": "Clamp, quick release, 600 mm",
+    "quantity": "15",
+    "unit_price": "14.11"
+   },
+   {
+    "description": "Clamp, quick release, 600 mm",
+    "quantity": "7",
+    "unit_price": "17.55"
+   }
+  ]
+ },
+ {
+  "number": "PO-46626",
+  "vendor_id": "V11",
+  "currency": "EUR",
+  "net_total": "1965.35",
+  "lines": [
+   {
+    "description": "Mantelleitung NYM-J 3x1,5, Ring",
+    "quantity": "6",
+    "unit_price": "61.04"
+   },
+   {
+    "description": "Unterputzdose, Packung à 25",
+    "quantity": "7",
+    "unit_price": "24.85"
+   },
+   {
+    "description": "Montage vor Ort, Stunde",
+    "quantity": "15.5",
+    "unit_price": "74.65"
+   },
+   {
+    "description": "Fachbuch Elektroinstallation",
+    "quantity": "2",
+    "unit_price": "30.01"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "2",
+    "unit_price": "104.03"
+   }
+  ]
+ },
+ {
+  "number": "PO-46946",
+  "vendor_id": "V14",
+  "currency": "SGD",
+  "net_total": "2185.63",
+  "lines": [
+   {
+    "description": "Polishing, stone floor, per sq m",
+    "quantity": "15",
+    "unit_price": "10.45"
+   },
+   {
+    "description": "Window cleaning, interior",
+    "quantity": "3",
+    "unit_price": "60.05"
+   },
+   {
+    "description": "High-level dusting",
+    "quantity": "3",
+    "unit_price": "138.15"
+   },
+   {
+    "description": "Debris removal, per trip",
+    "quantity": "2",
+    "unit_price": "136.79"
+   },
+   {
+    "description": "Consumables",
+    "quantity": "4",
+    "unit_price": "40.89"
+   },
+   {
+    "description": "High-level dusting",
+    "quantity": "2",
+    "unit_price": "156.60"
+   },
+   {
+    "description": "Window cleaning, interior",
+    "quantity": "4",
+    "unit_price": "107.25"
+   },
+   {
+    "description": "Consumables",
+    "quantity": "6",
+    "unit_price": "42.49"
+   }
+  ]
+ },
+ {
+  "number": "PO-47121",
+  "vendor_id": "V04",
+  "currency": "GBP",
+  "net_total": "2779.03",
+  "lines": [
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "8",
+    "unit_price": "40.20"
+   },
+   {
+    "description": "Draught sealant, energy saving",
+    "quantity": "9",
+    "unit_price": "10.85"
+   },
+   {
+    "description": "Masonry paint 10 L",
+    "quantity": "4",
+    "unit_price": "61.25"
+   },
+   {
+    "description": "Primer, water based, 5 L",
+    "quantity": "11",
+    "unit_price": "43.62"
+   },
+   {
+    "description": "Masking film, 20 m",
+    "quantity": "34",
+    "unit_price": "8.20"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "6",
+    "unit_price": "60.60"
+   },
+   {
+    "description": "Primer, water based, 5 L",
+    "quantity": "11",
+    "unit_price": "40.80"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "4",
+    "unit_price": "47.69"
+   },
+   {
+    "description": "Primer, water based, 5 L",
+    "quantity": "10",
+    "unit_price": "35.30"
+   }
+  ]
+ },
+ {
+  "number": "PO-47138",
+  "vendor_id": "V11",
+  "currency": "EUR",
+  "net_total": "12202.64",
+  "lines": [
+   {
+    "description": "Mantelleitung NYM-J 3x1,5, Ring",
+    "quantity": "10",
+    "unit_price": "69.10"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "3",
+    "unit_price": "96.47"
+   },
+   {
+    "description": "Mantelleitung NYM-J 3x1,5, Ring",
+    "quantity": "11",
+    "unit_price": "78.62"
+   },
+   {
+    "description": "Fachbuch Elektroinstallation",
+    "quantity": "5",
+    "unit_price": "48.00"
+   },
+   {
+    "description": "Unterputzdose, Packung à 25",
+    "quantity": "1",
+    "unit_price": "23.80"
+   },
+   {
+    "description": "Leitungsschutzschalter B16",
+    "quantity": "23",
+    "unit_price": "13.80"
+   },
+   {
+    "description": "Steckdose, weiß",
+    "quantity": "34",
+    "unit_price": "6.86"
+   },
+   {
+    "description": "Prüfprotokoll nach Vorlage",
+    "quantity": "10",
+    "unit_price": "74.81"
+   },
+   {
+    "description": "Unterputzdose, Packung à 25",
+    "quantity": "1",
+    "unit_price": "15.80"
+   },
+   {
+    "description": "Mantelleitung NYM-J 3x1,5, Ring",
+    "quantity": "12",
+    "unit_price": "73.85"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "3",
+    "unit_price": "88.90"
+   },
+   {
+    "description": "Mantelleitung NYM-J 3x1,5, Ring",
+    "quantity": "10",
+    "unit_price": "82.40"
+   },
+   {
+    "description": "Leitungsschutzschalter B16",
+    "quantity": "31",
+    "unit_price": "10.19"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "12",
+    "unit_price": "67.64"
+   },
+   {
+    "description": "Mantelleitung NYM-J 3x1,5, Ring",
+    "quantity": "8",
+    "unit_price": "52.75"
+   },
+   {
+    "description": "Mantelleitung NYM-J 3x1,5, Ring",
+    "quantity": "2",
+    "unit_price": "59.49"
+   },
+   {
+    "description": "Leitungsschutzschalter B16",
+    "quantity": "39",
+    "unit_price": "9.28"
+   },
+   {
+    "description": "Prüfprotokoll nach Vorlage",
+    "quantity": "2",
+    "unit_price": "52.20"
+   },
+   {
+    "description": "Leitungsschutzschalter B16",
+    "quantity": "21",
+    "unit_price": "9.18"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "2",
+    "unit_price": "118.60"
+   },
+   {
+    "description": "Steckdose, weiß",
+    "quantity": "30",
+    "unit_price": "10.50"
+   },
+   {
+    "description": "Fachbuch Elektroinstallation",
+    "quantity": "10",
+    "unit_price": "52.25"
+   },
+   {
+    "description": "Prüfprotokoll nach Vorlage",
+    "quantity": "9",
+    "unit_price": "87.50"
+   },
+   {
+    "description": "Fachbuch Elektroinstallation",
+    "quantity": "7",
+    "unit_price": "31.60"
+   },
+   {
+    "description": "Mantelleitung NYM-J 3x1,5, Ring",
+    "quantity": "7",
+    "unit_price": "55.41"
+   },
+   {
+    "description": "Leitungsschutzschalter B16",
+    "quantity": "17",
+    "unit_price": "10.90"
+   },
+   {
+    "description": "Mantelleitung NYM-J 3x1,5, Ring",
+    "quantity": "6",
+    "unit_price": "77.73"
+   },
+   {
+    "description": "Leitungsschutzschalter B16",
+    "quantity": "23",
+    "unit_price": "6.95"
+   },
+   {
+    "description": "Unterputzdose, Packung à 25",
+    "quantity": "11",
+    "unit_price": "19.20"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "4",
+    "unit_price": "92.28"
+   },
+   {
+    "description": "Steckdose, weiß",
+    "quantity": "6",
+    "unit_price": "5.50"
+   },
+   {
+    "description": "Prüfprotokoll nach Vorlage",
+    "quantity": "9",
+    "unit_price": "50.20"
+   },
+   {
+    "description": "Steckdose, weiß",
+    "quantity": "20",
+    "unit_price": "6.33"
+   }
+  ]
+ },
+ {
+  "number": "PO-47277",
+  "vendor_id": "V01",
+  "currency": "USD",
+  "net_total": "959.38",
+  "lines": [
+   {
+    "description": "White oak board, 8 ft",
+    "quantity": "4",
+    "unit_price": "71.48"
+   },
+   {
+    "description": "Cedar cladding, per sq ft",
+    "quantity": "22.5",
+    "unit_price": "5.80"
+   },
+   {
+    "description": "Walnut veneer sheet",
+    "quantity": "2",
+    "unit_price": "60.22"
+   },
+   {
+    "description": "Cedar cladding, per sq ft",
+    "quantity": "22",
+    "unit_price": "4.86"
+   },
+   {
+    "description": "Walnut veneer sheet",
+    "quantity": "3",
+    "unit_price": "105.20"
+   }
+  ]
+ },
+ {
+  "number": "PO-47297",
+  "vendor_id": "V04",
+  "currency": "GBP",
+  "net_total": "446.60",
+  "lines": [
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "5",
+    "unit_price": "64.04"
+   },
+   {
+    "description": "Roller set, 9 inch",
+    "quantity": "4",
+    "unit_price": "15.70"
+   },
+   {
+    "description": "Roller set, 9 inch",
+    "quantity": "4",
+    "unit_price": "15.90"
+   }
+  ]
+ },
+ {
+  "number": "PO-47310",
+  "vendor_id": "V04",
+  "currency": "GBP",
+  "net_total": "9515.08",
+  "lines": [
+   {
+    "description": "Matt emulsion 10 L, chalk white",
+    "quantity": "2",
+    "unit_price": "53.70"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "12",
+    "unit_price": "65.44"
+   },
+   {
+    "description": "Masking film, 20 m",
+    "quantity": "31",
+    "unit_price": "7.84"
+   },
+   {
+    "description": "Masonry paint 10 L",
+    "quantity": "10",
+    "unit_price": "72.70"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "3",
+    "unit_price": "56.95"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "1",
+    "unit_price": "33.05"
+   },
+   {
+    "description": "Masking film, 20 m",
+    "quantity": "35",
+    "unit_price": "4.76"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "7",
+    "unit_price": "64.10"
+   },
+   {
+    "description": "Matt emulsion 10 L, chalk white",
+    "quantity": "8",
+    "unit_price": "46.40"
+   },
+   {
+    "description": "Primer, water based, 5 L",
+    "quantity": "7",
+    "unit_price": "47.80"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "2",
+    "unit_price": "38.75"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "3",
+    "unit_price": "50.06"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "5",
+    "unit_price": "29.25"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "6",
+    "unit_price": "40.25"
+   },
+   {
+    "description": "Draught sealant, energy saving",
+    "quantity": "29",
+    "unit_price": "8.40"
+   },
+   {
+    "description": "Matt emulsion 10 L, chalk white",
+    "quantity": "3",
+    "unit_price": "47.74"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "3",
+    "unit_price": "71.52"
+   },
+   {
+    "description": "Masking film, 20 m",
+    "quantity": "16",
+    "unit_price": "4.33"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "6",
+    "unit_price": "43.31"
+   },
+   {
+    "description": "Masking film, 20 m",
+    "quantity": "17",
+    "unit_price": "4.40"
+   },
+   {
+    "description": "Masking film, 20 m",
+    "quantity": "30",
+    "unit_price": "6.19"
+   },
+   {
+    "description": "Masking film, 20 m",
+    "quantity": "26",
+    "unit_price": "9.55"
+   },
+   {
+    "description": "Draught sealant, energy saving",
+    "quantity": "40",
+    "unit_price": "8.80"
+   },
+   {
+    "description": "Roller set, 9 inch",
+    "quantity": "10",
+    "unit_price": "13.40"
+   },
+   {
+    "description": "Draught sealant, energy saving",
+    "quantity": "8",
+    "unit_price": "7.30"
+   },
+   {
+    "description": "Primer, water based, 5 L",
+    "quantity": "8",
+    "unit_price": "52.21"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "5",
+    "unit_price": "45.30"
+   },
+   {
+    "description": "Masonry paint 10 L",
+    "quantity": "8",
+    "unit_price": "56.65"
+   },
+   {
+    "description": "Primer, water based, 5 L",
+    "quantity": "6",
+    "unit_price": "54.15"
+   },
+   {
+    "description": "Roller set, 9 inch",
+    "quantity": "4",
+    "unit_price": "12.75"
+   },
+   {
+    "description": "Matt emulsion 10 L, chalk white",
+    "quantity": "8",
+    "unit_price": "55.45"
+   },
+   {
+    "description": "Primer, water based, 5 L",
+    "quantity": "8",
+    "unit_price": "44.51"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "4",
+    "unit_price": "28.45"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "3",
+    "unit_price": "51.05"
+   },
+   {
+    "description": "Roller set, 9 inch",
+    "quantity": "10",
+    "unit_price": "16.86"
+   },
+   {
+    "description": "Masonry paint 10 L",
+    "quantity": "10",
+    "unit_price": "81.97"
+   }
+  ]
+ },
+ {
+  "number": "PO-47396",
+  "vendor_id": "V10",
+  "currency": "SGD",
+  "net_total": "2769.57",
+  "lines": [
+   {
+    "description": "Basin mixer, chrome",
+    "quantity": "1",
+    "unit_price": "137.32"
+   },
+   {
+    "description": "Basin mixer, chrome",
+    "quantity": "4",
+    "unit_price": "172.97"
+   },
+   {
+    "description": "Rain shower head, 250 mm",
+    "quantity": "3",
+    "unit_price": "142.95"
+   },
+   {
+    "description": "Basin mixer, chrome",
+    "quantity": "3",
+    "unit_price": "163.05"
+   },
+   {
+    "description": "Copper pipe 15 mm, 3 m",
+    "quantity": "1",
+    "unit_price": "25.65"
+   },
+   {
+    "description": "Flexible hose, braided",
+    "quantity": "33",
+    "unit_price": "13.40"
+   },
+   {
+    "description": "Rain shower head, 250 mm",
+    "quantity": "3",
+    "unit_price": "184.84"
+   }
+  ]
+ },
+ {
+  "number": "PO-47497",
+  "vendor_id": "V07",
+  "currency": "SGD",
+  "net_total": "8490.27",
+  "lines": [
+   {
+    "description": "Waiting time, per 15 min",
+    "quantity": "14",
+    "unit_price": "13.10"
+   },
+   {
+    "description": "Pallet transfer to site",
+    "quantity": "2",
+    "unit_price": "95.69"
+   },
+   {
+    "description": "Same-day delivery, zone A",
+    "quantity": "3",
+    "unit_price": "29.45"
+   },
+   {
+    "description": "Two-person lift",
+    "quantity": "10",
+    "unit_price": "87.70"
+   },
+   {
+    "description": "Waiting time, per 15 min",
+    "quantity": "39",
+    "unit_price": "11.52"
+   },
+   {
+    "description": "Same-day delivery, zone A",
+    "quantity": "8",
+    "unit_price": "27.69"
+   },
+   {
+    "description": "Same-day delivery, zone A",
+    "quantity": "9",
+    "unit_price": "20.75"
+   },
+   {
+    "description": "Same-day delivery, zone B",
+    "quantity": "4",
+    "unit_price": "30.10"
+   },
+   {
+    "description": "Two-person lift",
+    "quantity": "8",
+    "unit_price": "76.23"
+   },
+   {
+    "description": "Document run, city",
+    "quantity": "4",
+    "unit_price": "17.03"
+   },
+   {
+    "description": "Same-day delivery, zone A",
+    "quantity": "8",
+    "unit_price": "30.20"
+   },
+   {
+    "description": "Pallet transfer to site",
+    "quantity": "4",
+    "unit_price": "171.95"
+   },
+   {
+    "description": "Fragile handling surcharge",
+    "quantity": "17",
+    "unit_price": "12.60"
+   },
+   {
+    "description": "Pallet transfer to site",
+    "quantity": "3",
+    "unit_price": "135.07"
+   },
+   {
+    "description": "Same-day delivery, zone A",
+    "quantity": "3",
+    "unit_price": "19.47"
+   },
+   {
+    "description": "Waiting time, per 15 min",
+    "quantity": "16",
+    "unit_price": "10.45"
+   },
+   {
+    "description": "Same-day delivery, zone B",
+    "quantity": "10",
+    "unit_price": "26.30"
+   },
+   {
+    "description": "Document run, city",
+    "quantity": "3",
+    "unit_price": "17.45"
+   },
+   {
+    "description": "After-hours collection",
+    "quantity": "4",
+    "unit_price": "44.80"
+   },
+   {
+    "description": "Fragile handling surcharge",
+    "quantity": "10",
+    "unit_price": "12.30"
+   },
+   {
+    "description": "Pallet transfer to site",
+    "quantity": "3",
+    "unit_price": "165.45"
+   },
+   {
+    "description": "Two-person lift",
+    "quantity": "2",
+    "unit_price": "59.95"
+   },
+   {
+    "description": "Two-person lift",
+    "quantity": "2",
+    "unit_price": "64.70"
+   },
+   {
+    "description": "Waiting time, per 15 min",
+    "quantity": "9",
+    "unit_price": "12.49"
+   },
+   {
+    "description": "Document run, city",
+    "quantity": "8",
+    "unit_price": "18.12"
+   },
+   {
+    "description": "Fragile handling surcharge",
+    "quantity": "25",
+    "unit_price": "13.58"
+   },
+   {
+    "description": "After-hours collection",
+    "quantity": "5",
+    "unit_price": "56.55"
+   },
+   {
+    "description": "Two-person lift",
+    "quantity": "3",
+    "unit_price": "67.10"
+   },
+   {
+    "description": "Two-person lift",
+    "quantity": "2",
+    "unit_price": "107.51"
+   },
+   {
+    "description": "Document run, city",
+    "quantity": "25",
+    "unit_price": "14.96"
+   },
+   {
+    "description": "After-hours collection",
+    "quantity": "5",
+    "unit_price": "47.95"
+   },
+   {
+    "description": "Fragile handling surcharge",
+    "quantity": "2",
+    "unit_price": "11.35"
+   },
+   {
+    "description": "Document run, city",
+    "quantity": "1",
+    "unit_price": "18.40"
+   },
+   {
+    "description": "Pallet transfer to site",
+    "quantity": "1",
+    "unit_price": "97.43"
+   },
+   {
+    "description": "Waiting time, per 15 min",
+    "quantity": "1",
+    "unit_price": "14.06"
+   },
+   {
+    "description": "Two-person lift",
+    "quantity": "2",
+    "unit_price": "92.69"
+   },
+   {
+    "description": "Pallet transfer to site",
+    "quantity": "1",
+    "unit_price": "108.95"
+   }
+  ]
+ },
+ {
+  "number": "PO-47592",
+  "vendor_id": "V03",
+  "currency": "GBP",
+  "net_total": "9530.05",
+  "lines": [
+   {
+    "description": "Track spotlight, black",
+    "quantity": "3",
+    "unit_price": "62.27"
+   },
+   {
+    "description": "Track spotlight, black",
+    "quantity": "11",
+    "unit_price": "74.90"
+   },
+   {
+    "description": "Driver 24 V 100 W",
+    "quantity": "8",
+    "unit_price": "33.79"
+   },
+   {
+    "description": "Pendant lamp, brushed brass",
+    "quantity": "2",
+    "unit_price": "174.24"
+   },
+   {
+    "description": "Floor lamp, tripod",
+    "quantity": "3",
+    "unit_price": "282.26"
+   },
+   {
+    "description": "Floor lamp, tripod",
+    "quantity": "2",
+    "unit_price": "262.00"
+   },
+   {
+    "description": "Emergency exit luminaire",
+    "quantity": "2",
+    "unit_price": "120.65"
+   },
+   {
+    "description": "LED strip 5 m, warm white",
+    "quantity": "11",
+    "unit_price": "45.51"
+   },
+   {
+    "description": "Emergency exit luminaire",
+    "quantity": "6",
+    "unit_price": "84.30"
+   },
+   {
+    "description": "Pendant lamp, brushed brass",
+    "quantity": "2",
+    "unit_price": "121.89"
+   },
+   {
+    "description": "Emergency exit luminaire",
+    "quantity": "2",
+    "unit_price": "73.70"
+   },
+   {
+    "description": "Driver 24 V 100 W",
+    "quantity": "5",
+    "unit_price": "41.60"
+   },
+   {
+    "description": "Track spotlight, black",
+    "quantity": "4",
+    "unit_price": "59.05"
+   },
+   {
+    "description": "Pendant lamp, brushed brass",
+    "quantity": "3",
+    "unit_price": "181.10"
+   },
+   {
+    "description": "Pendant lamp, brushed brass",
+    "quantity": "2",
+    "unit_price": "247.90"
+   },
+   {
+    "description": "Wall sconce, frosted glass",
+    "quantity": "11",
+    "unit_price": "84.95"
+   },
+   {
+    "description": "Driver 24 V 100 W",
+    "quantity": "5",
+    "unit_price": "41.13"
+   },
+   {
+    "description": "Emergency exit luminaire",
+    "quantity": "11",
+    "unit_price": "78.31"
+   },
+   {
+    "description": "Driver 24 V 100 W",
+    "quantity": "1",
+    "unit_price": "48.05"
+   },
+   {
+    "description": "Pendant lamp, brushed brass",
+    "quantity": "1",
+    "unit_price": "217.68"
+   },
+   {
+    "description": "Wall sconce, frosted glass",
+    "quantity": "2",
+    "unit_price": "128.30"
+   },
+   {
+    "description": "Driver 24 V 100 W",
+    "quantity": "1",
+    "unit_price": "37.26"
+   },
+   {
+    "description": "LED strip 5 m, warm white",
+    "quantity": "7",
+    "unit_price": "40.63"
+   },
+   {
+    "description": "Wall sconce, frosted glass",
+    "quantity": "1",
+    "unit_price": "105.45"
+   },
+   {
+    "description": "Emergency exit luminaire",
+    "quantity": "1",
+    "unit_price": "97.70"
+   },
+   {
+    "description": "Dimmer module, 2 channel",
+    "quantity": "2",
+    "unit_price": "79.70"
+   },
+   {
+    "description": "Floor lamp, tripod",
+    "quantity": "1",
+    "unit_price": "199.51"
+   }
+  ]
+ },
+ {
+  "number": "PO-47621",
+  "vendor_id": "V04",
+  "currency": "GBP",
+  "net_total": "1648.79",
+  "lines": [
+   {
+    "description": "Primer, water based, 5 L",
+    "quantity": "1",
+    "unit_price": "38.85"
+   },
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "1",
+    "unit_price": "69.14"
+   },
+   {
+    "description": "Primer, water based, 5 L",
+    "quantity": "9",
+    "unit_price": "33.73"
+   },
+   {
+    "description": "Draught sealant, energy saving",
+    "quantity": "12",
+    "unit_price": "7.65"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "5",
+    "unit_price": "42.76"
+   },
+   {
+    "description": "Draught sealant, energy saving",
+    "quantity": "32",
+    "unit_price": "12.30"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "12",
+    "unit_price": "28.24"
+   },
+   {
+    "description": "Masking film, 20 m",
+    "quantity": "3",
+    "unit_price": "8.65"
+   },
+   {
+    "description": "Primer, water based, 5 L",
+    "quantity": "4",
+    "unit_price": "43.30"
+   }
+  ]
+ },
+ {
+  "number": "PO-47647",
+  "vendor_id": "V03",
+  "currency": "GBP",
+  "net_total": "3617.94",
+  "lines": [
+   {
+    "description": "Dimmer module, 2 channel",
+    "quantity": "7",
+    "unit_price": "74.28"
+   },
+   {
+    "description": "Pendant lamp, brushed brass",
+    "quantity": "3",
+    "unit_price": "121.05"
+   },
+   {
+    "description": "Floor lamp, tripod",
+    "quantity": "2",
+    "unit_price": "154.59"
+   },
+   {
+    "description": "Floor lamp, tripod",
+    "quantity": "1",
+    "unit_price": "311.70"
+   },
+   {
+    "description": "Pendant lamp, brushed brass",
+    "quantity": "3",
+    "unit_price": "178.90"
+   },
+   {
+    "description": "Pendant lamp, brushed brass",
+    "quantity": "4",
+    "unit_price": "187.80"
+   },
+   {
+    "description": "Floor lamp, tripod",
+    "quantity": "3",
+    "unit_price": "275.35"
+   }
+  ]
+ },
+ {
+  "number": "PO-47727",
+  "vendor_id": "V08",
+  "currency": "USD",
+  "net_total": "12778.97",
+  "lines": [
+   {
+    "description": "Glass shelf, 60 cm",
+    "quantity": "6",
+    "unit_price": "45.55"
+   },
+   {
+    "description": "On-site measuring visit",
+    "quantity": "1",
+    "unit_price": "118.30"
+   },
+   {
+    "description": "Silicone, clear, case of 12",
+    "quantity": "9",
+    "unit_price": "54.77"
+   },
+   {
+    "description": "On-site measuring visit",
+    "quantity": "4",
+    "unit_price": "120.15"
+   },
+   {
+    "description": "Mirror, bevelled edge",
+    "quantity": "2",
+    "unit_price": "114.40"
+   },
+   {
+    "description": "Silicone, clear, case of 12",
+    "quantity": "11",
+    "unit_price": "75.00"
+   },
+   {
+    "description": "On-site measuring visit",
+    "quantity": "3",
+    "unit_price": "112.75"
+   },
+   {
+    "description": "Replacement pane, laminated",
+    "quantity": "2",
+    "unit_price": "263.89"
+   },
+   {
+    "description": "Shower screen hardware kit",
+    "quantity": "4",
+    "unit_price": "96.50"
+   },
+   {
+    "description": "Shower screen hardware kit",
+    "quantity": "4",
+    "unit_price": "99.60"
+   },
+   {
+    "description": "Tempered panel 10 mm, cut to size",
+    "quantity": "4",
+    "unit_price": "278.83"
+   },
+   {
+    "description": "Silicone, clear, case of 12",
+    "quantity": "1",
+    "unit_price": "69.10"
+   },
+   {
+    "description": "Shower screen hardware kit",
+    "quantity": "8",
+    "unit_price": "70.60"
+   },
+   {
+    "description": "On-site measuring visit",
+    "quantity": "1",
+    "unit_price": "152.10"
+   },
+   {
+    "description": "Silicone, clear, case of 12",
+    "quantity": "10",
+    "unit_price": "66.25"
+   },
+   {
+    "description": "Glass shelf, 60 cm",
+    "quantity": "4",
+    "unit_price": "44.93"
+   },
+   {
+    "description": "Acid-etched partition panel",
+    "quantity": "2",
+    "unit_price": "292.25"
+   },
+   {
+    "description": "Acid-etched partition panel",
+    "quantity": "2",
+    "unit_price": "359.60"
+   },
+   {
+    "description": "Replacement pane, laminated",
+    "quantity": "1",
+    "unit_price": "129.85"
+   },
+   {
+    "description": "Acid-etched partition panel",
+    "quantity": "1",
+    "unit_price": "300.10"
+   },
+   {
+    "description": "Replacement pane, laminated",
+    "quantity": "2",
+    "unit_price": "226.25"
+   },
+   {
+    "description": "Tempered panel 10 mm, cut to size",
+    "quantity": "1",
+    "unit_price": "149.16"
+   },
+   {
+    "description": "Tempered panel 10 mm, cut to size",
+    "quantity": "4",
+    "unit_price": "332.10"
+   },
+   {
+    "description": "Mirror, bevelled edge",
+    "quantity": "2",
+    "unit_price": "104.40"
+   },
+   {
+    "description": "On-site measuring visit",
+    "quantity": "4",
+    "unit_price": "135.19"
+   },
+   {
+    "description": "Glass shelf, 60 cm",
+    "quantity": "2",
+    "unit_price": "31.30"
+   },
+   {
+    "description": "Shower screen hardware kit",
+    "quantity": "2",
+    "unit_price": "117.58"
+   },
+   {
+    "description": "Replacement pane, laminated",
+    "quantity": "4",
+    "unit_price": "219.98"
+   },
+   {
+    "description": "Acid-etched partition panel",
+    "quantity": "1",
+    "unit_price": "343.65"
+   },
+   {
+    "description": "Shower screen hardware kit",
+    "quantity": "6",
+    "unit_price": "89.40"
+   },
+   {
+    "description": "Replacement pane, laminated",
+    "quantity": "1",
+    "unit_price": "166.10"
+   },
+   {
+    "description": "Replacement pane, laminated",
+    "quantity": "3",
+    "unit_price": "129.47"
+   },
+   {
+    "description": "Glass shelf, 60 cm",
+    "quantity": "8",
+    "unit_price": "35.95"
+   },
+   {
+    "description": "Silicone, clear, case of 12",
+    "quantity": "12",
+    "unit_price": "74.57"
+   },
+   {
+    "description": "Tempered panel 10 mm, cut to size",
+    "quantity": "1",
+    "unit_price": "322.65"
+   },
+   {
+    "description": "Replacement pane, laminated",
+    "quantity": "2",
+    "unit_price": "138.05"
+   },
+   {
+    "description": "Shower screen hardware kit",
+    "quantity": "1",
+    "unit_price": "126.36"
+   }
+  ]
+ },
+ {
+  "number": "PO-48046",
+  "vendor_id": "V09",
+  "currency": "USD",
+  "net_total": "1864.26",
+  "lines": [
+   {
+    "description": "Copy paper, case of 10 reams",
+    "quantity": "12",
+    "unit_price": "51.74"
+   },
+   {
+    "description": "Desk organiser",
+    "quantity": "2",
+    "unit_price": "20.75"
+   },
+   {
+    "description": "Toner cartridge, black",
+    "quantity": "3",
+    "unit_price": "115.44"
+   },
+   {
+    "description": "Label printer tape",
+    "quantity": "30",
+    "unit_price": "14.40"
+   },
+   {
+    "description": "Desk organiser",
+    "quantity": "12",
+    "unit_price": "24.67"
+   },
+   {
+    "description": "Whiteboard 120 x 90",
+    "quantity": "1",
+    "unit_price": "127.52"
+   }
+  ]
+ },
+ {
+  "number": "PO-48318",
+  "vendor_id": "V08",
+  "currency": "USD",
+  "net_total": "1600.42",
+  "lines": [
+   {
+    "description": "Glass shelf, 60 cm",
+    "quantity": "8",
+    "unit_price": "30.35"
+   },
+   {
+    "description": "Silicone, clear, case of 12",
+    "quantity": "5",
+    "unit_price": "67.69"
+   },
+   {
+    "description": "Tempered panel 10 mm, cut to size",
+    "quantity": "1",
+    "unit_price": "288.08"
+   },
+   {
+    "description": "On-site measuring visit",
+    "quantity": "4",
+    "unit_price": "153.41"
+   },
+   {
+    "description": "Glass shelf, 60 cm",
+    "quantity": "3",
+    "unit_price": "39.15"
+   }
+  ]
+ },
+ {
+  "number": "PO-48364",
+  "vendor_id": "V09",
+  "currency": "USD",
+  "net_total": "637.93",
+  "lines": [
+   {
+    "description": "Copy paper, case of 10 reams",
+    "quantity": "2",
+    "unit_price": "56.05"
+   },
+   {
+    "description": "Archive box, pack of 20",
+    "quantity": "4",
+    "unit_price": "27.40"
+   },
+   {
+    "description": "Label printer tape",
+    "quantity": "37",
+    "unit_price": "9.04"
+   },
+   {
+    "description": "Desk organiser",
+    "quantity": "5",
+    "unit_price": "16.35"
+   }
+  ]
+ },
+ {
+  "number": "PO-48678",
+  "vendor_id": "V03",
+  "currency": "GBP",
+  "net_total": "806.57",
+  "lines": [
+   {
+    "description": "Emergency exit luminaire",
+    "quantity": "1",
+    "unit_price": "127.77"
+   },
+   {
+    "description": "Driver 24 V 100 W",
+    "quantity": "8",
+    "unit_price": "31.70"
+   },
+   {
+    "description": "Pendant lamp, brushed brass",
+    "quantity": "2",
+    "unit_price": "212.60"
+   }
+  ]
+ },
+ {
+  "number": "PO-48699",
+  "vendor_id": "V10",
+  "currency": "SGD",
+  "net_total": "489.79",
+  "lines": [
+   {
+    "description": "Pipe insulation, 2 m",
+    "quantity": "13",
+    "unit_price": "4.63"
+   },
+   {
+    "description": "Pressure valve, brass",
+    "quantity": "3",
+    "unit_price": "57.94"
+   },
+   {
+    "description": "Flexible hose, braided",
+    "quantity": "29",
+    "unit_price": "8.82"
+   }
+  ]
+ },
+ {
+  "number": "PO-48717",
+  "vendor_id": "V07",
+  "currency": "SGD",
+  "net_total": "1150.95",
+  "lines": [
+   {
+    "description": "Two-person lift",
+    "quantity": "11",
+    "unit_price": "77.55"
+   },
+   {
+    "description": "Pallet transfer to site",
+    "quantity": "2",
+    "unit_price": "148.95"
+   }
+  ]
+ },
+ {
+  "number": "PO-48827",
+  "vendor_id": "V06",
+  "currency": "GBP",
+  "net_total": "3346.71",
+  "lines": [
+   {
+    "description": "Velvet, bottle green, per m",
+    "quantity": "18",
+    "unit_price": "45.70"
+   },
+   {
+    "description": "Linen drapery fabric, per m",
+    "quantity": "3",
+    "unit_price": "32.00"
+   },
+   {
+    "description": "Velvet, bottle green, per m",
+    "quantity": "11",
+    "unit_price": "62.41"
+   },
+   {
+    "description": "Velvet, bottle green, per m",
+    "quantity": "16",
+    "unit_price": "59.60"
+   },
+   {
+    "description": "Fabric cutting service",
+    "quantity": "4",
+    "unit_price": "26.00"
+   },
+   {
+    "description": "Velvet, bottle green, per m",
+    "quantity": "12",
+    "unit_price": "57.00"
+   }
+  ]
+ },
+ {
+  "number": "PO-48879",
+  "vendor_id": "V01",
+  "currency": "USD",
+  "net_total": "1224.80",
+  "lines": [
+   {
+    "description": "White oak board, 8 ft",
+    "quantity": "12",
+    "unit_price": "44.85"
+   },
+   {
+    "description": "Pine batten 2x1",
+    "quantity": "23",
+    "unit_price": "3.10"
+   },
+   {
+    "description": "Ash handrail section",
+    "quantity": "3",
+    "unit_price": "130.20"
+   },
+   {
+    "description": "Walnut veneer sheet",
+    "quantity": "2",
+    "unit_price": "112.35"
+   }
+  ]
+ },
+ {
+  "number": "PO-48902",
+  "vendor_id": "V11",
+  "currency": "EUR",
+  "net_total": "16052.37",
+  "lines": [
+   {
+    "description": "Prüfprotokoll nach Vorlage",
+    "quantity": "9",
+    "unit_price": "46.05"
+   },
+   {
+    "description": "Fachbuch Elektroinstallation",
+    "quantity": "8",
+    "unit_price": "47.90"
+   },
+   {
+    "description": "Mantelleitung NYM-J 3x1,5, Ring",
+    "quantity": "12",
+    "unit_price": "71.35"
+   },
+   {
+    "description": "Steckdose, weiß",
+    "quantity": "9",
+    "unit_price": "9.62"
+   },
+   {
+    "description": "Montage vor Ort, Stunde",
+    "quantity": "59",
+    "unit_price": "80.25"
+   },
+   {
+    "description": "Unterputzdose, Packung à 25",
+    "quantity": "10",
+    "unit_price": "12.10"
+   },
+   {
+    "description": "Steckdose, weiß",
+    "quantity": "15",
+    "unit_price": "10.04"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "3",
+    "unit_price": "96.21"
+   },
+   {
+    "description": "Unterputzdose, Packung à 25",
+    "quantity": "39",
+    "unit_price": "14.10"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "2",
+    "unit_price": "68.32"
+   },
+   {
+    "description": "Prüfprotokoll nach Vorlage",
+    "quantity": "2",
+    "unit_price": "78.54"
+   },
+   {
+    "description": "Leitungsschutzschalter B16",
+    "quantity": "26",
+    "unit_price": "8.55"
+   },
+   {
+    "description": "Fachbuch Elektroinstallation",
+    "quantity": "9",
+    "unit_price": "48.50"
+   },
+   {
+    "description": "Montage vor Ort, Stunde",
+    "quantity": "51",
+    "unit_price": "64.95"
+   },
+   {
+    "description": "Unterputzdose, Packung à 25",
+    "quantity": "7",
+    "unit_price": "20.20"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "3",
+    "unit_price": "108.99"
+   },
+   {
+    "description": "Leitungsschutzschalter B16",
+    "quantity": "13",
+    "unit_price": "9.57"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "1",
+    "unit_price": "98.50"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "3",
+    "unit_price": "90.70"
+   },
+   {
+    "description": "Unterputzdose, Packung à 25",
+    "quantity": "22",
+    "unit_price": "13.35"
+   },
+   {
+    "description": "Montage vor Ort, Stunde",
+    "quantity": "13.5",
+    "unit_price": "64.83"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "11",
+    "unit_price": "77.30"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "1",
+    "unit_price": "86.25"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "2",
+    "unit_price": "69.90"
+   },
+   {
+    "description": "Mantelleitung NYM-J 3x1,5, Ring",
+    "quantity": "9",
+    "unit_price": "75.70"
+   },
+   {
+    "description": "Fachbuch Elektroinstallation",
+    "quantity": "1",
+    "unit_price": "42.95"
+   },
+   {
+    "description": "Verteilerkasten, 24 Module",
+    "quantity": "4",
+    "unit_price": "67.30"
+   }
+  ]
+ },
+ {
+  "number": "PO-49032",
+  "vendor_id": "V08",
+  "currency": "USD",
+  "net_total": "3065.72",
+  "lines": [
+   {
+    "description": "Replacement pane, laminated",
+    "quantity": "2",
+    "unit_price": "169.00"
+   },
+   {
+    "description": "Glass shelf, 60 cm",
+    "quantity": "10",
+    "unit_price": "28.96"
+   },
+   {
+    "description": "On-site measuring visit",
+    "quantity": "4",
+    "unit_price": "98.71"
+   },
+   {
+    "description": "Tempered panel 10 mm, cut to size",
+    "quantity": "4",
+    "unit_price": "199.16"
+   },
+   {
+    "description": "Glass shelf, 60 cm",
+    "quantity": "2",
+    "unit_price": "27.50"
+   },
+   {
+    "description": "Acid-etched partition panel",
+    "quantity": "4",
+    "unit_price": "297.91"
+   }
+  ]
+ },
+ {
+  "number": "PO-49220",
+  "vendor_id": "V01",
+  "currency": "USD",
+  "net_total": "2159.56",
+  "lines": [
+   {
+    "description": "Pine batten 2x1",
+    "quantity": "18",
+    "unit_price": "6.15"
+   },
+   {
+    "description": "Cedar cladding, per sq ft",
+    "quantity": "42",
+    "unit_price": "8.58"
+   },
+   {
+    "description": "MDF panel, moisture resistant",
+    "quantity": "2",
+    "unit_price": "32.50"
+   },
+   {
+    "description": "Cedar cladding, per sq ft",
+    "quantity": "17",
+    "unit_price": "5.60"
+   },
+   {
+    "description": "Cedar cladding, per sq ft",
+    "quantity": "29",
+    "unit_price": "8.85"
+   },
+   {
+    "description": "Birch plywood 18 mm",
+    "quantity": "12",
+    "unit_price": "86.60"
+   },
+   {
+    "description": "White oak board, 8 ft",
+    "quantity": "1",
+    "unit_price": "46.85"
+   },
+   {
+    "description": "Cedar cladding, per sq ft",
+    "quantity": "12",
+    "unit_price": "8.25"
+   },
+   {
+    "description": "Birch plywood 18 mm",
+    "quantity": "1",
+    "unit_price": "86.60"
+   }
+  ]
+ },
+ {
+  "number": "PO-49248",
+  "vendor_id": "V04",
+  "currency": "GBP",
+  "net_total": "1059.10",
+  "lines": [
+   {
+    "description": "Insulating wall lining, roll",
+    "quantity": "8",
+    "unit_price": "72.63"
+   },
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "9",
+    "unit_price": "39.15"
+   },
+   {
+    "description": "Roller set, 9 inch",
+    "quantity": "3",
+    "unit_price": "15.77"
+   },
+   {
+    "description": "Draught sealant, energy saving",
+    "quantity": "8",
+    "unit_price": "9.80"
+   }
+  ]
+ },
+ {
+  "number": "PO-49297",
+  "vendor_id": "V12",
+  "currency": "USD",
+  "net_total": "1583.69",
+  "lines": [
+   {
+    "description": "Floor-plan editor, team plan, seat",
+    "quantity": "4",
+    "unit_price": "29.02"
+   },
+   {
+    "description": "Onboarding session, remote",
+    "quantity": "3",
+    "unit_price": "181.65"
+   },
+   {
+    "description": "Audit log export add-on",
+    "quantity": "2",
+    "unit_price": "42.15"
+   },
+   {
+    "description": "Priority support, monthly",
+    "quantity": "4",
+    "unit_price": "175.51"
+   },
+   {
+    "description": "Audit log export add-on",
+    "quantity": "6",
+    "unit_price": "22.72"
+   }
+  ]
+ },
+ {
+  "number": "PO-49327",
+  "vendor_id": "V08",
+  "currency": "USD",
+  "net_total": "1253.55",
+  "lines": [
+   {
+    "description": "Mirror, bevelled edge",
+    "quantity": "3",
+    "unit_price": "150.85"
+   },
+   {
+    "description": "Glass shelf, 60 cm",
+    "quantity": "9",
+    "unit_price": "38.95"
+   },
+   {
+    "description": "Silicone, clear, case of 12",
+    "quantity": "7",
+    "unit_price": "64.35"
+   }
+  ]
+ },
+ {
+  "number": "PO-49550",
+  "vendor_id": "V06",
+  "currency": "GBP",
+  "net_total": "3933.86",
+  "lines": [
+   {
+    "description": "Children's fire-safe curtain",
+    "quantity": "10",
+    "unit_price": "65.30"
+   },
+   {
+    "description": "Wool upholstery cloth, per m",
+    "quantity": "14",
+    "unit_price": "46.65"
+   },
+   {
+    "description": "Blackout lining, per m",
+    "quantity": "5.5",
+    "unit_price": "7.90"
+   },
+   {
+    "description": "Wool upholstery cloth, per m",
+    "quantity": "47",
+    "unit_price": "46.55"
+   },
+   {
+    "description": "Fabric cutting service",
+    "quantity": "1",
+    "unit_price": "18.73"
+   },
+   {
+    "description": "Linen drapery fabric, per m",
+    "quantity": "14.5",
+    "unit_price": "26.05"
+   }
+  ]
+ },
+ {
+  "number": "PO-49676",
+  "vendor_id": "V03",
+  "currency": "GBP",
+  "net_total": "10722.94",
+  "lines": [
+   {
+    "description": "Track spotlight, black",
+    "quantity": "6",
+    "unit_price": "54.10"
+   },
+   {
+    "description": "Driver 24 V 100 W",
+    "quantity": "8",
+    "unit_price": "42.57"
+   },
+   {
+    "description": "Dimmer module, 2 channel",
+    "quantity": "7",
+    "unit_price": "75.45"
+   },
+   {
+    "description": "LED strip 5 m, warm white",
+    "quantity": "4",
+    "unit_price": "46.84"
+   },
+   {
+    "description": "Track spotlight, black",
+    "quantity": "10",
+    "unit_price": "52.65"
+   },
+   {
+    "description": "Floor lamp, tripod",
+    "quantity": "1",
+    "unit_price": "242.28"
+   },
+   {
+    "description": "LED strip 5 m, warm white",
+    "quantity": "11",
+    "unit_price": "31.70"
+   },
+   {
+    "description": "Driver 24 V 100 W",
+    "quantity": "7",
+    "unit_price": "28.80"
+   },
+   {
+    "description": "Pendant lamp, brushed brass",
+    "quantity": "3",
+    "unit_price": "154.45"
+   },
+   {
+    "description": "Track spotlight, black",
+    "quantity": "12",
+    "unit_price": "46.27"
+   },
+   {
+    "description": "Emergency exit luminaire",
+    "quantity": "3",
+    "unit_price": "90.22"
+   },
+   {
+    "description": "Dimmer module, 2 channel",
+    "quantity": "3",
+    "unit_price": "91.53"
+   },
+   {
+    "description": "Track spotlight, black",
+    "quantity": "1",
+    "unit_price": "42.58"
+   },
+   {
+    "description": "Dimmer module, 2 channel",
+    "quantity": "8",
+    "unit_price": "75.49"
+   },
+   {
+    "description": "Emergency exit luminaire",
+    "quantity": "2",
+    "unit_price": "111.45"
+   },
+   {
+    "description": "Dimmer module, 2 channel",
+    "quantity": "3",
+    "unit_price": "46.65"
+   },
+   {
+    "description": "Dimmer module, 2 channel",
+    "quantity": "8",
+    "unit_price": "89.98"
+   },
+   {
+    "description": "Driver 24 V 100 W",
+    "quantity": "5",
+    "unit_price": "28.71"
+   },
+   {
+    "description": "Floor lamp, tripod",
+    "quantity": "4",
+    "unit_price": "221.80"
+   },
+   {
+    "description": "LED strip 5 m, warm white",
+    "quantity": "9",
+    "unit_price": "55.66"
+   },
+   {
+    "description": "Emergency exit luminaire",
+    "quantity": "1",
+    "unit_price": "109.01"
+   },
+   {
+    "description": "Floor lamp, tripod",
+    "quantity": "2",
+    "unit_price": "222.45"
+   },
+   {
+    "description": "Wall sconce, frosted glass",
+    "quantity": "10",
+    "unit_price": "81.05"
+   },
+   {
+    "description": "Track spotlight, black",
+    "quantity": "6",
+    "unit_price": "50.65"
+   },
+   {
+    "description": "Pendant lamp, brushed brass",
+    "quantity": "2",
+    "unit_price": "256.00"
+   },
+   {
+    "description": "Emergency exit luminaire",
+    "quantity": "1",
+    "unit_price": "117.95"
+   },
+   {
+    "description": "Pendant lamp, brushed brass",
+    "quantity": "1",
+    "unit_price": "220.80"
+   },
+   {
+    "description": "Emergency exit luminaire",
+    "quantity": "2",
+    "unit_price": "113.30"
+   },
+   {
+    "description": "Wall sconce, frosted glass",
+    "quantity": "3",
+    "unit_price": "114.51"
+   },
+   {
+    "description": "Emergency exit luminaire",
+    "quantity": "1",
+    "unit_price": "109.28"
+   }
+  ]
+ },
+ {
+  "number": "PO-49793",
+  "vendor_id": "V08",
+  "currency": "USD",
+  "net_total": "2371.22",
+  "lines": [
+   {
+    "description": "Glass shelf, 60 cm",
+    "quantity": "8",
+    "unit_price": "51.72"
+   },
+   {
+    "description": "Silicone, clear, case of 12",
+    "quantity": "6",
+    "unit_price": "56.30"
+   },
+   {
+    "description": "Replacement pane, laminated",
+    "quantity": "4",
+    "unit_price": "224.14"
+   },
+   {
+    "description": "Acid-etched partition panel",
+    "quantity": "2",
+    "unit_price": "361.55"
+   }
+  ]
+ },
+ {
+  "number": "PO-49805",
+  "vendor_id": "V08",
+  "currency": "USD",
+  "net_total": "14128.36",
+  "lines": [
+   {
+    "description": "Silicone, clear, case of 12",
+    "quantity": "5",
+    "unit_price": "65.50"
+   },
+   {
+    "description": "Shower screen hardware kit",
+    "quantity": "1",
+    "unit_price": "127.50"
+   },
+   {
+    "description": "On-site measuring visit",
+    "quantity": "3",
+    "unit_price": "100.20"
+   },
+   {
+    "description": "On-site measuring visit",
+    "quantity": "3",
+    "unit_price": "147.65"
+   },
+   {
+    "description": "Glass shelf, 60 cm",
+    "quantity": "6",
+    "unit_price": "34.90"
+   },
+   {
+    "description": "Replacement pane, laminated",
+    "quantity": "3",
+    "unit_price": "232.60"
+   },
+   {
+    "description": "Shower screen hardware kit",
+    "quantity": "11",
+    "unit_price": "69.34"
+   },
+   {
+    "description": "Shower screen hardware kit",
+    "quantity": "1",
+    "unit_price": "93.61"
+   },
+   {
+    "description": "Acid-etched partition panel",
+    "quantity": "1",
+    "unit_price": "192.50"
+   },
+   {
+    "description": "Shower screen hardware kit",
+    "quantity": "7",
+    "unit_price": "70.75"
+   },
+   {
+    "description": "On-site measuring visit",
+    "quantity": "1",
+    "unit_price": "109.82"
+   },
+   {
+    "description": "Glass shelf, 60 cm",
+    "quantity": "12",
+    "unit_price": "46.95"
+   },
+   {
+    "description": "On-site measuring visit",
+    "quantity": "3",
+    "unit_price": "137.60"
+   },
+   {
+    "description": "Glass shelf, 60 cm",
+    "quantity": "11",
+    "unit_price": "45.60"
+   },
+   {
+    "description": "Silicone, clear, case of 12",
+    "quantity": "7",
+    "unit_price": "60.95"
+   },
+   {
+    "description": "Shower screen hardware kit",
+    "quantity": "5",
+    "unit_price": "82.52"
+   },
+   {
+    "description": "Tempered panel 10 mm, cut to size",
+    "quantity": "1",
+    "unit_price": "190.69"
+   },
+   {
+    "description": "Replacement pane, laminated",
+    "quantity": "2",
+    "unit_price": "194.25"
+   },
+   {
+    "description": "Silicone, clear, case of 12",
+    "quantity": "7",
+    "unit_price": "49.45"
+   },
+   {
+    "description": "Glass shelf, 60 cm",
+    "quantity": "8",
+    "unit_price": "29.37"
+   },
+   {
+    "description": "Silicone, clear, case of 12",
+    "quantity": "12",
+    "unit_price": "66.01"
+   },
+   {
+    "description": "Acid-etched partition panel",
+    "quantity": "3",
+    "unit_price": "257.88"
+   },
+   {
+    "description": "Glass shelf, 60 cm",
+    "quantity": "4",
+    "unit_price": "24.97"
+   },
+   {
+    "description": "On-site measuring visit",
+    "quantity": "2",
+    "unit_price": "119.50"
+   },
+   {
+    "description": "Shower screen hardware kit",
+    "quantity": "7",
+    "unit_price": "78.87"
+   },
+   {
+    "description": "Acid-etched partition panel",
+    "quantity": "1",
+    "unit_price": "297.50"
+   },
+   {
+    "description": "Acid-etched partition panel",
+    "quantity": "3",
+    "unit_price": "242.95"
+   },
+   {
+    "description": "Tempered panel 10 mm, cut to size",
+    "quantity": "3",
+    "unit_price": "309.15"
+   },
+   {
+    "description": "Silicone, clear, case of 12",
+    "quantity": "12",
+    "unit_price": "52.05"
+   },
+   {
+    "description": "Shower screen hardware kit",
+    "quantity": "2",
+    "unit_price": "87.00"
+   },
+   {
+    "description": "Glass shelf, 60 cm",
+    "quantity": "12",
+    "unit_price": "45.60"
+   },
+   {
+    "description": "Shower screen hardware kit",
+    "quantity": "3",
+    "unit_price": "115.37"
+   },
+   {
+    "description": "Silicone, clear, case of 12",
+    "quantity": "6",
+    "unit_price": "53.05"
+   },
+   {
+    "description": "Replacement pane, laminated",
+    "quantity": "1",
+    "unit_price": "213.80"
+   },
+   {
+    "description": "Mirror, bevelled edge",
+    "quantity": "2",
+    "unit_price": "128.40"
+   }
+  ]
+ },
+ {
+  "number": "PO-49838",
+  "vendor_id": "V04",
+  "currency": "GBP",
+  "net_total": "609760.00",
+  "lines": [
+   {
+    "description": "Satinwood 2.5 L, slate",
+    "quantity": "9000",
+    "unit_price": "46.66"
+   },
+   {
+    "description": "Draught sealant, energy saving",
+    "quantity": "16000",
+    "unit_price": "8.95"
+   },
+   {
+    "description": "Masking film, 20 m",
+    "quantity": "6000",
+    "unit_price": "7.77"
+   }
+  ]
+ },
+ {
+  "number": "PO-49857",
+  "vendor_id": "V05",
+  "currency": "EUR",
+  "net_total": "1307.93",
+  "lines": [
+   {
+    "description": "Lochblech 2 mm",
+    "quantity": "4",
+    "unit_price": "34.85"
+   },
+   {
+    "description": "Geländerpfosten Edelstahl",
+    "quantity": "2",
+    "unit_price": "116.99"
+   },
+   {
+    "description": "Montagearbeiten, Stunde",
+    "quantity": "1.5",
+    "unit_price": "72.27"
+   },
+   {
+    "description": "Schraubensatz groß",
+    "quantity": "10",
+    "unit_price": "37.09"
+   },
+   {
+    "description": "Schraubensatz groß",
+    "quantity": "4",
+    "unit_price": "18.40"
+   },
+   {
+    "description": "Träger HEA 120, Zuschnitt",
+    "quantity": "1",
+    "unit_price": "186.05"
+   },
+   {
+    "description": "Geländerpfosten Edelstahl",
+    "quantity": "1",
+    "unit_price": "116.65"
+   },
+   {
+    "description": "Schraubensatz groß",
+    "quantity": "1",
+    "unit_price": "27.05"
+   },
+   {
+    "description": "Schraubensatz groß",
+    "quantity": "9",
+    "unit_price": "30.48"
+   }
+  ]
+ },
+ {
+  "number": "PO-49956",
+  "vendor_id": "V11",
+  "currency": "EUR",
+  "net_total": "761.82",
+  "lines": [
+   {
+    "description": "Fachbuch Elektroinstallation",
+    "quantity": "5",
+    "unit_price": "41.80"
+   },
+   {
+    "description": "Prüfprotokoll nach Vorlage",
+    "quantity": "3",
+    "unit_price": "58.75"
+   },
+   {
+    "description": "Fachbuch Elektroinstallation",
+    "quantity": "1",
+    "unit_price": "31.17"
+   },
+   {
+    "description": "Fachbuch Elektroinstallation",
+    "quantity": "11",
+    "unit_price": "31.40"
+   }
+  ]
+ },
+ {
+  "number": "PO-49982",
+  "vendor_id": "V07",
+  "currency": "SGD",
+  "net_total": "2407.63",
+  "lines": [
+   {
+    "description": "Same-day delivery, zone B",
+    "quantity": "10",
+    "unit_price": "33.55"
+   },
+   {
+    "description": "Fragile handling surcharge",
+    "quantity": "40",
+    "unit_price": "13.95"
+   },
+   {
+    "description": "Pallet transfer to site",
+    "quantity": "2",
+    "unit_price": "127.60"
+   },
+   {
+    "description": "Same-day delivery, zone B",
+    "quantity": "11",
+    "unit_price": "36.43"
+   },
+   {
+    "description": "Waiting time, per 15 min",
+    "quantity": "16",
+    "unit_price": "10.31"
+   },
+   {
+    "description": "Pallet transfer to site",
+    "quantity": "3",
+    "unit_price": "102.83"
+   },
+   {
+    "description": "Same-day delivery, zone A",
+    "quantity": "8",
+    "unit_price": "21.40"
+   },
+   {
+    "description": "Same-day delivery, zone B",
+    "quantity": "1",
+    "unit_price": "26.65"
+   },
+   {
+    "description": "Same-day delivery, zone B",
+    "quantity": "6",
+    "unit_price": "31.15"
+   }
+  ]
+ },
+ {
+  "number": "PO-49986",
+  "vendor_id": "V13",
+  "currency": "GBP",
+  "net_total": "1171.65",
+  "lines": [
+   {
+    "description": "Mitre saw blade 216 mm",
+    "quantity": "9",
+    "unit_price": "27.25"
+   },
+   {
+    "description": "Router bit set, 12 piece",
+    "quantity": "6",
+    "unit_price": "70.40"
+   },
+   {
+    "description": "Cordless drill 18 V, body only",
+    "quantity": "4",
+    "unit_price": "126.00"
+   }
+  ]
+ }
+]

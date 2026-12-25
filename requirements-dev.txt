@@ -1,0 +1,5 @@
+-r requirements.txt
+pikepdf~=10.19            # generator and tests
+pytest~=9.2
+hypothesis~=6.178
+ruff~=0.17.8
