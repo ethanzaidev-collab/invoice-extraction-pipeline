@@ -177,10 +177,18 @@ def test_the_readme_says_what_was_measured():
         f"of {report['clean']} invoices with nothing wrong, {report['clean'] - report['clean_to_person']} passed and {report['clean_to_person']} went to a person",
         f"{planted[0]} of {planted[1]} stopped", f"Instructions printed on {report['led_astray']['of']} invoices changed nothing",
         f"{others['right']} of {others['of']} statements", f"{bundles['right']} of {bundles['of']} PDFs",
-        f"{accounts['sure_right']} of {accounts['of']} lines got the right one without a person, {accounts['left_to_person']} were left",
+        f"{accounts['sure_right']:,} of {accounts['of']:,} lines got the right one without a person, {accounts['left_to_person']} were left",
         report["model"], f"python eval/replay_eval.py eval/blind_run_{report['split']}.json",
     ):
         assert sentence in readme, sentence
+    entry = (ROOT / "docs" / "upwork_portfolio_entry.md").read_text(encoding="utf-8")
+    right, of = (sum(scores[k] for scores in header.values()) for k in ("right", "of"))
+    for sentence in (
+        f"on {report['invoices']} synthetic invoices that were kept apart, {report['passed']} passed without a person and none of them had a wrong value",
+        f"Of the {report['clean']} invoices with nothing wrong, {100 * (report['clean'] - report['clean_to_person']) / report['clean']:.0f}% needed nobody",
+        f"All {planted[0]} planted problems were stopped, and {100 * right / of:.1f}% of the header values",
+    ):
+        assert planted[0] == planted[1] and sentence in entry, sentence
 
 
 def test_the_test_split_is_published_once():
