@@ -1,8 +1,8 @@
-# Upwork portfolio entry
+# Portfolio entry
 
 The figures come from the blind run described in the README. Change them if the evaluation is run again.
 
-Upwork's form takes a title of up to 70 characters, a role of up to 100, a description of up to 600 and five skills (help centre, December 2026). The long text below does not fit the description field. It goes into a text block under the pictures.
+The fields are kept to a title of up to 70 characters, a role of up to 100, a description of up to 600 and five skills. The long text below does not fit the description field. It goes into a text block under the pictures.
 
 ## Title
 
@@ -38,7 +38,7 @@ Five at most: Data Extraction, Optical Character Recognition, Python, Large Lang
 
 ## Content, in this order
 
-1. Picture, and the thumbnail of the project: `docs/images/demo-cover-4x3.jpg` (1920 x 1440, the 4:3 shape Upwork shows). Caption: A changed bank account. The account on this invoice is not the one on file for the vendor, so it is high risk and cannot pass on its own. The place is marked on the original.
+1. Picture, and the thumbnail of the project: `docs/images/demo-cover-4x3.jpg` (1920 x 1440, a 4:3 shape). Caption: A changed bank account. The account on this invoice is not the one on file for the vendor, so it is high risk and cannot pass on its own. The place is marked on the original.
 2. Video: `docs/demo.mp4` (1 min 57 s, 4.8 MB, captions on screen, no sound). Upload the file, or put it on YouTube and paste the link. Caption: Ten sample files go through the running app, read live by a language model. Only the waits for the model are shortened.
 3. Picture: `docs/images/demo-list.jpg`. Caption: What passes every check goes through. A person sees only the problems, the dangerous ones first.
 4. Picture: `docs/images/demo-wrong-sum.jpg`. Caption: The parts of this invoice do not add up to its total. The sum is shown, and the place is marked on the original.

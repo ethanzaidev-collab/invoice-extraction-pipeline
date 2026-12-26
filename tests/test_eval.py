@@ -201,7 +201,7 @@ def test_the_readme_says_what_was_measured():
     taxes = common.grade(common.run_split("test", *answers_from(ROOT / "eval" / "blind_run_test.json", "test")))
     assert taxes["passed_wrong"] == 0 and taxes["taxes"]["of"] - taxes["taxes"]["right"] == 3 and taxes["taxes"]["nothing_else_wrong"] == 1
     assert f"they are right on {taxes['taxes']['right']} of {taxes['taxes']['of']} invoices. The other three are scans that went to a person, and one of them" in readme
-    entry = (ROOT / "docs" / "upwork_portfolio_entry.md").read_text(encoding="utf-8")
+    entry = (ROOT / "docs" / "portfolio_entry.md").read_text(encoding="utf-8")
     right, of = (sum(scores[k] for scores in header.values()) for k in ("right", "of"))
     for sentence in (
         f"on {report['invoices']} synthetic invoices that were kept apart, {report['passed']} passed without a person and none of them had a wrong value",
@@ -209,7 +209,7 @@ def test_the_readme_says_what_was_measured():
         f"All {planted[0]} planted problems were stopped, and {100 * right / of:.1f}% of the header values",
     ):
         assert planted[0] == planted[1] and sentence in entry, sentence
-    # The two short forms for the description field, and the limits of Upwork's form.
+    # The two short forms for the description field, and the limits the fields are kept to.
     short = f"on {report['invoices']} synthetic invoices: {report['passed']} passed alone, none with a wrong value, and all {planted[0]} planted problems were stopped"
     assert entry.count(short) == 2
     blocks = entry.split("\n\n")

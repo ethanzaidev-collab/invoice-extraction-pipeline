@@ -96,7 +96,7 @@ def test_no_known_limit_is_left_out():
 
 
 def test_the_german_portfolio_entry_has_the_same_figures():
-    de, en = read("docs/portfolio_entry_de.md"), read("docs/upwork_portfolio_entry.md")
+    de, en = read("docs/portfolio_entry_de.md"), read("docs/portfolio_entry.md")
 
     def paragraph(text: str, start: str) -> str:
         (found,) = [line for line in text.splitlines() if line.startswith(start)]
